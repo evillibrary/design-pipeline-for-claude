@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>4 · Round 2</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="../../shared/font.js"></script>
+<script src="../../shared/synth.js"></script>
+<script src="../../shared/plugin.js"></script>
+<script src="../../shared/themes.js"></script>
+<script src="../../shared/skin.js"></script>
+<script src="../music.js"></script>
+<script src="common.js"></script>
+<style>
+  .name { top: 1210px; font-size: 60px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="three" style="top: 480px">Round 2 tries three takes on that one.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = BL.bar(stage);
+  // Step 6: the round's picks come back as pasted text, in the format the round's page copies
+  // (index.html, Copy picks). The note is the reason the example gives for the pick.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Bassline" }).script([
+    { kind: "reply", text: "Round 1 is ready in `index.html`. Tick the ones you like and paste your picks here.", history: true },
+    { kind: "user", text: "Bassline 8-bit skin, round 1 picks:\n- sticker Cartridge sticker (take further): a colour per group makes Cutoff easy to find", pasteAt: 0.25, at: 0.85 },
+    { kind: "working", at: 1.0, until: 2.4 },
+    { kind: "status", text: "Read your picks", at: 1.15 },
+    { kind: "status", text: "Built three versions of Cartridge sticker", at: 1.6 },
+    { kind: "reply", text: "Round 2 is ready: three takes on Cartridge sticker.", at: 2.4 },
+  ]);
+  const VARIANTS = [
+    { id: "2a", name: "2a: values under every knob" },
+    { id: "2b", name: "2b: bolder labels" },
+    { id: "2c", name: "2c: a dark panel for a dim studio" },
+  ];
+  const vs = VARIANTS.map((v) => {
+    const p = BL.plugin(stage, { theme: v.id, width: 880 });
+    const label = document.createElement("div");
+    label.className = "say name"; label.textContent = v.name;
+    stage.append(label);
+    return { ...v, p, label };
+  });
+  const SWAP = 3.0, FLICK0 = 3.15, EACH = 1.2;
+  Scene.define({
+    seconds: 7,
+    start: 29,
+    cues: [
+      ...chat.cues(),
+      ...VARIANTS.map((v, i) => ({ at: FLICK0 + i * EACH, sound: "flick", pan: 0.3 })),
+    ],
+    render(t) {
+      const { range, show, ease } = Scene, g = Scene.start + t;
+      bar.set(3, range(t, 0.85, 1.25));
+      const [c, d] = BL.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("three"), d);
+      const live = BL.playing(g);
+      vs.forEach((v, i) => {
+        const tin = FLICK0 + i * EACH, tout = tin + EACH, last = i === vs.length - 1;
+        const pin = range(t, tin, tin + 0.2), pout = last ? 0 : range(t, tout, tout + 0.2, ease.in);
+        const on = t >= tin - 0.01 && pout < 1;
+        v.p.at(Math.round(72 + (1 - pin) * 1000 - pout * 1000), 670);
+        show(v.p.el, on ? 1 : 0);
+        show(v.label, on ? range(t, tin + 0.1, tin + 0.3) * (last ? 1 : 1 - range(t, tout - 0.1, tout)) : 0);
+        if (on) v.p.draw(live);
+      });
+    },
+  });
+</script>
+</body>
+</html>

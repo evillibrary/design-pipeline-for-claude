@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>6 · Bake in, final check: before and after</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .row { position: absolute; left: var(--safe-left); width: 880px; }
+  .row .what { font-size: 40px; color: var(--ink); line-height: 1; }
+  .row .vals { line-height: 1.05; margin-top: 12px; display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+  .row .from { font-size: 52px; color: #c9c4ba; }
+  .row .arrow { font-size: 52px; color: var(--pick); }
+  .row .to { font-size: 72px; font-weight: 700; color: var(--ink); }
+  #done { position: absolute; left: var(--safe-left); top: 1270px; width: 880px; display: flex; align-items: center; gap: 22px;
+    background: var(--good); color: #0d1f14; font-weight: 700; font-size: 50px; line-height: 1.12; padding: 22px 40px 26px 30px; border-radius: 20px; transform-origin: 0 50%; }
+  #same { position: absolute; left: 522px; top: 1222px; width: 430px; font-weight: 700; font-size: 40px; line-height: 1.16; }
+  #done .tick { flex: none; width: 24px; height: 44px; border: solid #0d1f14; border-width: 0 10px 10px 0; transform: rotate(45deg) translate(-4px, -6px); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="tag b" id="tagB" style="top: 290px">Before: Claude on its own</div>
+  <div class="tag a" id="tagA" style="top: 885px">After: with the method</div>
+  <div id="same">The same activity, spread over three slides so the back row can read it.</div>
+  <div id="done"><span class="tick"></span><span style="text-wrap: balance">All nine problems from the brief are fixed.</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = DK.bar(stage);
+  // Steps 9 to 11 and the export, as the example's README records them. The paste is the final's
+  // values, word for word (tweaks/values.css: Claude's tuning, which the last scene settles back on).
+  const VALUES = '/* side panel values: {"panel":"#0D5C5C","paper":"#FBF8F1","highlight":"#B5532E","ink":"#22313A","sea":"#8FBFC4","land":"#D9CFAE","panel_w":5.7,"panel_inset":0.55,"body_top":1.95,"drawing_margin":0,"title_pt":42,"body_pt":36,"label_pt":29,"body_line":110,"arrow_pt":5,"line_pt":1.25} */';
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: water cycle deck" }).script([
+    { kind: "reply", text: "The tweaks page is ready. Drag anything and the slides redraw.", history: true },
+    { kind: "user", text: VALUES, pasteAt: 0.2, at: 0.75 },
+    { kind: "working", at: 0.85, until: 2.9 },
+    { kind: "status", text: "Baked your values into the final look", at: 0.95 },
+    { kind: "status", text: "Built the whole lesson: 20 slides", at: 1.35 },
+    { kind: "status", text: "Slop check: joined lone last words, cut one slide to 30 words", at: 1.75 },
+    { kind: "status", text: "Checked every slide in PowerPoint and LibreOffice", at: 2.15 },
+    { kind: "status", text: "Exported to `export/final/`, fonts inside", at: 2.5 },
+    { kind: "reply", text: "All nine problems in the brief are fixed, and nothing from the lesson is dropped.", at: 2.9 },
+  ]);
+  // Two pairs, as PowerPoint renders them. The whole cycle: before slide 5, final slide 5. Then the
+  // bag activity, the before's busiest slide (12, 103 words), against the three final slides that
+  // carry the same things (13 what you need, 14 the steps, 15 what to look for).
+  const P = (f) => `../../${f}`;
+  const pair1 = { b: DK.slide(stage, P("before-slop/slides/slide-05.png")).at(72, 365), a: DK.slide(stage, P("export/final/slides/slide-05.png")).at(72, 958) };
+  const bag = DK.slide(stage, P("before-slop/slides/slide-12.png")).at(72, 365);
+  const BAG = [[13, 72, 958], [14, 522, 958], [15, 72, 1222]].map(([n, x, y]) =>
+    DK.slide(stage, P(`export/final/slides/slide-${n}.png`), { width: 430 }).at(x, y));
+
+  // The measures, Now against Final (before-slop/measures.json, export/final/measures.json).
+  const ROWS = [
+    { what: "Smallest text", from: 13, to: 29, fmt: (v) => Math.round(v) + " pt" },
+    { what: "Main text", from: 19, to: 36, fmt: (v) => Math.round(v) + " pt" },
+    { what: "Words too small from the back row", from: 91, to: 0, fmt: (v) => Math.round(v) + "%" },
+    { what: "Most words on a slide", from: 103, to: 30, fmt: (v) => Math.round(v) },
+    { what: "Weakest contrast", from: 1.1, to: 5.0, fmt: (v) => (v > 4.995 ? "5" : v.toFixed(1)) + ":1" },
+  ];
+  const SWAP = 3.3, PAIR2 = 4.8, B_AT = 7.0, R0 = 7.2, EACH = 0.3, ROW_Y = 320, ROW_H = 180;
+  const rows = ROWS.map((r, i) => {
+    const el = document.createElement("div");
+    el.className = "row"; el.style.top = ROW_Y + i * ROW_H + "px";
+    el.innerHTML = `<div class="what">${r.what}</div><div class="vals"><span class="from">${r.fmt(r.from)}</span><span class="arrow">→</span><span class="to"></span></div>`;
+    stage.append(el);
+    return { ...r, el, toEl: el.querySelector(".to"), at: R0 + i * EACH };
+  });
+  const DONE = R0 + ROWS.length * EACH + 0.15, COUNT = 0.45;
+
+  Scene.define({
+    seconds: 10,
+    start: 44,
+    cues: () => [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.35 }, { at: PAIR2, sound: "flick", pan: 0.3 }, { at: B_AT, sound: "whoosh", len: 0.3 },
+      ...BAG.map((_, i) => ({ at: PAIR2 + 0.2 + i * 0.14, sound: "count", freq: 2400 + i * 300, gain: 0.6 })),
+      ...rows.flatMap((r) => [0.2, 0.35, 0.5, 0.65].map((k, j) => ({ at: r.at + k, sound: "count", freq: 2600 + 120 * j, gain: 0.7 }))),
+      { at: DONE, sound: "chime", midi: 88 },
+    ],
+    render(t) {
+      const { range, show, ease, lerp } = Scene;
+      if (t < 2.15) bar.set(4, range(t, 0.9, 1.3)); else bar.set(5, range(t, 2.15, 2.55));
+      const [c, d] = DK.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      // Before over after, one pair then the next, then they make way for the measures.
+      const out = range(t, B_AT, B_AT + 0.3, ease.in), a = range(t, SWAP + 0.45, SWAP + 0.75);
+      show($("tagB"), d * (1 - out), `translateY(${-out * 40}px)`);
+      show($("tagA"), a * (1 - out), `translateY(${-out * 40}px)`);
+      const swap2 = range(t, PAIR2 - 0.1, PAIR2 + 0.2), keep = 1 - out;
+      show(pair1.b.el, d * (1 - swap2) * keep, `translateY(${(1 - d) * 40}px)`);
+      show(pair1.a.el, a * (1 - swap2) * keep, `translateY(${(1 - a) * 40}px)`);
+      show(bag.el, swap2 * keep, `translateY(${-out * 40}px)`);
+      BAG.forEach((s, i) => {
+        const p = range(t, PAIR2 + 0.2 + i * 0.14, PAIR2 + 0.45 + i * 0.14);
+        show(s.el, p * keep, `translateY(${(1 - p) * 30 - out * 40}px)`);
+      });
+      const sp = range(t, PAIR2 + 0.75, PAIR2 + 1.05);
+      show($("same"), sp * keep, `translateY(${(1 - sp) * 20 - out * 40}px)`);
+      rows.forEach((r) => {
+        const p = range(t, r.at, r.at + 0.25);
+        show(r.el, p, `translateX(${(1 - p) * -30}px)`);
+        r.toEl.textContent = r.fmt(lerp(r.from, r.to, range(t, r.at + 0.2, r.at + 0.2 + COUNT, ease.linear)));
+      });
+      const dn = range(t, DONE, DONE + 0.3, ease.back);
+      show($("done"), range(t, DONE, DONE + 0.1), `scale(${0.85 + 0.15 * dn})`);
+    },
+  });
+</script>
+</body>
+</html>

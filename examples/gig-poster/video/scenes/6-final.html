@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>6 · Bake in, final check: before and after</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  /* The pasted values are 25 lines long: the message shows its start and fades, as a long paste. */
+  #stage .chat-user .bubble.paste, #stage .chat-input .field.paste { max-height: 300px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  #stage .tag { border-radius: 18px; line-height: 1.15; font-size: 38px; }
+  .empty { position: absolute; border: 4px dashed #55555c; border-radius: 6px; display: grid; place-items: center;
+    color: #9a968e; font-weight: 700; font-size: 34px; line-height: 1.1; text-align: center; }
+  #each { position: absolute; left: var(--safe-left); top: 1130px; width: 880px; font-weight: 700; font-size: 50px; line-height: 1.16; }
+  .row { position: absolute; left: var(--safe-left); width: 880px; }
+  .row .what { font-size: 40px; color: var(--ink); line-height: 1; }
+  .row .vals { line-height: 1.05; margin-top: 12px; display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+  .row .from { font-size: 44px; color: #c9c4ba; }
+  .row .arrow { font-size: 46px; color: var(--pick); }
+  .row .to { font-size: 60px; font-weight: 700; color: var(--ink); }
+  .row.txt .from { font-size: 38px; }
+  .row.txt .to { font-size: 46px; }
+  #done { position: absolute; left: var(--safe-left); top: 1340px; display: flex; align-items: center; gap: 22px;
+    background: var(--good); color: #0d1f14; font-weight: 700; font-size: 50px; line-height: 1.12; padding: 22px 40px 26px 30px; width: 880px; border-radius: 20px; transform-origin: 0 50%; }
+  #done .ok { flex: none; width: 24px; height: 44px; border: solid #0d1f14; border-width: 0 10px 10px 0; transform: rotate(45deg) translate(-4px, -6px); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="tag b" id="tagB" style="left: 72px; top: 290px">Before:<br>Claude on its own</div>
+  <div class="tag a" id="tagA" style="left: 522px; top: 290px">After:<br>with the method</div>
+  <div id="each">Four sizes, each laid out for itself.</div>
+  <div id="done"><span class="ok"></span><span style="text-wrap: balance">All nine problems from the brief are fixed.</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = GP.bar(stage);
+  // Step 9 on: Stephen's values pasted in, word for word as Copy values gave them (read from
+  // tweaks/values.css, which keeps them), then the bake-in, the square, the export and the
+  // final check, as the example's README records them.
+  const req = new XMLHttpRequest();
+  req.open("GET", "../../tweaks/values.css", false); req.send();
+  const VALUES = req.responseText.trim();
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Paraffin Moths poster" }).script([
+    { kind: "reply", text: "The tweaks page is ready. Every change redraws the poster, the feed post and the story.", history: true },
+    { kind: "user", text: VALUES, pasteAt: 0.2, at: 0.7 },
+    { kind: "working", at: 0.85, until: 2.75 },
+    { kind: "status", text: "Baked your values into the final", at: 1.0 },
+    { kind: "status", text: "Laid out the square", at: 1.4 },
+    { kind: "status", text: "Exported the set to `export/final/`", at: 1.8 },
+    { kind: "status", text: "Checked all four against the brief", at: 2.25 },
+    { kind: "reply", text: "All nine problems in the brief are fixed.", at: 2.75 },
+  ]);
+
+  // First the two A3 posters side by side: the before as Edge drew it, the final's render.
+  const S = GP.SIZE, R = "../../renders/final/", B = "../../before-slop/";
+  const big = {
+    b: GP.pic(stage, B + "poster-A3.png", { width: 430, srcW: S.before[0], srcH: S.before[1] }).at(72, 420),
+    a: GP.pic(stage, R + "final-poster.jpg", { width: 430, srcW: S.poster[0], srcH: S.poster[1] }).at(522, 420),
+  };
+  // Then the whole set, 250 px tall: the before had no 4:5 feed post.
+  const H = 250, GAP = 37, ROWB = 420, ROWA = 820;
+  const setRow = (y, files) => {
+    let x = 72;
+    return files.map(([f, w, h]) => {
+      const width = Math.round(H * w / h);
+      let el;
+      if (f) el = GP.pic(stage, f, { width, srcW: w, srcH: h }).at(x, y).el;
+      else {
+        el = document.createElement("div"); el.className = "empty"; el.innerHTML = "no 4:5<br>post";
+        Object.assign(el.style, { left: x + "px", top: y + "px", width: width - 8 + "px", height: H - 8 + "px" });
+        stage.append(el);
+      }
+      x += width + GAP;
+      return el;
+    });
+  };
+  const setB = setRow(ROWB, [[B + "poster-A3.png", ...S.before], [null, ...S.feed], [B + "story-1080x1920.png", ...S.story], [B + "post-square-1080.png", ...S.square]]);
+  const setA = setRow(ROWA, [[R + "final-poster.jpg", ...S.poster], [R + "final-feed.jpg", ...S.feed], [R + "final-story.jpg", ...S.story], [R + "final-square.jpg", ...S.square]]);
+
+  // The measures, before against final (README, "Before and after", from before-slop/measures.json
+  // and renders/final/measures.js).
+  const ROWS = [
+    { what: "Weakest contrast", from: 7.3, to: 12.3, fmt: (v) => v.toFixed(1) + ":1" },
+    { what: "Date and venue capitals on the A3", from: [15, 11], to: [18.2, 12.4], fmt: (v, first) => first ? "15 / 11 mm" : `${v[0].toFixed(1)} / ${v[1].toFixed(1)} mm` },
+    { what: "Sizes", fromText: "3", toText: "4, each designed" },
+    { what: "Print", fromText: "~100 dpi", toText: "300 dpi PDF, with bleed" },
+    { what: "Type", fromText: "stand-in font", toText: "one family, shipped" },
+    { what: "Text in the safe area", fromText: "story fails", toText: "all four" },
+    { what: "Facts in every size", fromText: "7 of 7", toText: "7 of 7, all four" },
+  ];
+  const SWAP = 3.35, SET = 5.5, B_AT = 7.5, R0 = 7.7, EACH = 0.3, ROW_Y = 300, ROW_H = 148;
+  const rows = ROWS.map((r, i) => {
+    const el = document.createElement("div");
+    el.className = "row" + (r.fmt ? "" : " txt"); el.style.top = ROW_Y + i * ROW_H + "px";
+    const from = r.fmt ? r.fmt(r.from, true) : r.fromText;
+    el.innerHTML = `<div class="what">${r.what}</div><div class="vals"><span class="from">${from}</span><span class="arrow">→</span><span class="to"></span></div>`;
+    stage.append(el);
+    return { ...r, el, toEl: el.querySelector(".to"), at: R0 + i * EACH };
+  });
+  const DONE = R0 + ROWS.length * EACH + 0.15, COUNT = 0.5;
+  const lerpv = (a, b, k) => Array.isArray(a) ? a.map((x, i) => Scene.lerp(x, b[i], k)) : Scene.lerp(a, b, k);
+  function countCues() {
+    const out = [];
+    rows.forEach((r) => {
+      if (!r.fmt) { out.push({ at: r.at + 0.25, sound: "tick" }); return; }
+      for (let k = 1; k <= 8; k++) out.push({ at: r.at + 0.2 + (COUNT * k) / 8, sound: "count", freq: 2600 + 40 * k, gain: 0.7 });
+    });
+    return out;
+  }
+
+  Scene.define({
+    seconds: 11,
+    start: 44,
+    cues: () => [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.35 }, { at: SET, sound: "flick", pan: 0.3 },
+      ...setA.map((_, i) => ({ at: SET + 0.25 + i * 0.12, sound: "count", freq: 2400 + i * 300, gain: 0.6 })),
+      { at: B_AT, sound: "whoosh", len: 0.3 }, ...countCues(), { at: DONE, sound: "chime", midi: 88 },
+    ],
+    render(t) {
+      const { range, show, ease, lerp } = Scene;
+      if (t < 1.8) bar.set(4, range(t, 0.85, 1.25)); else bar.set(5, range(t, 2.25, 2.65));
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      // The posters side by side, then the whole set, before above after; then the measures.
+      const out = range(t, B_AT, B_AT + 0.3, ease.in), keep = 1 - out;
+      const a = range(t, SWAP + 0.4, SWAP + 0.7), s = range(t, SET - 0.15, SET + 0.25, ease.inOut);
+      show($("tagB"), d * keep, `translateY(${-out * 40}px)`);
+      show($("tagA"), a * keep, `translate(${lerp(0, 72 - 522, s)}px, ${lerp(0, ROWA - 130 - 290, s) - out * 40}px)`);
+      show(big.b.el, d * (1 - s), `translateY(${(1 - d) * 40}px)`);
+      show(big.a.el, a * (1 - s), `translateY(${(1 - a) * 40}px)`);
+      setB.forEach((el, i) => { const p = range(t, SET + i * 0.08, SET + 0.25 + i * 0.08); show(el, p * keep, `translateY(${(1 - p) * 30 - out * 40}px)`); });
+      setA.forEach((el, i) => { const p = range(t, SET + 0.25 + i * 0.12, SET + 0.5 + i * 0.12); show(el, p * keep, `translateY(${(1 - p) * 30 - out * 40}px)`); });
+      const e = range(t, SET + 0.8, SET + 1.1);
+      show($("each"), e * keep, `translateY(${(1 - e) * 20 - out * 40}px)`);
+      // The measures, one by one, numbers ticking over.
+      rows.forEach((r) => {
+        const p = range(t, r.at, r.at + 0.25);
+        show(r.el, p, `translateX(${(1 - p) * -30}px)`);
+        if (r.fmt) r.toEl.textContent = r.fmt(lerpv(r.from, r.to, range(t, r.at + 0.2, r.at + 0.2 + COUNT, ease.linear)));
+        else { r.toEl.textContent = r.toText; show(r.toEl, range(t, r.at + 0.25, r.at + 0.4)); }
+      });
+      const dn = range(t, DONE, DONE + 0.3, ease.back);
+      show($("done"), range(t, DONE, DONE + 0.1), `scale(${0.85 + 0.15 * dn})`);
+    },
+  });
+</script>
+</body>
+</html>

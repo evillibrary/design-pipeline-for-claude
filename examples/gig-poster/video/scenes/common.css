@@ -1,0 +1,12 @@
+/* The gig poster video's own look, on top of tools/video/scene.css and chat.css. */
+#stage .shot { position: absolute; display: block; }
+#stage .frame { box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); border-radius: 4px; }
+#stage .say { position: absolute; left: var(--safe-left); width: 880px; font-weight: 700; font-size: 54px; line-height: 1.16; text-wrap: balance; }
+#stage .tag { position: absolute; font-weight: 700; font-size: 40px; line-height: 1; padding: 12px 24px 14px; border-radius: 999px; }
+#stage .tag.b { background: #3a3a40; color: var(--ink); }
+#stage .tag.a { background: var(--pick); color: #111113; }
+#stage .pill { display: inline-block; border-radius: 999px; font-weight: 700; line-height: 1; }
+#stage .tick { position: absolute; width: 84px; height: 84px; border-radius: 16px; background: var(--pick); z-index: 4; }
+#stage .tick::after { content: ""; position: absolute; left: 30px; top: 11px; width: 18px; height: 42px; border: solid #111113; border-width: 0 10px 10px 0; transform: rotate(45deg); }
+#stage .pickframe { position: absolute; border: 8px solid var(--pick); border-radius: 10px; }
+#stage .ring { z-index: 4; }

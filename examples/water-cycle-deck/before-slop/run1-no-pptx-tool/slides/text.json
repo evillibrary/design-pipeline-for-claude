@@ -1,0 +1,2610 @@
+{
+ "slides": 14,
+ "slideWidth": 1920,
+ "slideHeight": 1080,
+ "text": [
+  {
+   "slide": 1,
+   "runs": [
+    {
+     "text": "Earth Science",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(191, 230, 251)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      313.4296875,
+      391.5234375,
+      353.9296875
+     ]
+    },
+    {
+     "text": "The Water",
+     "sizePx": 96,
+     "sizePt": 72,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      347.9296875,
+      815.8125,
+      539.9296875
+     ]
+    },
+    {
+     "text": "Cycle",
+     "sizePx": 96,
+     "sizePt": 72,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      499.125,
+      473.8828125,
+      691.125
+     ]
+    },
+    {
+     "text": "How Earth recycles the same water, again and again",
+     "sizePx": 30,
+     "sizePt": 22.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(217, 240, 252)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      702.8203125,
+      1147.828125,
+      762.8203125
+     ]
+    },
+    {
+     "text": "🌧️",
+     "sizePx": 220,
+     "sizePt": 165,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1354.921875,
+      321,
+      1785,
+      759
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 2,
+   "runs": [
+    {
+     "text": "Today's Goals",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      395.484375,
+      136.5
+     ]
+    },
+    {
+     "text": "By the end of this lesson, you will be able to…",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      1737.7734375,
+      243
+     ]
+    },
+    {
+     "text": "Describe the main stages of the water cycle:",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      277.5,
+      1002.1171875,
+      333
+     ]
+    },
+    {
+     "text": "evaporation, condensation, precipitation,",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      277.5,
+      1540.1484375,
+      393.890625
+     ]
+    },
+    {
+     "text": "and",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      445.1015625,
+      338.390625,
+      537.984375,
+      393.890625
+     ]
+    },
+    {
+     "text": "collection",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      537.984375,
+      338.390625,
+      729.9375,
+      393.890625
+     ]
+    },
+    {
+     "text": "Explain why the",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      420.28125,
+      479.625,
+      475.78125
+     ]
+    },
+    {
+     "text": "Sun",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      479.625,
+      420.28125,
+      553.9921875,
+      475.78125
+     ]
+    },
+    {
+     "text": "and",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      553.9921875,
+      420.28125,
+      646.875,
+      475.78125
+     ]
+    },
+    {
+     "text": "gravity",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      646.875,
+      420.28125,
+      785.8359375,
+      475.78125
+     ]
+    },
+    {
+     "text": "drive the cycle",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      785.8359375,
+      420.28125,
+      1063.171875,
+      475.78125
+     ]
+    },
+    {
+     "text": "Trace one drop of water as it moves through the cycle",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      502.171875,
+      1174.9921875,
+      557.671875
+     ]
+    },
+    {
+     "text": "Use water cycle words to explain everyday things you see",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      584.0625,
+      1238.6953125,
+      639.5625
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 3,
+   "runs": [
+    {
+     "text": "Think About It",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      409.640625,
+      136.5
+     ]
+    },
+    {
+     "text": "The water in your glass might once have been drunk by a dinosaur.",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      383.5546875,
+      933.3984375,
+      649.0546875
+     ]
+    },
+    {
+     "text": "How could that be true?",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(91, 107, 119)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      683.5546875,
+      567.140625,
+      739.0546875
+     ]
+    },
+    {
+     "text": "🦕💧",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1172.953125,
+      417.75,
+      1696.125,
+      717.75
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 4,
+   "runs": [
+    {
+     "text": "Where Is Earth's Water?",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      595.6171875,
+      136.5
+     ]
+    },
+    {
+     "text": "Almost all of it is salty",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      899.71875,
+      243
+     ]
+    },
+    {
+     "text": "Salt water (oceans) ≈ 97.5%",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "600",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      316.5,
+      558.140625,
+      361.5
+     ]
+    },
+    {
+     "text": "All the water on Earth: only about",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(91, 107, 119)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      396,
+      615.5625,
+      441
+     ]
+    },
+    {
+     "text": "2.5%",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      615.5625,
+      396,
+      691.1015625,
+      441
+     ]
+    },
+    {
+     "text": "is fresh water",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(91, 107, 119)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      691.1015625,
+      396,
+      892.5234375,
+      441
+     ]
+    },
+    {
+     "text": "Ice & glaciers ≈ 69%",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "600",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      520.5,
+      448.125,
+      565.5
+     ]
+    },
+    {
+     "text": "Groundwater ≈ 30%",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "600",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1298.1328125,
+      520.5,
+      1600.2890625,
+      565.5
+     ]
+    },
+    {
+     "text": "Fresh water only: lakes, rivers, soil and air together hold about",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(91, 107, 119)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      600,
+      1028.484375,
+      645
+     ]
+    },
+    {
+     "text": "1%",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1028.484375,
+      600,
+      1076.0859375,
+      645
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 5,
+   "runs": [
+    {
+     "text": "What Makes It Go?",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      482.109375,
+      136.5
+     ]
+    },
+    {
+     "text": "Two things power the water cycle",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      1299.9140625,
+      243
+     ]
+    },
+    {
+     "text": "☀️ The Sun",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      165,
+      491.859375,
+      392.8359375,
+      547.359375
+     ]
+    },
+    {
+     "text": "Heat from the Sun turns liquid water into water vapor and lifts it into the air. Without the Sun's energy, water would not rise into the sky.",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      165,
+      560.859375,
+      848.8125,
+      765.4453125
+     ]
+    },
+    {
+     "text": "⬇️ Gravity",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1041,
+      517.9453125,
+      1253.0859375,
+      573.4453125
+     ]
+    },
+    {
+     "text": "Gravity pulls rain and snow down to the ground and makes rivers flow downhill to the sea.",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1041,
+      586.9453125,
+      1698.84375,
+      739.3359375
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 6,
+   "runs": [
+    {
+     "text": "Stage 1",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      261.140625,
+      136.5
+     ]
+    },
+    {
+     "text": "Evaporation",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      198.7734375,
+      544.078125,
+      299.2734375
+     ]
+    },
+    {
+     "text": "Liquid water heats up and turns into an invisible gas called",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      168,
+      362.2734375,
+      932.9765625,
+      491.2734375
+     ]
+    },
+    {
+     "text": "water vapor",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      638.7890625,
+      426.7734375,
+      909.0234375,
+      491.2734375
+     ]
+    },
+    {
+     "text": ".",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      909.0234375,
+      426.7734375,
+      919.4296875,
+      491.2734375
+     ]
+    },
+    {
+     "text": "Most evaporation happens over the",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      561.7734375,
+      852.75,
+      617.2734375
+     ]
+    },
+    {
+     "text": "oceans",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      852.75,
+      561.7734375,
+      987.796875,
+      617.2734375
+     ]
+    },
+    {
+     "text": "Transpiration:",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      643.6640625,
+      452.6953125,
+      699.1640625
+     ]
+    },
+    {
+     "text": "plants release water vapor through their leaves",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      643.6640625,
+      948.5390625,
+      760.0546875
+     ]
+    },
+    {
+     "text": "Sublimation:",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      786.4453125,
+      430.6875,
+      841.9453125
+     ]
+    },
+    {
+     "text": "ice and snow can turn straight into vapor",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      786.4453125,
+      847.078125,
+      902.8359375
+     ]
+    },
+    {
+     "text": "🌊",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1284.0234375,
+      305.25,
+      1585.0546875,
+      605.25
+     ]
+    },
+    {
+     "text": "♨️",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1280.0625,
+      530.25,
+      1589.015625,
+      830.25
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 7,
+   "runs": [
+    {
+     "text": "Stage 2",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      261.140625,
+      136.5
+     ]
+    },
+    {
+     "text": "Condensation",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      198.7734375,
+      605.5078125,
+      299.2734375
+     ]
+    },
+    {
+     "text": "Water vapor cools and turns back into tiny liquid droplets.",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      168,
+      362.2734375,
+      876.2109375,
+      491.2734375
+     ]
+    },
+    {
+     "text": "Air gets colder the higher it rises",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      561.7734375,
+      780.890625,
+      617.2734375
+     ]
+    },
+    {
+     "text": "The droplets form around tiny bits of",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      643.6640625,
+      875.6484375,
+      699.1640625
+     ]
+    },
+    {
+     "text": "dust, smoke or salt",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      643.6640625,
+      973.265625,
+      760.0546875
+     ]
+    },
+    {
+     "text": "Billions of droplets together make a",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      786.4453125,
+      852.4453125,
+      841.9453125
+     ]
+    },
+    {
+     "text": "cloud",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      852.4453125,
+      786.4453125,
+      961.640625,
+      841.9453125
+     ]
+    },
+    {
+     "text": "(or fog near the ground)",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      847.3359375,
+      630.9609375,
+      902.8359375
+     ]
+    },
+    {
+     "text": "☁️",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1287.9140625,
+      417.75,
+      1581.140625,
+      717.75
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 8,
+   "runs": [
+    {
+     "text": "Stage 3",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      261.140625,
+      136.5
+     ]
+    },
+    {
+     "text": "Precipitation",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      196.96875,
+      572.6015625,
+      297.46875
+     ]
+    },
+    {
+     "text": "Cloud droplets join together until they are too heavy to float, and they fall to Earth.",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      168,
+      360.46875,
+      935.296875,
+      553.96875
+     ]
+    },
+    {
+     "text": "Forms:",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      624.46875,
+      314.34375,
+      679.96875
+     ]
+    },
+    {
+     "text": "rain, snow, sleet",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      314.34375,
+      624.46875,
+      630.515625,
+      679.96875
+     ]
+    },
+    {
+     "text": "and",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      630.515625,
+      624.46875,
+      723.3984375,
+      679.96875
+     ]
+    },
+    {
+     "text": "hail",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      723.3984375,
+      624.46875,
+      795.1640625,
+      679.96875
+     ]
+    },
+    {
+     "text": "Which form falls depends on the",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      706.359375,
+      783.09375,
+      761.859375
+     ]
+    },
+    {
+     "text": "temperature",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      767.25,
+      426.4921875,
+      822.75
+     ]
+    },
+    {
+     "text": "of the air",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      426.4921875,
+      767.25,
+      604.875,
+      822.75
+     ]
+    },
+    {
+     "text": "Gravity pulls it down",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      180,
+      849.140625,
+      558.65625,
+      904.640625
+     ]
+    },
+    {
+     "text": "🌧️",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1287.9140625,
+      305.25,
+      1581.140625,
+      605.25
+     ]
+    },
+    {
+     "text": "❄️",
+     "sizePx": 150,
+     "sizePt": 112.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1283.6953125,
+      530.25,
+      1585.3828125,
+      830.25
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 9,
+   "runs": [
+    {
+     "text": "Stage 4",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      261.140625,
+      136.5
+     ]
+    },
+    {
+     "text": "Collection",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      473.578125,
+      243
+     ]
+    },
+    {
+     "text": "Water gathers in oceans, lakes, rivers, ice and underground, ready to go around again.",
+     "sizePx": 32,
+     "sizePt": 24,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      168,
+      306,
+      1680.234375,
+      435
+     ]
+    },
+    {
+     "text": "🏞️ Runoff",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      165,
+      543,
+      369.75,
+      598.5
+     ]
+    },
+    {
+     "text": "Water flows over the ground into streams, rivers and finally the ocean.",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      165,
+      612,
+      590.0390625,
+      764.390625
+     ]
+    },
+    {
+     "text": "🪨 Infiltration",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      735.984375,
+      543,
+      988.40625,
+      598.5
+     ]
+    },
+    {
+     "text": "Water soaks into the soil and becomes",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      735.984375,
+      612,
+      1124.953125,
+      712.1953125
+     ]
+    },
+    {
+     "text": "groundwater",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      958.4296875,
+      664.1953125,
+      1178.5078125,
+      712.1953125
+     ]
+    },
+    {
+     "text": "stored in rock layers.",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      735.984375,
+      716.390625,
+      1062.796875,
+      764.390625
+     ]
+    },
+    {
+     "text": "🧊 Storage",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1306.9921875,
+      543,
+      1527.1875,
+      598.5
+     ]
+    },
+    {
+     "text": "Some water is locked up for a long time in glaciers, ice caps and deep aquifers.",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1306.9921875,
+      612,
+      1749,
+      764.390625
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 10,
+   "runs": [
+    {
+     "text": "Putting It Together",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      90,
+      60,
+      485.34375,
+      100.5
+     ]
+    },
+    {
+     "text": "Evaporation",
+     "sizePx": 24.566666666666666,
+     "sizePt": 18.425,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      306.75,
+      493.74993896484375,
+      515.0625,
+      543.25
+     ]
+    },
+    {
+     "text": "Condensation",
+     "sizePx": 24.566666666666666,
+     "sizePt": 18.425,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      608.25,
+      150.375,
+      846.7265625,
+      199.875
+     ]
+    },
+    {
+     "text": "Precipitation",
+     "sizePx": 24.566666666666666,
+     "sizePt": 18.425,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      1328.5,
+      284.3749694824219,
+      1550.828125,
+      333.875
+     ]
+    },
+    {
+     "text": "Transpiration",
+     "sizePx": 20.1,
+     "sizePt": 15.075000000000001,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(44, 122, 73)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      993.5,
+      571.6000366210938,
+      1181.09375,
+      612.0999755859375
+     ]
+    },
+    {
+     "text": "Runoff",
+     "sizePx": 24.566666666666666,
+     "sizePt": 18.425,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      1085.6248779296875,
+      698.0999755859375,
+      1204.4764404296875,
+      747.5999755859375
+     ]
+    },
+    {
+     "text": "Infiltration",
+     "sizePx": 24.566666666666666,
+     "sizePt": 18.425,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      1415.599853515625,
+      736.625,
+      1603.076416015625,
+      786.1250610351562
+     ]
+    },
+    {
+     "text": "Groundwater",
+     "sizePx": 22.333333333333336,
+     "sizePt": 16.75,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      1462.4998779296875,
+      937.0999755859375,
+      1670.343505859375,
+      982.0999145507812
+     ]
+    },
+    {
+     "text": "Ocean",
+     "sizePx": 26.8,
+     "sizePt": 20.1,
+     "font": "\"Segoe UI\", system-ui, sans-serif",
+     "weight": "700",
+     "colour": "rgb(255, 255, 255)",
+     "stroke": "rgb(255, 255, 255)",
+     "emoji": false,
+     "svg": true,
+     "box": [
+      340.25,
+      859.2498779296875,
+      457.7421875,
+      913.25
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 11,
+   "runs": [
+    {
+     "text": "A Drop's Journey",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      458.71875,
+      136.5
+     ]
+    },
+    {
+     "text": "How long does water stay in one place?",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      1511.25,
+      243
+     ]
+    },
+    {
+     "text": "Location",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      147,
+      297,
+      326.296875,
+      342
+     ]
+    },
+    {
+     "text": "Typical stay",
+     "sizePx": 22,
+     "sizePt": 16.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      297,
+      937.96875,
+      342
+     ]
+    },
+    {
+     "text": "☁️ Atmosphere",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      387,
+      419.2265625,
+      439.5
+     ]
+    },
+    {
+     "text": "About",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      387,
+      814.2890625,
+      439.5
+     ]
+    },
+    {
+     "text": "9 days",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      814.2890625,
+      387,
+      930.7734375,
+      439.5
+     ]
+    },
+    {
+     "text": "🏞️ Rivers",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      484.5,
+      313.1953125,
+      537
+     ]
+    },
+    {
+     "text": "Weeks to months",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      484.5,
+      996.796875,
+      537
+     ]
+    },
+    {
+     "text": "🌱 Soil moisture",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      582,
+      436.0546875,
+      634.5
+     ]
+    },
+    {
+     "text": "Weeks to months",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      582,
+      996.796875,
+      634.5
+     ]
+    },
+    {
+     "text": "🪨 Groundwater",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      679.5,
+      408.328125,
+      732
+     ]
+    },
+    {
+     "text": "100s to 10,000+ years",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      679.5,
+      1074.5859375,
+      732
+     ]
+    },
+    {
+     "text": "🌊 Ocean",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      777,
+      319.59375,
+      829.5
+     ]
+    },
+    {
+     "text": "About",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      777,
+      814.2890625,
+      829.5
+     ]
+    },
+    {
+     "text": "3,000 years",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      814.2890625,
+      777,
+      1020.9609375,
+      829.5
+     ]
+    },
+    {
+     "text": "🧊 Antarctic ice",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      147,
+      874.5,
+      420.9609375,
+      927
+     ]
+    },
+    {
+     "text": "Up to hundreds of thousands of years",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      697.3828125,
+      874.5,
+      1347.4453125,
+      927
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 12,
+   "runs": [
+    {
+     "text": "Hands-On Activity",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      487.125,
+      136.5
+     ]
+    },
+    {
+     "text": "Water Cycle in a Bag",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      247.3828125,
+      841.0546875,
+      347.8828125
+     ]
+    },
+    {
+     "text": "Draw the sun, a cloud and the ocean on a zip-top bag",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      192,
+      382.3828125,
+      960.4921875,
+      498.7734375
+     ]
+    },
+    {
+     "text": "Add about ¼ cup of water (a drop of blue food coloring is optional)",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      192,
+      522.1640625,
+      968.015625,
+      638.5546875
+     ]
+    },
+    {
+     "text": "Seal it well and tape it to a",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      192,
+      661.9453125,
+      693.6796875,
+      717.4453125
+     ]
+    },
+    {
+     "text": "sunny window",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      693.6796875,
+      661.9453125,
+      978.5859375,
+      717.4453125
+     ]
+    },
+    {
+     "text": "Check it over 1–3 days and record what you see",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      192,
+      740.8359375,
+      920.2734375,
+      857.2265625
+     ]
+    },
+    {
+     "text": "🔍 Look for…",
+     "sizePx": 28,
+     "sizePt": 21,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": true,
+     "svg": false,
+     "box": [
+      1114.078125,
+      362.4140625,
+      1385.2734375,
+      417.9140625
+     ]
+    },
+    {
+     "text": "Droplets forming near the top (",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1114.078125,
+      431.4140625,
+      1590.6328125,
+      531.609375
+     ]
+    },
+    {
+     "text": "condensation",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1124.953125,
+      483.609375,
+      1352.8125,
+      531.609375
+     ]
+    },
+    {
+     "text": ")",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1352.8125,
+      483.609375,
+      1363.6875,
+      531.609375
+     ]
+    },
+    {
+     "text": "Drops running down the sides (",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1114.078125,
+      550.8046875,
+      1592.1328125,
+      651
+     ]
+    },
+    {
+     "text": "precipitation",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1124.953125,
+      603,
+      1342.4296875,
+      651
+     ]
+    },
+    {
+     "text": ")",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1342.4296875,
+      603,
+      1353.3046875,
+      651
+     ]
+    },
+    {
+     "text": "Water pooling at the bottom (",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1114.078125,
+      670.1953125,
+      1570.640625,
+      770.390625
+     ]
+    },
+    {
+     "text": "collection",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1124.953125,
+      722.390625,
+      1289.484375,
+      770.390625
+     ]
+    },
+    {
+     "text": ")",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1289.484375,
+      722.390625,
+      1300.359375,
+      770.390625
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 13,
+   "runs": [
+    {
+     "text": "Check Your Understanding",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      657.140625,
+      136.5
+     ]
+    },
+    {
+     "text": "Quick Quiz",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      501.6796875,
+      243
+     ]
+    },
+    {
+     "text": "1. Water vapor turns into cloud droplets. What is this step called?",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      277.5,
+      1237.0546875,
+      330
+     ]
+    },
+    {
+     "text": "Show answer",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "Arial",
+     "weight": "600",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      353.53125,
+      335.71875,
+      386.53125
+     ]
+    },
+    {
+     "text": "2. What gives the water cycle its energy?",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      425.53125,
+      814.4296875,
+      478.03125
+     ]
+    },
+    {
+     "text": "Show answer",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "Arial",
+     "weight": "600",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      501.5625,
+      335.71875,
+      534.5625
+     ]
+    },
+    {
+     "text": "3. Name two forms of precipitation.",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      573.5625,
+      729.796875,
+      626.0625
+     ]
+    },
+    {
+     "text": "Show answer",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "Arial",
+     "weight": "600",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      649.59375,
+      335.71875,
+      682.59375
+     ]
+    },
+    {
+     "text": "4. Where is most of Earth's",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      721.59375,
+      587.625,
+      774.09375
+     ]
+    },
+    {
+     "text": "fresh",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      587.625,
+      721.59375,
+      669.140625,
+      774.09375
+     ]
+    },
+    {
+     "text": "water stored?",
+     "sizePx": 26,
+     "sizePt": 19.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      669.140625,
+      721.59375,
+      912.7265625,
+      774.09375
+     ]
+    },
+    {
+     "text": "Show answer",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "Arial",
+     "weight": "600",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      144,
+      797.625,
+      335.71875,
+      830.625
+     ]
+    }
+   ]
+  },
+  {
+   "slide": 14,
+   "runs": [
+    {
+     "text": "Wrap-Up",
+     "sizePx": 20,
+     "sizePt": 15,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      96,
+      286.7109375,
+      136.5
+     ]
+    },
+    {
+     "text": "Exit Ticket",
+     "sizePx": 50,
+     "sizePt": 37.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(11, 61, 92)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      120,
+      142.5,
+      484.4296875,
+      243
+     ]
+    },
+    {
+     "text": "You are a single drop of water starting in the ocean. In",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      165,
+      316.5,
+      1033.125,
+      364.5
+     ]
+    },
+    {
+     "text": "3–5 sentences",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      1033.125,
+      316.5,
+      1267.2890625,
+      364.5
+     ]
+    },
+    {
+     "text": ", describe your trip through the water cycle. Use at least",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      165,
+      316.5,
+      1701.8203125,
+      416.6953125
+     ]
+    },
+    {
+     "text": "three",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      612.1640625,
+      368.6953125,
+      700.9921875,
+      416.6953125
+     ]
+    },
+    {
+     "text": "of these words:",
+     "sizePx": 24,
+     "sizePt": 18,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "400",
+     "colour": "rgb(29, 43, 54)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      700.9921875,
+      368.6953125,
+      952.359375,
+      416.6953125
+     ]
+    },
+    {
+     "text": "evaporation · condensation · precipitation · runoff · infiltration · transpiration · groundwater",
+     "sizePx": 30,
+     "sizePt": 22.5,
+     "font": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+     "weight": "700",
+     "colour": "rgb(22, 115, 168)",
+     "stroke": null,
+     "emoji": false,
+     "svg": false,
+     "box": [
+      131.484375,
+      501.890625,
+      1788.515625,
+      627.140625
+     ]
+    }
+   ]
+  }
+ ]
+}

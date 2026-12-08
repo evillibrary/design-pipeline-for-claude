@@ -1,0 +1,15 @@
+{
+  "output": "deck-60s.mp4",
+  "size": [1080, 1920],
+  "fps": 30,
+  "audio": "sound.mjs",
+  "scenes": [
+    { "page": "scenes/1-before.html", "seconds": 9 },
+    { "page": "scenes/2-understand.html", "seconds": 9 },
+    { "page": "scenes/3-round1.html", "seconds": 11 },
+    { "page": "scenes/4-round2.html", "seconds": 7 },
+    { "page": "scenes/5-tweaks.html", "seconds": 8 },
+    { "page": "scenes/6-final.html", "seconds": 10 },
+    { "page": "scenes/7-end.html", "seconds": 6 }
+  ]
+}

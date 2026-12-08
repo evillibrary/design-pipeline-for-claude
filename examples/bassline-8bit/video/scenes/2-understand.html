@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>2 · Understand</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="../../shared/font.js"></script>
+<script src="../../shared/plugin.js"></script>
+<script src="../music.js"></script>
+<script src="common.js"></script>
+<style>
+  .item { position: absolute; left: var(--safe-left); width: 880px; display: flex; gap: 24px; align-items: flex-start; font-weight: 700; font-size: 54px; line-height: 1.16; }
+  .item span:last-child { text-wrap: balance; }
+  .item .n { flex: none; width: 66px; height: 66px; margin-top: 2px; border-radius: 50%; border: 6px solid var(--mark); color: var(--mark);
+    display: grid; place-items: center; font-size: 36px; line-height: 1; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="still" style="top: 290px">Three of the six are still there in its first try.</div>
+  <div class="item" id="i1" style="top: 1030px"><span class="n">1</span><span>All seven knobs look alike. Where's Cutoff?</span></div>
+  <div class="item" id="i2" style="top: 1180px"><span class="n">2</span><span>You only see a value while you point at it.</span></div>
+  <div class="item" id="i3" style="top: 1330px"><span class="n">3</span><span>There's no meter to show it's making a sound.</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = BL.bar(stage);
+  // What the skill does at step 1 (SKILL.md, "Understand"): walk through "Now" with screenshots,
+  // write brief.md (who plays it, the jobs, a friction list, measures), then stop with step 2's
+  // question. The example's brief has six friction items.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Bassline" }).script([
+    { kind: "user", text: "Start a design run for an 8-bit skin for my bass plugin.", typeAt: 0.3, cps: 40 },
+    { kind: "working", at: 2.2, until: 4.3 },
+    { kind: "status", text: "Opened `now.html` and took screenshots", at: 2.4 },
+    { kind: "status", text: "Went through each job, step by step", at: 2.9 },
+    { kind: "status", text: "Wrote `brief.md`", at: 3.4 },
+    { kind: "reply", text: "Six things get in the way of playing it. They're listed in `brief.md`.\n\nWhere should the references come from? I'd suggest I find new ones.", at: 4.3 },
+  ]);
+  // The before (scene 1), and the same page with Cutoff held so its value tooltip shows.
+  const before = BL.picture(stage, "../../before-slop/before-slop.png").at(72, 470);
+  const demo = BL.picture(stage, "../../before-slop/before-slop-demo.png").at(72, 470);
+  demo.el.classList.remove("frame");
+  // Rings round the problems, from art pixels on the before (400 x 225): the knob row, the
+  // tooltip over Cutoff, and the top right, where a meter would go.
+  const box = (ax, ay, aw, ah) => ({ x: before.x(ax), y: before.y(ay), w: aw * before.sc, h: ah * before.sc });
+  const rings = [
+    BL.ring(stage, { ...box(3, 64, 394, 66), seed: 3 }),
+    BL.ring(stage, { ...box(70, 61, 53, 23), seed: 5, radius: 18 }),
+    BL.ring(stage, { ...box(219, 22, 178, 41), seed: 8 }),
+  ];
+  const SWAP = 5.5, T = [6.1, 7.4, 8.7];   // when each problem is circled
+  Scene.define({
+    seconds: 10,
+    start: 7,
+    cues: [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.3 },
+      ...T.map((at) => ({ at, sound: "scribble", len: 0.4 })),
+      ...T.map((at) => ({ at: at + 0.45, sound: "mark" })),
+    ],
+    render(t) {
+      const { range, show, ease } = Scene;
+      const b = range(t, 0, 0.3);
+      bar.set(0, range(t, 0.15, 0.6));
+      show(bar.el, b, `translateY(${(1 - b) * -20}px)`);
+      const [c, d] = BL.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("still"), d, `translateY(${(1 - d) * 20}px)`);
+      show(before.el, d, `translateY(${(1 - d) * 40}px)`);
+      show(demo.el, d * range(t, T[1] - 0.35, T[1] - 0.1, ease.linear), `translateY(${(1 - d) * 40}px)`);
+      // The ring being talked about at full strength, the earlier ones faded back.
+      rings.forEach((r, i) => { r.draw(t, T[i], 0.45); r.opacity(i < 2 && t > T[i + 1] ? 0.35 : 1); });
+      ["i1", "i2", "i3"].forEach((id, i) => {
+        const p = range(t, T[i] + 0.3, T[i] + 0.65);
+        show($(id), p, `translateX(${(1 - p) * -30}px)`);
+      });
+    },
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+{
+ "room": {
+  "screen_mm": 2000,
+  "back_row_mm": 8000,
+  "hand_mm": 400,
+  "slide_mm": 338.65819999999997
+ },
+ "slides": 15,
+ "smallestText": {
+  "pt": 13,
+  "atBack": 3.8,
+  "text": "groundwater",
+  "slide": 5
+ },
+ "mainText": {
+  "pt": 19,
+  "atBack": 5.6
+ },
+ "wordsTooSmall": {
+  "words": 809,
+  "share": 0.91,
+  "rule": "reads smaller than 8-point print from the back row"
+ },
+ "weakestContrast": {
+  "ratio": 1.1,
+  "text": "5 minutes",
+  "slide": 3,
+  "colour": "#7ec8e3",
+  "behind": "#f2a541"
+ },
+ "washedOut": {
+  "ratio": 1.1,
+  "text": "5 minutes",
+  "slide": 3,
+  "flare": 0.25
+ },
+ "words": {
+  "max": 103,
+  "maxSlide": 12,
+  "average": 59.5,
+  "total": 893
+ },
+ "fonts": {
+  "Segoe UI": 893
+ },
+ "perSlide": [
+  {
+   "slide": 1,
+   "words": 18
+  },
+  {
+   "slide": 2,
+   "words": 41
+  },
+  {
+   "slide": 3,
+   "words": 41
+  },
+  {
+   "slide": 4,
+   "words": 67
+  },
+  {
+   "slide": 5,
+   "words": 12
+  },
+  {
+   "slide": 6,
+   "words": 80
+  },
+  {
+   "slide": 7,
+   "words": 83
+  },
+  {
+   "slide": 8,
+   "words": 79
+  },
+  {
+   "slide": 9,
+   "words": 84
+  },
+  {
+   "slide": 10,
+   "words": 55
+  },
+  {
+   "slide": 11,
+   "words": 68
+  },
+  {
+   "slide": 12,
+   "words": 103
+  },
+  {
+   "slide": 13,
+   "words": 59
+  },
+  {
+   "slide": 14,
+   "words": 56
+  },
+  {
+   "slide": 15,
+   "words": 47
+  }
+ ],
+ "colours": {
+  "count": 18,
+  "gradients": 0,
+  "pictures": 0,
+  "list": [
+   "000000",
+   "0b3c5d",
+   "1d70a2",
+   "2e7d4f",
+   "4c9f70",
+   "4f81bd",
+   "55606b",
+   "6e5540",
+   "7ec8e3",
+   "8c6a4f",
+   "c9d3db",
+   "d6eef8",
+   "ddf0f8",
+   "e3ecf1",
+   "e6ecf0",
+   "f2a541",
+   "f4fafd",
+   "ffffff"
+  ]
+ },
+ "overflow": [],
+ "layouts": [
+  "Title Slide",
+  "Title and Content",
+  "Section Header",
+  "Two Content",
+  "Comparison",
+  "Title Only",
+  "Blank",
+  "Content with Caption",
+  "Picture with Caption",
+  "Title and Vertical Text",
+  "Vertical Title and Text"
+ ],
+ "slideLayouts": [
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank",
+  "Blank"
+ ],
+ "fontFiles": [
+  {
+   "name": "Calibri",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Segoe UI",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Aptos",
+   "embedded": false,
+   "embeddable": true
+  }
+ ]
+}

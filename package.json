@@ -1,0 +1,9 @@
+{
+  "name": "design-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Inspiration library and design workflow tools",
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

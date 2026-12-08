@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<title>Paraffin Moths · 2c Lamplight · tweaks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../kit/tweaks.css">
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #1f1f1f; background: #3b3a38; }
+  .top { display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; padding: 10px 20px; color: #eee; }
+  .top strong { font-size: 16px; }
+  .top span { color: #bbb; font-size: 14px; }
+  .top a { color: #f0c98a; }
+  .stages { display: flex; gap: 18px; align-items: flex-start; padding: 6px 20px 20px; --h: min(calc(100vh - 92px), calc((100vw - 460px) / 2.08)); }
+  figure { margin: 0; }
+  figcaption { color: #ccc; font-size: 13px; margin-top: 5px; }
+  iframe.stage { display: block; border: 0; height: var(--h); background: #555; box-shadow: 0 2px 10px rgb(0 0 0 / .4); }
+  @media (max-width: 800px) { .stages { flex-direction: column; --h: 80vh; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <strong>2c Lamplight: tweaks</strong>
+  <span>Press <b>Tweaks</b> (bottom right). Every change redraws all three; the poster takes a moment. When it looks right, <b>Copy values</b> and paste into chat.</span>
+  <a href="index.html">← rounds</a>
+</div>
+<div class="stages">
+  <figure><iframe class="stage" src="round2.html?v=2c&f=poster" style="aspect-ratio: 3030 / 4260" title="A3 poster"></iframe><figcaption>A3 poster</figcaption></figure>
+  <figure><iframe class="stage" src="round2.html?v=2c&f=feed" style="aspect-ratio: 1080 / 1350" title="4:5 feed post"></iframe><figcaption>4:5 feed post</figcaption></figure>
+  <figure><iframe class="stage" src="round2.html?v=2c&f=story" style="aspect-ratio: 1080 / 1920" title="Story"></iframe><figcaption>Story (text kept clear of the app's bars)</figcaption></figure>
+</div>
+<script src="shared/facts.js"></script>
+<script src="round2.js"></script>
+<script src="shared/tweaks.config.js"></script>
+<script src="../../kit/tweaks.js"></script>
+</body>
+</html>

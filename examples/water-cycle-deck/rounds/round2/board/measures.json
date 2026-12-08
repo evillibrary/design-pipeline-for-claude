@@ -1,0 +1,142 @@
+{
+ "room": {
+  "screen_mm": 2000,
+  "back_row_mm": 8000,
+  "hand_mm": 400,
+  "slide_mm": 338.65819999999997
+ },
+ "slides": 9,
+ "smallestText": {
+  "pt": 28,
+  "atBack": 8.3,
+  "text": "1",
+  "slide": 3
+ },
+ "mainText": {
+  "pt": 36,
+  "atBack": 10.6
+ },
+ "wordsTooSmall": {
+  "words": 0,
+  "share": 0.0,
+  "rule": "reads smaller than 8-point print from the back row"
+ },
+ "weakestContrast": {
+  "ratio": 5.2,
+  "text": "1",
+  "slide": 3,
+  "colour": "#ffffff",
+  "behind": "#c2410c"
+ },
+ "washedOut": {
+  "ratio": 3.0,
+  "text": "1",
+  "slide": 4,
+  "flare": 0.25
+ },
+ "words": {
+  "max": 30,
+  "maxSlide": 6,
+  "average": 20.9,
+  "total": 188
+ },
+ "fonts": {
+  "Barlow": 142,
+  "Barlow Condensed": 46
+ },
+ "perSlide": [
+  {
+   "slide": 1,
+   "words": 11
+  },
+  {
+   "slide": 2,
+   "words": 20
+  },
+  {
+   "slide": 3,
+   "words": 13
+  },
+  {
+   "slide": 4,
+   "words": 23
+  },
+  {
+   "slide": 5,
+   "words": 25
+  },
+  {
+   "slide": 6,
+   "words": 30
+  },
+  {
+   "slide": 7,
+   "words": 27
+  },
+  {
+   "slide": 8,
+   "words": 11
+  },
+  {
+   "slide": 9,
+   "words": 28
+  }
+ ],
+ "colours": {
+  "count": 13,
+  "gradients": 0,
+  "pictures": 0,
+  "list": [
+   "14181f",
+   "1c64c8",
+   "237a3b",
+   "3d4652",
+   "52606d",
+   "9cc3ec",
+   "c2410c",
+   "c9cec6",
+   "d5d8dd",
+   "e3e6e1",
+   "f1f3f5",
+   "f2a93b",
+   "ffffff"
+  ]
+ },
+ "overflow": [],
+ "layouts": [
+  "Title",
+  "Title and text",
+  "Question",
+  "Diagram and text",
+  "Diagram",
+  "Blank"
+ ],
+ "slideLayouts": [
+  "Title",
+  "Question",
+  "Diagram",
+  "Diagram and text",
+  "Diagram",
+  "Diagram",
+  "Diagram",
+  "Diagram",
+  "Title and text"
+ ],
+ "fontFiles": [
+  {
+   "name": "Barlow Condensed",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Barlow",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Aptos",
+   "embedded": false,
+   "embeddable": true
+  }
+ ]
+}

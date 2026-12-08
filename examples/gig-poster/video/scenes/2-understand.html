@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>2 · Understand</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .item { position: absolute; left: var(--safe-left); width: 880px; display: flex; gap: 24px; align-items: flex-start; font-weight: 700; font-size: 52px; line-height: 1.16; }
+  .item span:last-child { text-wrap: balance; }
+  .item .n { flex: none; width: 66px; height: 66px; margin-top: 0; border-radius: 50%; border: 6px solid var(--mark); color: var(--mark);
+    display: grid; place-items: center; font-size: 36px; line-height: 1; }
+  /* The phone's reply bar, over the bottom 340 px of the story, where the app covers it. */
+  #replybar { z-index: 3; background: rgb(10 10 12 / .72); border-top: 3px solid rgb(255 255 255 / .35); }
+  #replybar::after { content: ""; position: absolute; left: 7%; right: 7%; top: 26%; height: 34%; border-radius: 999px; border: 3px solid rgb(255 255 255 / .55); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="abs" id="replybar"></div>
+  <div class="item" id="i1" style="top: 1070px"><span class="n">2</span><span>Cartoon butterflies, one shape stamped ten times.</span></div>
+  <div class="item" id="i2" style="top: 1220px"><span class="n">4</span><span>The name is stretched wide, in a stand-in font.</span></div>
+  <div class="item" id="i3" style="top: 1370px"><span class="n">8</span><span>On the story, doors and tickets sit under the reply bar.</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = GP.bar(stage);
+  // Step 1 for a graphic (workflows/graphics.md): render the before at each size,
+  // measure it, and write brief.md. The example's brief lists nine friction items; three of them,
+  // with their numbers there, are ringed here.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Paraffin Moths poster" }).script([
+    { kind: "user", text: "Start a design run for a gig poster and social posts for Paraffin Moths.", typeAt: 0.3, cps: 50 },
+    { kind: "working", at: 2.0, until: 3.9 },
+    { kind: "status", text: "Rendered the before at each size", at: 2.15 },
+    { kind: "status", text: "Measured the type, contrast and safe areas", at: 2.65 },
+    { kind: "status", text: "Wrote `brief.md`", at: 3.15 },
+    { kind: "reply", text: "Nine things get in the way. They're listed in `brief.md`, with the measures.", at: 3.9 },
+  ]);
+  // The before's own pictures; ring boxes are in their pixels (before-slop/*.svg): one of the ten
+  // stamped moths (translate 815,665, about 124 wide), the name (PARAFFIN and MOTHS, x 100 to
+  // 1100), and the story's doors and tickets (baseline 1636, size 54) in its bottom 340 px.
+  const B = "../../before-slop/";
+  const poster = GP.pic(stage, B + "poster-A3.png", { width: 480, srcW: 1200, srcH: 1697 }).at(72, 330);
+  const story = GP.pic(stage, B + "story-1080x1920.png", { width: 360, srcW: 1080, srcH: 1920 }).at(592, 330);
+  const rb = story.box(0, 1580, 1080, 340, 0);
+  Object.assign($("replybar").style, { left: rb.x + "px", top: rb.y + "px", width: rb.w + "px", height: rb.h + "px" });
+  const rings = [
+    GP.ring(stage, { ...poster.box(738, 600, 156, 124), seed: 3, radius: 20 }),
+    GP.ring(stage, { ...poster.box(90, 108, 1020, 456), seed: 5 }),
+    GP.ring(stage, { ...story.box(78, 1590, 924, 58, 8), seed: 8, radius: 14 }),
+  ];
+  const SWAP = 4.6, T = [5.1, 6.4, 7.7];   // when each problem is shown
+  Scene.define({
+    seconds: 9,
+    start: 10,
+    cues: [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.3 },
+      ...T.map((at) => ({ at: at + 0.15, sound: "scribble", len: 0.4 })),
+      ...T.map((at) => ({ at: at + 0.6, sound: "mark" })),
+    ],
+    render(t) {
+      const { range, show } = Scene;
+      const b = range(t, 0, 0.3);
+      bar.set(0, range(t, 0.15, 0.6));
+      show(bar.el, b, `translateY(${(1 - b) * -20}px)`);
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show(poster.el, d, `translateY(${(1 - d) * 40}px)`);
+      const d2 = range(t, SWAP + 0.2, SWAP + 0.55);
+      show(story.el, d2, `translateY(${(1 - d2) * 40}px)`);
+      show($("replybar"), range(t, T[2] - 0.3, T[2]));
+      // The problems ringed one after another; each stays.
+      rings.forEach((r, i) => r.draw(t, T[i] + 0.15, 0.45));
+      ["i1", "i2", "i3"].forEach((id, i) => {
+        const p = range(t, T[i] + 0.4, T[i] + 0.75);
+        show($(id), p, `translateX(${(1 - p) * -30}px)`);
+      });
+    },
+  });
+</script>
+</body>
+</html>

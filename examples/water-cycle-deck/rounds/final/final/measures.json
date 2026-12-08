@@ -1,0 +1,196 @@
+{
+ "room": {
+  "screen_mm": 2000,
+  "back_row_mm": 8000,
+  "hand_mm": 400,
+  "slide_mm": 338.65819999999997
+ },
+ "slides": 20,
+ "smallestText": {
+  "pt": 29,
+  "atBack": 8.6,
+  "text": "1",
+  "slide": 5
+ },
+ "mainText": {
+  "pt": 36,
+  "atBack": 10.6
+ },
+ "wordsTooSmall": {
+  "words": 0,
+  "share": 0.0,
+  "rule": "reads smaller than 8-point print from the back row"
+ },
+ "weakestContrast": {
+  "ratio": 5.0,
+  "text": "1",
+  "slide": 6,
+  "colour": "#ffffff",
+  "behind": "#b5532e"
+ },
+ "washedOut": {
+  "ratio": 2.8,
+  "text": "2",
+  "slide": 6,
+  "flare": 0.25
+ },
+ "words": {
+  "max": 30,
+  "maxSlide": 10,
+  "average": 23.0,
+  "total": 460
+ },
+ "fonts": {
+  "Lato": 391,
+  "IBM Plex Serif": 69
+ },
+ "perSlide": [
+  {
+   "slide": 1,
+   "words": 11
+  },
+  {
+   "slide": 2,
+   "words": 24
+  },
+  {
+   "slide": 3,
+   "words": 20
+  },
+  {
+   "slide": 4,
+   "words": 26
+  },
+  {
+   "slide": 5,
+   "words": 17
+  },
+  {
+   "slide": 6,
+   "words": 25
+  },
+  {
+   "slide": 7,
+   "words": 27
+  },
+  {
+   "slide": 8,
+   "words": 24
+  },
+  {
+   "slide": 9,
+   "words": 27
+  },
+  {
+   "slide": 10,
+   "words": 30
+  },
+  {
+   "slide": 11,
+   "words": 25
+  },
+  {
+   "slide": 12,
+   "words": 29
+  },
+  {
+   "slide": 13,
+   "words": 15
+  },
+  {
+   "slide": 14,
+   "words": 26
+  },
+  {
+   "slide": 15,
+   "words": 30
+  },
+  {
+   "slide": 16,
+   "words": 13
+  },
+  {
+   "slide": 17,
+   "words": 15
+  },
+  {
+   "slide": 18,
+   "words": 28
+  },
+  {
+   "slide": 19,
+   "words": 27
+  },
+  {
+   "slide": 20,
+   "words": 21
+  }
+ ],
+ "colours": {
+  "count": 12,
+  "gradients": 0,
+  "pictures": 0,
+  "list": [
+   "0d5c5c",
+   "22313a",
+   "3e4c55",
+   "8fbfc4",
+   "b5532e",
+   "b9ac85",
+   "d6d2c6",
+   "d9cfae",
+   "e9b44c",
+   "eaf1ef",
+   "fbf8f1",
+   "ffffff"
+  ]
+ },
+ "overflow": [],
+ "layouts": [
+  "Title",
+  "Title and text",
+  "Question",
+  "Diagram and text",
+  "Diagram",
+  "Blank"
+ ],
+ "slideLayouts": [
+  "Title",
+  "Title and text",
+  "Question",
+  "Title and text",
+  "Diagram and text",
+  "Diagram and text",
+  "Diagram and text",
+  "Diagram and text",
+  "Diagram and text",
+  "Title and text",
+  "Diagram and text",
+  "Title and text",
+  "Title and text",
+  "Title and text",
+  "Title and text",
+  "Title and text",
+  "Diagram",
+  "Title and text",
+  "Title and text",
+  "Title and text"
+ ],
+ "fontFiles": [
+  {
+   "name": "IBM Plex Serif",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Lato",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Aptos",
+   "embedded": false,
+   "embeddable": true
+  }
+ ]
+}

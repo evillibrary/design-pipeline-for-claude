@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>5 · Tweaks</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="../../../../kit/tweaks.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="../../shared/font.js"></script>
+<script src="../../shared/synth.js"></script>
+<script src="../../shared/plugin.js"></script>
+<script src="../../shared/themes.js"></script>
+<script src="../../shared/skin.js"></script>
+<script src="../music.js"></script>
+<script src="common.js"></script>
+<style>
+  /* The example's real tweaks panel, enlarged to the full width so its words are readable. Only
+     the two controls that move, whole, and Copy values: no heading or small notes. */
+  #panelView { position: absolute; left: 72px; top: 1070px; width: 880px; overflow: hidden; border-radius: 24px;
+    box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); }
+  #panelBox { position: absolute; left: 0; top: 0; width: 340px; transform: scale(var(--k)); transform-origin: 0 0; --k: 2.588; }
+  #stage .tw { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; transform: none !important;
+    visibility: visible !important; border-radius: 0; box-shadow: none; }
+  #stage .tw, #stage .tw * { font-family: "Noto Sans", sans-serif !important; }
+  #stage .tw-head, #stage .tw legend, #stage .tw-note, #stage .tw-dock, #stage .tw-close { display: none !important; }
+  #stage .tw fieldset { padding: 0; border: 0; }
+  #stage .tw-body { flex: none; overflow: hidden; padding: 6px 16px; scrollbar-width: none; }
+  #stage .tw-row { padding: 8px 0; }
+  .tw-toggle { display: none !important; }
+  #press { position: absolute; border: 7px solid var(--pick); border-radius: 18px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="eye" style="top: 290px">Then you fine&#8209;tune it by eye.</div>
+  <div class="caption" id="copy" style="top: 290px">When it looks right, you paste the values into the chat.</div>
+  <div id="panelView"><div id="panelBox"></div></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = BL.bar(stage);
+  // Step 8: the tweaks panel (kit/tweaks.js with the example's shared/tweaks.config.js), opened on
+  // the pick as plugin.html?theme=2a&tweak opens it. Nobody tuned the example, so every change
+  // here goes back to where it started.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Bassline" }).script([
+    { kind: "reply", text: "Round 2 is ready: three takes on Cartridge sticker.", history: true },
+    { kind: "user", text: "Bassline 8-bit skin, round 2 picks:\n- 2a Values showing (take further)", pasteAt: 0.2, at: 0.75 },
+    { kind: "working", at: 0.9, until: 2.0 },
+    { kind: "status", text: "Set up the tweaks panel on 2a", at: 1.1 },
+    { kind: "reply", text: "The tweaks panel is ready. Every colour and style choice is a control.", at: 2.0 },
+  ]);
+  const tp = BL.plugin(stage, { theme: "2a", width: 880 }).at(72, 530);
+  window.baseTheme = JSON.parse(JSON.stringify(THEMES["2a"]));
+  window.theme = JSON.parse(JSON.stringify(window.baseTheme));
+  window.applyTheme = (t) => { window.theme = t; tp.theme = t; };
+  const press = document.createElement("div");
+  press.id = "press";
+  stage.append(press);
+
+  Scene.wait((async () => {
+    const load = (src) => new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = j; document.head.append(s); });
+    await load("../../shared/tweaks.config.js");
+    // Its own store, so nothing saved from playing with the real page comes in.
+    window.tweaksConfig.store = "tweaks:video-scene";
+    try { localStorage.removeItem("tweaks:video-scene"); localStorage.removeItem("tweaks:video-scene:dock"); } catch { /* fine */ }
+    await load("../../../../kit/tweaks.js");
+    $("panelBox").append(document.querySelector(".tw"));
+    document.querySelector(".tw-toggle").click();   // open it
+    document.activeElement?.blur();
+  })());
+
+  const SWAP = 2.6, TW = 2.8;
+  // The red changes twice and comes back, then the scanlines go up and back down.
+  const RED = [[0, "#d83a28"], [TW + 0.6, "#e8702a"], [TW + 1.0, "#8a4fd8"], [TW + 1.4, "#d83a28"]];
+  const colourAt = (t) => RED.filter(([at]) => t >= at).pop()[1];
+  const scanAt = (t) => Scene.keys(t, [[TW + 2.1, 0], [TW + 2.5, 0.45], [TW + 2.8, 0.45], [TW + 3.1, 0]], Scene.ease.inOut);
+  const COPY = TW + 3.4;
+
+  function set(id, value, kind) {
+    const el = document.getElementById("tw-" + id);
+    if (!el) return;
+    const v = String(kind === "range" ? Math.round(value / 0.05) * 0.05 : value);
+    if (el.value !== v && !(kind === "range" && Math.abs(+el.value - +v) < 1e-6)) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
+
+  Scene.define({
+    seconds: 7,
+    start: 36,
+    setup() {
+      // Only the two rows that move.
+      const keep = ["pal_red", "scanlines"].map((id) => document.getElementById("tw-" + id).closest(".tw-row"));
+      document.querySelectorAll(".tw-row").forEach((r) => { if (!keep.includes(r)) r.style.display = "none"; });
+      document.querySelectorAll(".tw fieldset").forEach((f) => { if (!keep.some((r) => f.contains(r))) f.style.display = "none"; });
+      $("panelView").style.height = $("panelBox").offsetHeight * 2.588 + "px";
+    },
+    cues: [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.35 },
+      ...RED.slice(1).map(([at]) => ({ at, sound: "tick" })),
+      { at: TW + 2.1, sound: "zip", from: 400, to: 1100, len: 0.4 }, { at: TW + 2.8, sound: "zip", from: 1100, to: 400, len: 0.3 },
+      { at: COPY, sound: "mark" },
+    ],
+    render(t) {
+      const { range, show, ease } = Scene, g = Scene.start + t;
+      bar.set(4, range(t, 0.75, 1.15));
+      const [c, d] = BL.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("eye"), d * (1 - range(t, COPY - 0.2, COPY, ease.linear)));
+      show($("copy"), range(t, COPY, COPY + 0.3));
+      show(tp.el, d, `translateY(${(1 - d) * 40}px)`);
+      const pp = range(t, TW, TW + 0.35);
+      show($("panelView"), pp, `translateY(${(1 - pp) * 60}px)`);
+      set("pal_red", colourAt(t));
+      set("scanlines", scanAt(t), "range");
+      // A ring round Copy values.
+      const copy = document.querySelector(".tw-copy");
+      if (copy && t >= COPY - 0.1) {
+        const r = copy.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = Scene.capture ? 1 : s.width / 1080;
+        Object.assign(press.style, { left: (r.left - s.left) / k - 12 + "px", top: (r.top - s.top) / k - 12 + "px", width: r.width / k + 24 + "px", height: r.height / k + 24 + "px" });
+      }
+      show(press, range(t, COPY, COPY + 0.15), `scale(${1.15 - 0.15 * range(t, COPY, COPY + 0.25, ease.back)})`);
+      if (d > 0) tp.draw(BL.playing(g));
+    },
+  });
+</script>
+</body>
+</html>

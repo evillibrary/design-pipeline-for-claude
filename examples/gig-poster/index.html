@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<title>Paraffin Moths · gig poster · rounds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1f1f1f; --muted: #666; --line: #ddd; --pick: #c2410c; --ok: #15803d; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: #f3f3f1; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 24px; background: #f3f3f1; border-bottom: 1px solid var(--line); }
+  .bar strong { margin-right: 10px; }
+  .bar button { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 5px 13px; font: inherit; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bar button:disabled { opacity: .4; cursor: default; }
+  .bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .bar .copy { margin-left: auto; background: var(--pick); color: #fff; border-color: var(--pick); }
+  main { padding: 18px 24px 60px; max-width: 2400px; }
+  .intro { max-width: 900px; margin: 0 0 18px; }
+  .intro h1 { margin: 0 0 6px; font-size: 24px; }
+  .intro p { margin: 0 0 8px; }
+  .help { color: var(--muted); font-size: 14px; }
+  .row { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 16px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .row.ticked { outline: 3px solid var(--pick); }
+  .row.before { background: #fbfaf7; }
+  .row.before figure img { height: calc(var(--h, 520px) * 0.7); }
+  figure { margin: 0; }
+  figure img { display: block; height: var(--h, 520px); width: auto; border-radius: 3px; box-shadow: 0 1px 4px rgb(0 0 0 / .18); }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 5px; }
+  figcaption a { margin-left: 8px; }
+  .info { flex: 1 1 300px; min-width: 280px; max-width: 560px; }
+  .info h2 { margin: 0 0 4px; font-size: 19px; }
+  .info .blurb { margin: 0 0 10px; }
+  table { border-collapse: collapse; font-size: 13.5px; margin: 0 0 10px; }
+  th { text-align: left; font-weight: 600; padding: 2px 12px 2px 0; color: var(--muted); }
+  td { padding: 2px 12px 2px 0; vertical-align: top; }
+  td:first-child { color: var(--muted); white-space: nowrap; }
+  .fixes { margin: 0 0 10px; padding: 0; list-style: none; font-size: 13.5px; }
+  .fixes li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  .fixes li.no::before { content: "· "; color: #aaa; }
+  .fixes li.no { color: #999; }
+  label.tick { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; margin: 4px 0 6px; }
+  textarea { display: block; width: 100%; box-sizing: border-box; min-height: 56px; font: inherit; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; }
+  .overview { display: block; max-width: 100%; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
+  @media (max-width: 700px) { .bar, main { padding-left: 12px; padding-right: 12px; } figure img { height: auto; width: 100%; } table { display: block; max-width: 100%; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>Paraffin Moths · gig poster</strong>
+  <button data-view="1">Round 1</button>
+  <button data-view="2">Round 2</button>
+  <button data-view="tweaks">Tweaks</button>
+  <button data-view="final">Final</button>
+  <span class="sep"></span>
+  <button data-size="380" title="Smaller pictures">S</button>
+  <button data-size="520" title="Medium">M</button>
+  <button data-size="760" title="Large">L</button>
+  <button class="copy" id="copy">Copy picks</button>
+</div>
+<main id="main"></main>
+
+<script src="shared/facts.js"></script>
+<script>window.MEASURES = {};</script>
+<script src="renders/round1/measures.js"></script>
+<script src="round1.js"></script>
+<script>window.R1 = window.DIRECTIONS;</script>
+<script src="renders/round2/measures.js"></script>
+<script src="round2.js"></script>
+<script>window.R2 = window.DIRECTIONS;</script>
+<script src="renders/final/measures.js"></script>
+<script>
+  // The friction list from brief.md, short.
+  const FRICTION = {
+    1: "Looks like a band, not a template",
+    2: "Real moths, drawn (not cartoon butterflies)",
+    3: "A real lamp, drawn (not clip-art)",
+    4: "Band name in its own letters (not stretched), same on every computer",
+    5: "One type system, two typefaces at most",
+    6: "Print-ready: bleed, PDF, 300 dpi (final)",
+    7: "Four sizes, each designed (round 2)",
+    8: "Story facts clear of the app's bars (round 2)",
+    9: "A printed surface: ink, paper, texture",
+  };
+  const ROUNDS = {
+    1: {
+      dirs: window.R1, formats: ["poster", "feed"], page: "round1.html",
+      title: "Round 1: five directions",
+      intro: "The same gig in five different looks, each drawn as an A3 poster and a 4:5 feed post. The moth and the lamp are drawn once in code and printed in each direction's own technique. Round 2 adds the story and the square for the ones you pick.",
+    },
+    2: {
+      dirs: window.R2, formats: ["poster", "feed", "story"], page: "round2.html",
+      title: "Round 2: three takes on the specimen plate",
+      intro: "Round 1's pick, the specimen plate, taken three ways that differ in layout and treatment. Each is shown as the A3 poster, the 4:5 feed post and the 9:16 story, where a plate layout is hardest. The moth is redrawn so it can only be a moth: feathered antennae, a stout furry body, forewings swept forward over small hindwings. The square comes with the final.",
+      from: { round: 1, id: "plate" },
+    },
+  };
+  const LABEL = { poster: "A3 poster", feed: "4:5 feed post", story: "Story", square: "Square" };
+  window.MEASURES ||= {};
+  const RATIO = { poster: 3030 / 4260, feed: 1080 / 1350, story: 1080 / 1920, square: 1 };
+
+  // Opens on the final.
+  let view = localStorage.getItem("moths-view-f") || "final";
+  if (!ROUNDS[view] && view !== "tweaks" && view !== "final") view = "final";
+  let size = +(localStorage.getItem("moths-size") || 520);
+  const main = document.getElementById("main");
+  const esc = (s) => String(s).replace(/[&<"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;" })[c]);
+  const stateOf = (v) => JSON.parse(localStorage.getItem("moths-round" + v) || "{}");
+  const save = (v, state) => localStorage.setItem("moths-round" + v, JSON.stringify(state));
+
+  function fig(src, cap, open, f) {
+    return `<figure><a href="${src}" target="_blank"><img src="${src}" alt="${esc(cap)}" style="aspect-ratio:${RATIO[f] || "auto"}"></a>
+      <figcaption>${esc(cap)}${open ? `<a href="${open}" target="_blank">open ↗</a>` : ""}</figcaption></figure>`;
+  }
+
+  function beforeRow() {
+    const el = document.createElement("section");
+    el.className = "row before";
+    el.innerHTML = fig("before-slop/poster-A3.png", "A3 poster", "before-slop/preview.html", "poster")
+      + fig("before-slop/post-square-1080.png", "Feed post (square)", "", "square")
+      + fig("before-slop/story-1080x1920.png", "Story", "", "story")
+      + `<div class="info"><h2>Before</h2>
+        <p class="blurb">What a fresh Claude made from one sentence, without this method: the same band, date and venue. Dark navy, an amber glow, a clip-art lamp, cartoon butterflies, a stretched condensed font. It reads well; it just looks like a thousand other posters.</p>
+        <table>
+          <tr><td>Facts</td><td>7 of 7</td></tr>
+          <tr><td>Words</td><td>17, 17, 20</td></tr>
+          <tr><td>Weakest contrast</td><td>7.3:1</td></tr>
+          <tr><td>Date, venue capitals</td><td>15 mm, 11 mm</td></tr>
+          <tr><td>Fonts</td><td>Impact (stand-in for a missing font), Georgia</td></tr>
+          <tr><td>Safe area</td><td>Story: doors and tickets under the reply bar</td></tr>
+          <tr><td>Print</td><td>No bleed, no PDF, about 100 dpi</td></tr>
+        </table>
+        <p class="help">How it was made: <a href="before-slop/transcript.md" target="_blank">transcript ↗</a></p></div>`;
+    return el;
+  }
+
+  function measuresTable(m, formats) {
+    if (!m) return "<p class='help'>Measures: run shoot.mjs.</p>";
+    const cell = (f, fn) => (m[f] ? fn(m[f]) : "–");
+    const row = (label, fn) => `<tr><td>${label}</td>${formats.map((f) => `<td>${cell(f, fn)}</td>`).join("")}</tr>`;
+    return `<table><tr><th></th>${formats.map((f) => `<th>${LABEL[f]}</th>`).join("")}</tr>
+      ${row("Facts", (x) => x.facts)}
+      ${row("Words", (x) => x.words)}
+      ${row("Weakest contrast", (x) => `${x.weakest.contrast}:1`)}
+      ${row("Smallest text", (x) => (x.smallest.mm ? `${x.smallest.mm} mm type` : `${x.smallest.px} px`))}
+      ${row("Safe area", (x) => (x.outsideSafe.length ? "<b>" + esc(x.outsideSafe.join(", ")) + "</b>" : "all inside"))}
+      ${m.poster && m.poster.dateCapMm ? `<tr><td>Date, venue capitals</td><td colspan="${formats.length}">${m.poster.dateCapMm} mm, ${m.poster.venueCapMm} mm on the poster (10 mm reads from 3 m)</td></tr>` : ""}
+      ${row("Fonts", (x) => esc(x.fonts.join(", ")))}
+    </table>`;
+  }
+  const fixesList = (fx) => `<ul class="fixes">${Object.entries(FRICTION).map(([n, f]) => `<li class="${fx.includes(+n) ? "" : "no"}">${esc(f)}</li>`).join("")}</ul>`;
+
+  function dirRow(v, id, state) {
+    const R = ROUNDS[v], d = R.dirs[id], m = (MEASURES["round" + v] || {})[id], s = state[id] || {};
+    const el = document.createElement("section");
+    el.className = "row" + (s.pick ? " ticked" : "");
+    el.innerHTML = R.formats.map((f) => fig(`renders/round${v}/${id}-${f}.jpg`, LABEL[f], `${R.page}?v=${id}&f=${f}`, f)).join("")
+      + `<div class="info"><h2>${esc(d.name)}</h2>
+        <p class="blurb">${esc(d.blurb)}</p>
+        ${measuresTable(m, R.formats)}
+        ${fixesList(d.fixes || [])}
+        <label class="tick"><input type="checkbox" ${s.pick ? "checked" : ""}> Take further</label>
+        <textarea placeholder="Note: what you like, what you'd change">${esc(s.note || "")}</textarea></div>`;
+    el.querySelector("input").onchange = (e) => { (state[id] ||= {}).pick = e.target.checked; el.classList.toggle("ticked", e.target.checked); save(v, state); };
+    el.querySelector("textarea").oninput = (e) => { (state[id] ||= {}).note = e.target.value; save(v, state); };
+    return el;
+  }
+
+  function pickRow({ round, id }) {
+    const P = ROUNDS[round], d = P.dirs[id], el = document.createElement("section");
+    el.className = "row before";
+    el.innerHTML = P.formats.map((f) => fig(`renders/round${round}/${id}-${f}.jpg`, LABEL[f], `${P.page}?v=${id}&f=${f}`, f)).join("")
+      + `<div class="info"><h2>${esc(d.name)} <small style="font-weight:400;color:var(--muted)">(round ${round}, picked)</small></h2><p class="blurb">${esc(d.blurb)}</p></div>`;
+    return el;
+  }
+
+  function show() {
+    localStorage.setItem("moths-view-f", view); localStorage.setItem("moths-size", size);
+    document.body.style.setProperty("--h", size + "px");
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    document.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.size === size));
+    main.replaceChildren();
+    if (view === "final") {
+      const E = "export/final/", m = (MEASURES.final || {}).final || {};
+      const files = [["paraffin-moths-A3-poster-300dpi.png", "A3 poster", "poster"], ["paraffin-moths-feed-1080x1350.png", "4:5 feed post", "feed"], ["paraffin-moths-story-1080x1920.png", "Story", "story"], ["paraffin-moths-square-3000.png", "Square", "square"]];
+      main.innerHTML = `<div class="intro"><h1>Final: Lamplight, tuned by Stephen</h1>
+        <p>Round 2's pick, 2c Lamplight, with Stephen's own tuning from the tweaks page: a deeper amber light with a softer edge, a bigger moth, a bigger venue line, more paper grain. Exported as the print poster and three social images.</p>
+        <p><a href="${E}paraffin-moths-A3-poster.pdf" target="_blank"><b>A3 poster PDF ↗</b></a> (303 × 426 mm: A3 plus 3 mm bleed, 300 dpi). The PNGs are below; click one for full size.</p></div>`;
+      const row = document.createElement("section"); row.className = "row";
+      row.innerHTML = files.map(([f, c, k]) => fig(E + f, c, `final.html?v=final&f=${k}`, k)).join("")
+        + `<div class="info"><h2>Measures</h2>${measuresTable(m, ["poster", "feed", "story", "square"])}${fixesList([1, 2, 3, 4, 5, 6, 7, 8, 9])}</div>`;
+      main.append(row);
+      main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>Before and after</h1></div>
+        <a href="renders/final/before-after.jpg" target="_blank"><img class="overview" src="renders/final/before-after.jpg" alt="Before and after"></a>
+        <div class="intro" style="margin-top:22px"><h1>At phone width</h1><p class="help">Each image 375 px wide, as a phone shows it.</p></div>
+        <a href="renders/final/phone-375.png" target="_blank"><img class="overview" src="renders/final/phone-375.png" alt="The final at phone width"></a>`);
+      return;
+    }
+    if (view === "tweaks") {
+      main.innerHTML = `<div class="intro"><h1>Tweaks: tune 2c Lamplight by eye</h1>
+        <p>Round 2's pick with a panel of controls: the colours, the size, softness and warmth of the pool of light, the moth's and the lamp's size and height, the band name's size, letter spacing and line gap, the date's size and lettering, and the paper grain. The poster, the feed post and the story sit side by side and all three redraw with every change.</p>
+        <p><a href="tweaks.html" target="_blank" style="display:inline-block;background:#1f1f1f;color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">Open the tweaks page ↗</a></p>
+        <p>Press <b>Tweaks</b> at the bottom right. When it looks right, press <b>Copy values</b> and paste the result into chat: Claude writes those values into the final. Your values stay in this browser until you press Reset; each control's ↺ puts just that one back.</p></div>`;
+      return;
+    }
+    const R = ROUNDS[view], state = stateOf(view);
+    main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>${R.title}</h1><p>${R.intro}</p>
+      <p class="help">Click a picture to see it full size, or <b>open ↗</b> to see the live page. Tick the ones to take further (one, or two whose ideas you'd like combined), add a note on what you like or would change, then press <b>Copy picks</b> and paste into chat.</p></div>`);
+    main.append(beforeRow());
+    if (R.from) main.append(pickRow(R.from));
+    for (const id of Object.keys(R.dirs)) main.append(dirRow(view, id, state));
+    main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>All together</h1><p class="help">The before on top, then every direction at each size.</p></div>
+      <a href="renders/round${view}/overview.jpg" target="_blank"><img class="overview" src="renders/round${view}/overview.jpg" alt="Overview of the round"></a>`);
+  }
+
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { if (ROUNDS[b.dataset.view] || b.dataset.view === "tweaks" || b.dataset.view === "final") { view = b.dataset.view; show(); } }));
+  document.querySelectorAll("[data-size]").forEach((b) => (b.onclick = () => { size = +b.dataset.size; show(); }));
+  document.getElementById("copy").onclick = async () => {
+    if (!ROUNDS[view]) return;
+    const R = ROUNDS[view], state = stateOf(view);
+    const lines = [`Paraffin Moths poster, round ${view} picks:`];
+    for (const [id, s] of Object.entries(state)) if (s.pick || (s.note && s.note.trim())) lines.push(`- ${id} ${R.dirs[id].name}${s.pick ? " (take further)" : ""}${s.note && s.note.trim() ? ": " + s.note.trim() : ""}`);
+    if (lines.length === 1) lines.push("(nothing ticked yet)");
+    try { await navigator.clipboard.writeText(lines.join("\n")); } catch { prompt("Copy this:", lines.join("\n")); }
+    const b = document.getElementById("copy"); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy picks"), 1500);
+  };
+  show();
+</script>
+</body>
+</html>

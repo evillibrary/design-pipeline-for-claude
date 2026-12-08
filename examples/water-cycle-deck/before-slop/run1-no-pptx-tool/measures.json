@@ -1,0 +1,110 @@
+{
+ "room": {
+  "screen_mm": 2000,
+  "back_row_mm": 8000,
+  "hand_mm": 400,
+  "slide_mm": 338.65819999999997
+ },
+ "slides": 14,
+ "smallestText": {
+  "pt": 15,
+  "atBack": 4.4,
+  "text": "Earth Science",
+  "slide": 1
+ },
+ "mainText": {
+  "pt": 21,
+  "atBack": 6.2
+ },
+ "wordsTooSmall": {
+  "words": 525,
+  "share": 0.9,
+  "rule": "reads smaller than 8-point print from the back row"
+ },
+ "weakestContrast": {
+  "ratio": 3.5,
+  "text": "Groundwater ≈ 30%",
+  "slide": 4,
+  "colour": "#ffffff",
+  "behind": "#5a8fb0"
+ },
+ "washedOut": {
+  "ratio": 2.2,
+  "text": "Runoff",
+  "slide": 10,
+  "flare": 0.25
+ },
+ "words": {
+  "max": 72,
+  "maxSlide": 12,
+  "average": 41.8,
+  "total": 585
+ },
+ "fonts": {
+  "Segoe UI": 577,
+  "Arial": 8
+ },
+ "perSlide": [
+  {
+   "slide": 1,
+   "words": 14
+  },
+  {
+   "slide": 2,
+   "words": 56
+  },
+  {
+   "slide": 3,
+   "words": 21
+  },
+  {
+   "slide": 4,
+   "words": 42
+  },
+  {
+   "slide": 5,
+   "words": 57
+  },
+  {
+   "slide": 6,
+   "words": 39
+  },
+  {
+   "slide": 7,
+   "words": 43
+  },
+  {
+   "slide": 8,
+   "words": 39
+  },
+  {
+   "slide": 9,
+   "words": 60
+  },
+  {
+   "slide": 10,
+   "words": 11
+  },
+  {
+   "slide": 11,
+   "words": 45
+  },
+  {
+   "slide": 12,
+   "words": 72
+  },
+  {
+   "slide": 13,
+   "words": 48
+  },
+  {
+   "slide": 14,
+   "words": 38
+  }
+ ],
+ "colours": {
+  "count": 26,
+  "gradients": 2,
+  "emoji": 21
+ }
+}

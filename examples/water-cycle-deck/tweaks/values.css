@@ -1,0 +1,7 @@
+/* Claude's tuning after Stephen's review (7 December 2026), in the tweaks page's Copy values format.
+   Stephen's own values (6 December 2026) were dropped after he saw them in a first final; they are
+   kept in stephen-dropped-values.css beside this file. This starts from Claude's original Side panel settings and
+   changes what the craft pass needed (see craft-pass.md): a darker panel, the drawing edge to edge
+   (drawing_margin 0), the stage text higher (body_top 1.95), 29 pt labels, 5 pt arrows.
+   Not a tweaks control: on text slides the panel narrows to 4.3 in (text_panel_w in deck/looks.py). */
+/* side panel values: {"panel":"#0D5C5C","paper":"#FBF8F1","highlight":"#B5532E","ink":"#22313A","sea":"#8FBFC4","land":"#D9CFAE","panel_w":5.7,"panel_inset":0.55,"body_top":1.95,"drawing_margin":0,"title_pt":42,"body_pt":36,"label_pt":29,"body_line":110,"arrow_pt":5,"line_pt":1.25} */

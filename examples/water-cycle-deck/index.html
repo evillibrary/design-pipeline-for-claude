@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<title>Water cycle deck · rounds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1f1f1f; --muted: #666; --line: #ddd; --pick: #c2410c; --ok: #15803d; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: #f3f3f1; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 24px; background: #f3f3f1; border-bottom: 1px solid var(--line); }
+  .bar strong { margin-right: 10px; }
+  .bar button { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 5px 13px; font: inherit; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bar button:disabled { opacity: .4; cursor: default; }
+  .bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .bar .copy { margin-left: auto; background: var(--pick); color: #fff; border-color: var(--pick); }
+  main { padding: 18px 24px 60px; max-width: 2400px; }
+  .intro { max-width: 920px; margin: 0 0 18px; }
+  .intro p { margin: 0 0 8px; }
+  .help { color: var(--muted); font-size: 14px; }
+  .row { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 16px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .row.picked { outline: 3px solid var(--pick); }
+  .slides { display: grid; grid-template-columns: repeat(3, 300px); gap: 8px; }
+  .slides.strip { grid-template-columns: repeat(7, minmax(0, 200px)); min-width: 0; max-width: 100%; }
+  .slides img { width: 100%; display: block; border-radius: 3px; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); cursor: zoom-in; background: #eee; aspect-ratio: 16 / 9; }
+  .info { flex: 1 1 320px; min-width: 300px; }
+  .info h2 { margin: 0 0 4px; font-size: 18px; }
+  .info h2 small { font-weight: 400; color: var(--muted); }
+  .info .blurb { margin: 0 0 10px; }
+  .badge { display: inline-block; background: var(--pick); color: #fff; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+  .why { margin: 0 0 10px; color: var(--pick); }
+  table { border-collapse: collapse; font-size: 13.5px; margin: 0 0 10px; }
+  td { padding: 2px 12px 2px 0; vertical-align: top; }
+  td:first-child { color: var(--muted); }
+  td.bad { color: #b91c1c; }
+  td.good { color: var(--ok); }
+  .links a { margin-right: 14px; }
+  label.tick { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; margin: 4px 0 6px; }
+  textarea { display: block; width: 100%; box-sizing: border-box; min-height: 52px; font: inherit; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; }
+  .friction { columns: 2 340px; font-size: 14px; margin: 0 0 8px; padding-left: 20px; }
+  .big-link { display: inline-block; background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 4px 14px 14px 0; }
+  code { background: #ebebeb; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  #box { position: fixed; inset: 0; z-index: 5; background: rgb(20 20 20 / .92); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+  #box.on { display: flex; }
+  #box img { max-width: 94vw; max-height: 86vh; box-shadow: 0 4px 30px rgb(0 0 0 / .5); }
+  #box p { color: #ddd; margin: 0; font-size: 14px; }
+  @media (max-width: 1100px) { .slides { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; } .slides.strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>Water cycle deck</strong>
+  <button data-view="round1">Round 1</button>
+  <button data-view="round2">Round 2</button>
+  <button data-view="tweaks">Tweaks</button>
+  <button data-view="final">Final</button>
+  <span class="sep"></span>
+  <button data-app="powerpoint" title="Slides as PowerPoint draws them">PowerPoint</button>
+  <button data-app="libre" title="Slides as LibreOffice draws them: what someone without PowerPoint sees">LibreOffice</button>
+  <button class="copy" id="copy">Copy picks</button>
+</div>
+<main id="main"></main>
+<div id="box" role="dialog" aria-label="Slide"><img alt=""><p></p></div>
+
+<script src="rounds/looks.js"></script>
+<script src="rounds/measures.js"></script>
+<script>
+  const LOOKS = window.LOOKS || {}, MEASURES = window.MEASURES || {};
+  // Picks are Stephen's, pasted back from "Copy picks"; filled in here after each round.
+  const PICKS = {
+    round1: { ids: ["atlas", "signage"], why: "Stephen's pick: take further. Round 2 builds on it." },
+    round2: { ids: ["panel"], why: "Stephen's pick. The final starts from it." },
+  };
+  // The tweaks in the final: Claude's tuning after Stephen's review (his own values were dropped; they are in tweaks/stephen-dropped-values.css).
+  const TWEAKS = [
+    ["Panel colour", "#0F6B6B → #0D5C5C", "A shade darker, so white text holds on a faded projector."],
+    ["Space round the drawing", "0.375 in → none", "The drawing runs edge to edge on its side."],
+    ["Where the stage text starts", "2.45 in → 1.95 in", ""],
+    ["Label size (the smallest text)", "28 pt → 29 pt", ""],
+    ["Arrow thickness", "4 pt → 5 pt", ""],
+    ["Panel on text slides", "5.7 in → 4.3 in", "A wide column for lists (not a tweaks control)."],
+  ];
+  const FRICTION = [
+    "Text too small for the back row",
+    "Too many words on a slide (up to 103)",
+    "Each stage in its own small picture, never in the whole cycle",
+    "Things on top of each other (slides 1 and 12)",
+    "Template unused: new slides come out plain Office",
+    "Nothing to print as a worksheet",
+    "Labels in the title bars at 1.1:1: invisible",
+    "A Windows-only font",
+    "Pale tints that fade on a projector; symbols for icons",
+  ];
+  const ROUNDS = {
+    round1: {
+      title: "Round 1: five directions",
+      intro: "The same six slides in five looks, each a real PowerPoint file with its own template (theme, master and six layouts), next to \"Now\": the deck a fresh Claude made from the one-line request, without the method. All five fix the same nine problems found in Now (listed below); what differs is the look. Every number is measured from the rendered slides.",
+    },
+    round2: {
+      title: "Round 2: three takes",
+      intro: "Stephen took the atlas plate and the colour-coded stages further. The three takes now differ in layout as well as look: <b>Colour key</b> puts the two picks together on the atlas page; <b>Station board</b> pushes the signage, with every title in a full-width sign band; <b>Side panel</b> pushes the atlas, with the title and words in a panel and the drawing in the same place on every slide, like a locator map. Each has the nine slides that test a look hardest: a stage, the busiest content slides (where Earth's water is, the bag activity, three more words, a five-question quiz), the question and the worksheet. The before has all of these, and they're where decks fall apart.",
+    },
+  };
+
+  let view = localStorage.getItem("deck-view") || "round1";
+  let app = localStorage.getItem("deck-app") || "powerpoint";
+  const main = document.getElementById("main");
+  const esc = (s) => String(s).replace(/[&<"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;" })[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+
+  function folderOf(key) {
+    if (key === "now") return app === "libre" ? "before-slop/slides-libre" : "before-slop/slides";
+    const [rnd, id] = key.split("/");
+    return `rounds/${rnd}/${id}${app === "libre" ? "-libre" : ""}`;
+  }
+  function slidesOf(key, strip) {
+    const m = MEASURES[key] || {}, n = m.slides || 6, f = folderOf(key);
+    return `<div class="slides${strip ? " strip" : ""}">${Array.from({ length: n }, (_, i) =>
+      `<img src="${f}/slide-${pad(i + 1)}.png" data-key="${esc(key)}" data-i="${i + 1}" data-n="${n}" loading="lazy" alt="Slide ${i + 1}">`).join("")}</div>`;
+  }
+  const cls = (ok) => (ok ? "good" : "bad");
+  function measuresTable(key) {
+    const m = MEASURES[key];
+    if (!m) return "<p class='help'>Measures: run shoot.py.</p>";
+    const pptx = key !== "now";
+    const colours = `${m.colours.count}${m.colours.gradients ? `, ${m.colours.gradients} gradients` : ""}${m.colours.emoji ? `, ${m.colours.emoji} emoji` : ""}`;
+    const fonts = Object.keys(m.fonts).join(", ");
+    return `<table>
+      <tr><td>Smallest text</td><td class="${cls(m.smallestText.pt >= 28)}">${m.smallestText.pt} pt: from the back row, like ${m.smallestText.atBack}-pt print in your hand</td></tr>
+      <tr><td>Main text</td><td class="${cls(m.mainText.pt >= 32)}">${m.mainText.pt} pt: like ${m.mainText.atBack}-pt print</td></tr>
+      <tr><td>Words too small from the back</td><td class="${cls(!m.wordsTooSmall.words)}">${Math.round(m.wordsTooSmall.share * 100)}%</td></tr>
+      <tr><td>Weakest text contrast</td><td class="${cls(m.weakestContrast.ratio >= 4.5)}">${m.weakestContrast.ratio}:1 <span class="help">(“${esc(m.weakestContrast.text)}”, slide ${m.weakestContrast.slide})</span></td></tr>
+      <tr><td>On a washed-out projector</td><td class="${cls(m.washedOut.ratio >= 2.5)}">${m.washedOut.ratio}:1 <span class="help">(5:1 is the best possible)</span></td></tr>
+      <tr><td>Words per slide</td><td class="${cls(m.words.max <= 30)}">most ${m.words.max}, average ${m.words.average}</td></tr>
+      <tr><td>Colours</td><td class="${cls(m.colours.count <= 12 && !m.colours.gradients && !m.colours.emoji)}">${colours}</td></tr>
+      <tr><td>Fonts</td><td>${esc(fonts)}</td></tr>
+      <tr><td>Built on the template</td><td class="${cls(pptx)}">${pptx ? `yes: every slide on one of ${m.layouts.length} named layouts` : "no: all 15 slides Blank, 125 loose text boxes; a new slide comes out plain Office"}</td></tr>
+      <tr><td>Overlapping or spilling out</td><td class="${cls(pptx && !m.overflow.length)}">${pptx ? (m.overflow.length || "none") : "2 overlaps (a cloud over the subtitle, step 5 behind a box)"}</td></tr>
+    </table>`;
+  }
+
+  function row(key, round, state) {
+    const id = key === "now" ? "now" : key.split("/")[1];
+    const L = LOOKS[id] || {};
+    const picked = PICKS[round] && PICKS[round].ids.includes(id);
+    const s = state[id] || {}, el = document.createElement("section");
+    el.className = "row" + (picked ? " picked" : "");
+    const name = key === "now" ? "Now: the before" : L.name;
+    const blurb = key === "now"
+      ? "What a fresh Claude made from “make a lesson deck on the water cycle”, without the method: a 15-slide PowerPoint file, kept as it came. (A first run made a web page instead, because it wasn't allowed to run Python; it's kept in before-slop/run1-no-pptx-tool/.)"
+      : L.blurb;
+    el.innerHTML = `${slidesOf(key, key === "now" || round === "final")}
+      <div class="info">
+        <h2>${esc(name)}${picked ? '<span class="badge">picked</span>' : ""}</h2>
+        ${picked && PICKS[round].why ? `<p class="why">${esc(PICKS[round].why)}</p>` : ""}
+        <p class="blurb">${esc(blurb)}</p>
+        ${measuresTable(key)}
+        <p class="links">${key === "now"
+          ? `<a href="before-slop/Water_Cycle_Lesson.pptx">open in PowerPoint ↗</a><a href="before-slop/transcript.md" target="_blank">how it was made ↗</a><a href="before-slop/run1-no-pptx-tool/water-cycle-deck.html" target="_blank">the first run's web page ↗</a>`
+          : round === "final"
+          ? `<a href="export/final/water-cycle-lesson.pptx">open in PowerPoint ↗</a><a href="export/final/water-cycle-lesson.pdf" target="_blank">PDF ↗</a><a href="export/final/libre/water-cycle-lesson.pdf" target="_blank">PDF from LibreOffice ↗</a>`
+          : `<a href="rounds/${key}.pptx">open in PowerPoint ↗</a><a href="rounds/${key}-libre/${id}.pdf" target="_blank">PDF from LibreOffice ↗</a>`}</p>
+        ${key === "now" || round === "final" ? "" : `<label class="tick"><input type="checkbox" ${s.pick ? "checked" : ""}> Take further</label><textarea placeholder="Note">${esc(s.note || "")}</textarea>`}
+      </div>`;
+    const cb = el.querySelector("input"), ta = el.querySelector("textarea");
+    if (cb) cb.onchange = () => { (state[id] ||= {}).pick = cb.checked; save(state); };
+    if (ta) ta.oninput = () => { (state[id] ||= {}).note = ta.value; save(state); };
+    return el;
+  }
+
+  const stateOf = (v) => JSON.parse(localStorage.getItem("deck-" + v) || "{}");
+  const save = (state) => localStorage.setItem("deck-" + view, JSON.stringify(state));
+  const roundOf = (k) => (typeof LOOKS[k].round === "number" ? `round${LOOKS[k].round}` : String(LOOKS[k].round));
+  const keysOf = (rnd) => Object.keys(LOOKS).filter((k) => roundOf(k) === rnd).map((k) => `${rnd}/${k}`);
+
+  function show() {
+    localStorage.setItem("deck-view", view); localStorage.setItem("deck-app", app);
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    document.querySelectorAll("[data-app]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.app === app));
+    main.replaceChildren();
+    const help = `<p class="help">Click a slide to see it full size (arrow keys move through the deck, Esc closes). <b>PowerPoint / LibreOffice</b> at the top switches every slide to how that program draws it. Tick the ones to take further, add notes, press <b>Copy picks</b> and paste into chat.</p>`;
+    if (ROUNDS[view] && keysOf(view).length) {
+      const R = ROUNDS[view], state = stateOf(view);
+      main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>${R.title}</h1><p>${R.intro}</p>${help}
+        ${view === "round1" ? `<p><b>Fixed in all five</b> (the nine problems found in Now):</p><ol class="friction">${FRICTION.map((f) => `<li>${esc(f)}</li>`).join("")}</ol>` : ""}</div>`);
+      main.append(row("now", view, {}));
+      for (const k of keysOf(view)) main.append(row(k, view, state));
+    } else if (view === "tweaks") {
+      main.innerHTML = `<div class="intro"><h1>Tweaks: fine-tuning by eye</h1>
+        <p>After the round 2 pick, the Side panel's measurements and colours went onto a page of live controls: <b>tweaks.html</b> redraws three of its slides (a stage, where Earth's water is, the quiz) at full size, from the same numbers that build the deck, so a change shows at once. Its line spacing was matched to PowerPoint's, so what you see there is what the deck gets. It opens at the final's values and draws the final's slides, landscape drawing and all.</p>
+        <p><b>Stephen tuned it by eye</b> there and pasted his values back. Seeing them baked into a first final, he rated it 5 out of 10 and dropped them; they're kept in <a href="tweaks/stephen-dropped-values.css">tweaks/stephen-dropped-values.css</a>. <b>The final uses Claude's tuning after Stephen's review</b>, from a craft pass that also redrew the diagram (see <code>craft-pass.md</code>). To tune it again: open the page, press <b>Tweaks</b> in its corner, drag the sliders, and <b>Copy</b> the values into chat.</p>
+        <a class="big-link" href="tweaks.html" target="_blank">Open the tweaks page ↗</a></div>
+        <section class="row"><div class="info" style="flex-basis:100%"><h2>The three slides: the round 2 pick, Stephen's tuning, and the first final (before the craft pass)</h2>
+          <img src="tweaks/before-after.png" alt="The stage, water and quiz slides at the round 2 pick's values, at Stephen's, and in the final" style="width:100%;max-width:1400px;cursor:auto;border-radius:6px;box-shadow:0 0 0 1px rgb(0 0 0 / .12)">
+          <table style="margin-top:12px">${TWEAKS.map(([what, change, why]) => `<tr><td>${esc(what)}</td><td><b>${esc(change)}</b></td><td>${esc(why)}</td></tr>`).join("")}</table>
+          <p class="help">The table shows what Claude's tuning changed from the round 2 pick; titles (42 pt), line spacing (110%) and outlines (1.25 pt) stayed as picked. The values are in <code>tweaks/values.css</code>. The page with its controls open at Stephen's values is <a href="tweaks/page.png" target="_blank">tweaks/page.png</a>.</p></div></section>`;
+    } else if (view === "final" && keysOf("final").length) {
+      main.innerHTML = `<div class="intro"><h1>Final: the whole lesson, 20 slides</h1>
+        <p>The Side panel after the craft pass: one landscape drawing, edge to edge, with all its water joined (sea, river, lake, groundwater) and arrows that land somewhere; a narrow panel and a wide column on text slides; a stage tracker; buckets that look like buckets. It carries the before's whole lesson, nothing dropped: the goals, the puddle question, what the cycle is, the whole cycle, the four stages (each in the whole drawing, picked out), three more words, where Earth's water is, why it matters, the bag activity (what you need, the steps, and what to look for, kept on screen while the bags are on the window), a key-word wall, the label worksheet, the quiz, its answers, and the exit ticket. What the teacher says is in the speaker notes.</p>
+        <p>The file has its fonts embedded, so it shows properly on a computer without them. It was checked in PowerPoint and LibreOffice: switch between them at the top.</p>
+        <a class="big-link" href="export/final/water-cycle-lesson.pptx">Open the final in PowerPoint ↗</a><a class="big-link" href="export/final/before-and-after.png" target="_blank">Before and after, side by side ↗</a>${help.replace(/ Tick the.*?chat\./, "")}</div>`;
+      main.append(row("now", "final", {}));
+      for (const k of keysOf("final")) main.append(row(k, "final", {}));
+    } else {
+      main.innerHTML = `<div class="intro"><h1>${view === "tweaks" ? "Tweaks" : view === "final" ? "Final" : "Round 2"}</h1><p>Not made yet: this comes after the round before it is picked.</p></div>`;
+    }
+  }
+
+  // Full-size viewer
+  const box = document.getElementById("box"), boxImg = box.querySelector("img"), boxP = box.querySelector("p");
+  let cur = null;
+  function open(key, i, n) {
+    cur = { key, i, n };
+    boxImg.src = `${folderOf(key)}/slide-${pad(i)}.png`;
+    const name = key === "now" ? "Now: the before" : (LOOKS[key.split("/")[1]] || {}).name;
+    boxP.textContent = `${name} · slide ${i} of ${n} · ${app === "libre" ? "LibreOffice" : "PowerPoint"}`;
+    box.classList.add("on");
+  }
+  main.addEventListener("click", (e) => { const t = e.target.closest("img[data-key]"); if (t) open(t.dataset.key, +t.dataset.i, +t.dataset.n); });
+  box.onclick = () => box.classList.remove("on");
+  document.addEventListener("keydown", (e) => {
+    if (!box.classList.contains("on")) return;
+    if (e.key === "Escape") box.classList.remove("on");
+    if (e.key === "ArrowRight" && cur.i < cur.n) open(cur.key, cur.i + 1, cur.n);
+    if (e.key === "ArrowLeft" && cur.i > 1) open(cur.key, cur.i - 1, cur.n);
+  });
+
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { view = b.dataset.view; show(); }));
+  document.querySelectorAll("[data-app]").forEach((b) => (b.onclick = () => { app = b.dataset.app; show(); }));
+  document.getElementById("copy").onclick = async () => {
+    const v = ROUNDS[view] ? view : "round1", state = stateOf(v);
+    const lines = [`Water cycle deck, ${v.replace("round", "round ")} picks:`];
+    for (const [id, s] of Object.entries(state)) if (s.pick || s.note) lines.push(`- ${id} ${(LOOKS[id] || {}).name || id}${s.pick ? " (take further)" : ""}${s.note ? ": " + s.note.trim() : ""}`);
+    if (lines.length === 1) lines.push("(nothing ticked yet)");
+    try { await navigator.clipboard.writeText(lines.join("\n")); } catch { prompt("Copy this:", lines.join("\n")); }
+    const b = document.getElementById("copy"); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy picks"), 1500);
+  };
+  show();
+</script>
+</body>
+</html>

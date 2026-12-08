@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tweaks kit · float demo</title>
+<link rel="stylesheet" href="tweaks.css">
+<style>
+  /* A stand-in for a map-first app: the map fills the screen and panels float over it. Two
+     panels are fixed to the window, two are absolute inside the map, so both cases are tested. */
+  :root { --accent: #2f7d4f; --panel: #ffffff; --ink: #1e1f1a; --radius: 12px; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --panel: #23251f; --ink: #ecebe4; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 15px/1.4 system-ui, sans-serif; color: var(--ink); background: #cfd8c0; }
+  .map { position: fixed; inset: 0; overflow: hidden;
+    background: repeating-linear-gradient(0deg, transparent 0 39px, rgb(0 0 0 / .06) 39px 40px),
+                repeating-linear-gradient(90deg, transparent 0 39px, rgb(0 0 0 / .06) 39px 40px), linear-gradient(135deg, #d9e4c6, #b9cf9c); }
+  .map .plot { position: absolute; left: 22%; top: 28%; width: 46%; height: 38%; border: 3px solid #7a5a2b; border-radius: 4px; background: rgb(122 90 43 / .08); }
+  .search { position: fixed; top: 12px; left: 12px; right: 76px; max-width: 420px; padding: 10px 14px; border-radius: var(--radius);
+    background: var(--panel); box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+  .layers { position: absolute; top: 12px; right: 12px; width: 52px; height: 52px; border-radius: var(--radius); background: var(--panel);
+    display: grid; place-items: center; box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+  .locate { position: absolute; right: 12px; bottom: 132px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 22px; box-shadow: 0 4px 14px rgb(0 0 0 / .25); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 112px; padding: 14px 18px; border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--panel); box-shadow: 0 -4px 14px rgb(0 0 0 / .15); }
+  .sheet b { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="map">
+  <div class="plot"></div>
+  <div class="layers" aria-label="Layers">≡</div>
+  <div class="locate" aria-label="Locate">◎</div>
+</div>
+<div class="search">Search features</div>
+<section class="sheet"><b>North paddock</b>Fence, 212 m. Last note 18/11/2026.</section>
+
+<script>
+  window.tweaksConfig = {
+    base: "the demo",
+    store: "tweaks:demo",
+    controls: [
+      { section: "Look" },
+      { key: "accent", label: "Accent", type: "colour", value: { light: "#2f7d4f", dark: "#3f9a63" } },
+      { key: "radius", label: "Corners", type: "range", min: 0, max: 28, step: 1, value: 12, unit: "px" },
+      { section: "Arrange" },
+      { type: "arrange" },
+    ],
+    css: (v) => `:root { --radius: ${v.radius}px; --accent: ${v.accent.light}; }
+@media (prefers-color-scheme: dark) { :root { --accent: ${v.accent.dark}; } }`,
+    arrange: {
+      float: {
+        cards: {
+          search: [".search", "Search bar"],
+          layers: [".layers", "Layers button"],
+          locate: [".locate", "Locate button"],
+          sheet: [".sheet", "Feature sheet"],
+        },
+        gutter: 12,
+      },
+    },
+  };
+</script>
+<script src="tweaks.js"></script>
+</body>
+</html>

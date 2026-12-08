@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspiration Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f3f0e8;
+  --paper-2: #ebe7dc;
+  --card: #faf8f3;
+  --ink: #1c1b18;
+  --ink-2: #57544c;
+  --ink-3: #8a867b;
+  --rule: #d8d3c6;
+  --accent: #c4401f;
+  --accent-ink: #fff8f2;
+  --shadow: 0 1px 0 rgba(28,27,24,.06), 0 8px 24px -12px rgba(28,27,24,.25);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161512; --paper-2: #1e1d19; --card: #1b1a17; --ink: #ece8de; --ink-2: #b3aea2; --ink-3: #7f7a6f;
+    --rule: #34312b; --accent: #e2643f; --accent-ink: #160c08; --shadow: 0 1px 0 rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161512; --paper-2: #1e1d19; --card: #1b1a17; --ink: #ece8de; --ink-2: #b3aea2; --ink-3: #7f7a6f;
+  --rule: #34312b; --accent: #e2643f; --accent-ink: #160c08; --shadow: 0 1px 0 rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.8);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 88px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.bar-in { max-width: 1440px; margin: 0 auto; padding: 14px 32px; display: flex; gap: 24px; align-items: center; }
+.bar h1 { margin: 0; font: 500 22px/1 var(--serif); letter-spacing: -.01em; white-space: nowrap; }
+.count { font: 12px var(--mono); color: var(--ink-3); white-space: nowrap; }
+.search { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.search input, .search select { height: 36px; border: 1px solid var(--rule); background: var(--card); border-radius: 2px; padding: 0 12px; }
+.search input { width: 260px; }
+.search input:focus, .search select:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+
+/* layout */
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px 120px; display: grid; grid-template-columns: 200px 1fr; gap: 48px; }
+.rail { position: sticky; top: 88px; align-self: start; padding-top: 32px; max-height: calc(100vh - 88px); overflow: auto; }
+.rail a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; font-size: 14px; }
+.rail a span { font: 12px var(--mono); color: var(--ink-3); }
+.rail a:hover { color: var(--ink); border-bottom-color: var(--rule); }
+
+.family { padding: 40px 0 8px; border-bottom: 1px solid var(--rule); }
+.family:last-child { border-bottom: 0; }
+.fam-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; margin-bottom: 24px; align-items: start; }
+.fam-head h2 { margin: 0; font: 400 clamp(32px, 4vw, 52px)/1 var(--serif); letter-spacing: -.02em; }
+.fam-head p { margin: 0 0 8px; color: var(--ink-2); max-width: 60ch; }
+.vocab { font: 12px/1.6 var(--mono); color: var(--ink-3); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; padding-bottom: 32px; }
+.card { position: relative; background: var(--card); border: 1px solid var(--rule); cursor: pointer; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.card .shot { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+.card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.card .meta { padding: 12px 14px 14px; }
+.card h3 { margin: 0 0 2px; font: 500 15px/1.3 var(--sans); }
+.card .kind { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.swatches { display: flex; margin-top: 10px; height: 6px; }
+.swatches i { flex: 1; }
+.pick { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(20,19,16,.35); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .15s; }
+.pick svg { width: 14px; height: 14px; opacity: 0; color: var(--accent-ink); }
+.card.selected { outline: 2px solid var(--accent); outline-offset: -1px; }
+.card.selected .pick { background: var(--accent); border-color: var(--accent); }
+.card.selected .pick svg { opacity: 1; }
+
+/* empty */
+.empty { grid-column: 1 / -1; max-width: 640px; padding: 80px 0; }
+.empty h2 { font: 400 44px/1.05 var(--serif); margin: 0 0 16px; letter-spacing: -.02em; }
+.empty code { font: 13px var(--mono); background: var(--paper-2); padding: 2px 6px; }
+.empty ol { padding-left: 20px; color: var(--ink-2); }
+.empty li { margin: 8px 0; }
+
+/* selection tray */
+.tray { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, calc(100% + 40px)); visibility: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s; background: var(--ink); color: var(--paper); display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; box-shadow: 0 12px 40px -10px rgba(0,0,0,.5); z-index: 6; max-width: calc(100vw - 32px); }
+.tray.on { transform: translate(-50%, 0); visibility: visible; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.tray .n { font: 13px var(--mono); margin-right: 12px; white-space: nowrap; }
+.tray button { height: 36px; padding: 0 14px; border: 0; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.tray button:hover { background: rgba(255,255,255,.1); }
+.tray button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.tray button.primary:hover { filter: brightness(1.08); }
+
+/* detail */
+dialog { border: 0; padding: 0; width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+dialog::backdrop { background: rgba(14,13,11,.6); }
+.dlg { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: minmax(0, 1fr); height: min(900px, calc(100vh - 32px)); }
+.dlg .big { overflow: auto; background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; }
+.dlg .big img { width: 100%; }
+.dlg .info { overflow: auto; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 18px; border-left: 1px solid var(--rule); }
+.dlg .fam { font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.dlg h2 { margin: 4px 0 0; font: 400 34px/1.05 var(--serif); letter-spacing: -.02em; }
+.dlg h4 { margin: 0 0 4px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.dlg p { margin: 0; color: var(--ink-2); }
+.dlg ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 12px var(--mono); border: 1px solid var(--rule); padding: 2px 8px; color: var(--ink-2); }
+.pal { display: flex; gap: 6px; flex-wrap: wrap; }
+.pal button { display: flex; align-items: center; gap: 6px; border: 1px solid var(--rule); background: transparent; padding: 3px 8px 3px 3px; font: 12px var(--mono); cursor: pointer; color: var(--ink-2); }
+.pal button i { width: 18px; height: 18px; border: 1px solid rgba(0,0,0,.1); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.btn { height: 38px; padding: 0 16px; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { filter: brightness(1.1); }
+.close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; font-size: 18px; line-height: 1; z-index: 1; }
+.src a { color: var(--ink-2); word-break: break-all; }
+.idline { font: 12px var(--mono); color: var(--ink-3); }
+
+.toast { position: fixed; top: 20px; left: 50%; transform: translate(-50%, -200%); background: var(--ink); color: var(--paper); padding: 10px 16px; font-size: 14px; z-index: 20; transition: transform .25s; }
+.toast.on { transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .bar-in { padding: 12px 16px; flex-wrap: wrap; gap: 8px 16px; }
+  .search { margin-left: 0; width: 100%; }
+  .search input { flex: 1; width: auto; min-width: 0; }
+  .wrap { grid-template-columns: 1fr; padding: 0 16px 120px; gap: 0; }
+  .rail { position: static; display: flex; gap: 16px; overflow-x: auto; padding: 12px 0; max-height: none; border-bottom: 1px solid var(--rule); }
+  .rail a { white-space: nowrap; }
+  .fam-head { grid-template-columns: 1fr; gap: 12px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .dlg { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; max-height: calc(100vh - 32px); overflow: auto; }
+  .dlg .big { overflow: visible; display: block; }
+  .dlg .info { border-left: 0; overflow: visible; padding: 20px 16px; }
+  .tray { padding-left: 12px; }
+  .tray button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <h1>Inspiration library</h1>
+  <span class="count" id="count"></span>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search titles, keywords, vocabulary" aria-label="Search">
+    <select id="kind" aria-label="Kind"><option value="">All kinds</option></select>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <nav class="rail" id="rail" aria-label="Families"></nav>
+  <main id="main"></main>
+</div>
+
+<div class="tray" id="tray" role="region" aria-label="Selection">
+  <span class="n" id="trayN"></span>
+  <button class="primary" id="trayBrief"></button>
+  <button id="trayClear">Clear</button>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="catalogue.js"></script>
+<script>
+const CAT = window.CATALOGUE || { families: {}, items: [] };
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } }
+};
+let selected = new Set(store.get('lib.selected', []).filter(id => CAT.items.some(i => i.id === id)));
+
+// Absolute path of an image, so a brief pasted into another project can still point at it.
+const absPath = rel => {
+  const u = new URL(rel, location.href);
+  if (u.protocol !== 'file:') return u.href;
+  return decodeURIComponent(u.pathname).replace(/^\/([A-Za-z]:)/, '$1');
+};
+
+const famName = slug => CAT.families[slug]?.name || slug;
+const byFamily = () => {
+  const m = new Map();
+  for (const slug of Object.keys(CAT.families)) m.set(slug, []);
+  for (const it of CAT.items) { if (!m.has(it.family)) m.set(it.family, []); m.get(it.family).push(it); }
+  return m;
+};
+
+function matches(it, q, kind) {
+  if (kind && it.kind !== kind) return false;
+  if (!q) return true;
+  const hay = [it.title, it.description, famName(it.family), it.kind, it.note, it.url, ...(it.keywords || []), ...(it.vocabulary || [])].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function render() {
+  const q = $('#q').value.trim(), kind = $('#kind').value;
+  const main = $('#main'), rail = $('#rail');
+  $('#count').textContent = `${CAT.items.length} items · ${Object.keys(CAT.families).length} families`;
+  if (!CAT.items.length) {
+    rail.innerHTML = '';
+    main.innerHTML = `<div class="empty"><h2>Nothing filed yet.</h2><ol>
+      <li>Drop screenshots into <code>library/inbox/</code>. Add <code>shot.txt</code> beside <code>shot.png</code> to say why you saved it.</li>
+      <li>Paste site URLs into <code>library/urls.md</code>, one per line.</li>
+      <li>Run <code>python library/classify.py</code> from the Design Pipeline folder, then reload this page.</li></ol></div>`;
+    return;
+  }
+  let html = '', nav = '';
+  for (const [slug, items] of byFamily()) {
+    const shown = items.filter(it => matches(it, q, kind));
+    if (!shown.length) continue;
+    const f = CAT.families[slug] || { name: slug };
+    nav += `<a href="#f-${esc(slug)}">${esc(f.name)}<span>${shown.length}</span></a>`;
+    html += `<section class="family" id="f-${esc(slug)}">
+      <div class="fam-head"><h2>${esc(f.name)}</h2><div><p>${esc(f.description)}</p><div class="vocab">${esc((f.vocabulary || []).join(' · '))}</div></div></div>
+      <div class="grid">${shown.map(card).join('')}</div></section>`;
+  }
+  main.innerHTML = html || `<div class="empty"><h2>No matches.</h2></div>`;
+  rail.innerHTML = nav;
+  syncTray();
+}
+
+function card(it) {
+  const sw = (it.palette || []).slice(0, 6).map(c => `<i style="background:${esc(c)}"></i>`).join('');
+  return `<article class="card${selected.has(it.id) ? ' selected' : ''}" data-id="${esc(it.id)}" tabindex="0" aria-label="${esc(it.title)}">
+    <div class="shot"><img src="${esc(it.image)}" alt="" loading="lazy"></div>
+    <button class="pick" data-pick="${esc(it.id)}" aria-label="Select ${esc(it.title)}" aria-pressed="${selected.has(it.id)}">${CHECK}</button>
+    <div class="meta"><h3>${esc(it.title)}</h3><div class="kind">${esc(it.kind)}</div><div class="swatches">${sw}</div></div></article>`;
+}
+
+/* ---------- briefs ---------- */
+const INTENT = `INTENT
+- What it is:
+- Who uses it, and when:
+- What they need to do on it (the main jobs, in order of importance):`;
+const STOCK_NEVER = ['Inter or system-default type as the design choice', 'purple or blue gradients', 'glassmorphism cards', 'emoji as icons'];
+
+function refLine(it) {
+  return `- ${absPath(it.image)}  (${it.title}${it.url ? ', ' + it.url : ''})`;
+}
+function direction(slug, items, n) {
+  const f = CAT.families[slug] || { name: slug };
+  const lead = items[0];
+  const never = [...new Set(items.flatMap(i => i.never || []))];
+  return `${n ? n + '. ' : ''}${f.name}
+   Feel: ${f.description}
+   In words: ${[...new Set([...(f.vocabulary || []), ...items.flatMap(i => i.vocabulary || [])])].slice(0, 12).join(', ')}
+   How to build it: ${lead.aesthetic_brief}
+   Type: ${lead.type}
+   Palette: ${(lead.palette || []).join(' ')}
+   Layout: ${lead.layout}
+   References (match the feel, not the content):
+${items.map(i => '   ' + refLine(i)).join('\n')}
+   Never: ${never.join('; ')}`;
+}
+
+function briefFor(items) {
+  const groups = new Map();
+  for (const it of items) { if (!groups.has(it.family)) groups.set(it.family, []); groups.get(it.family).push(it); }
+  if (groups.size === 1) {
+    const [slug, its] = [...groups][0];
+    const f = CAT.families[slug] || { name: slug };
+    const lead = its[0];
+    return `Build/redesign: <what, in one line>
+
+${INTENT}
+
+AESTHETIC
+- Family: ${f.name}. ${f.description}
+- In words: ${[...new Set([...(f.vocabulary || []), ...its.flatMap(i => i.vocabulary || [])])].slice(0, 12).join(', ')}
+- How to build it: ${lead.aesthetic_brief}
+- Type: ${lead.type}
+- Palette: ${(lead.palette || []).join(' ')}
+- Layout: ${lead.layout}
+
+REFERENCES (match the feel, not the content; read the images)
+${its.map(refLine).join('\n')}
+
+GUARDRAILS
+- Always: <e.g. works at 375 px wide, keyboard usable, light and dark, existing behaviour unchanged>
+- Never: ${[...new Set([...its.flatMap(i => i.never || []), ...STOCK_NEVER])].join('; ')}
+`;
+  }
+  const dirs = [...groups].map(([slug, its], i) => direction(slug, its, i + 1)).join('\n\n');
+  return `Build/redesign: <what, in one line>
+
+${INTENT}
+
+GUARDRAILS (all versions)
+- Always: <e.g. works at 375 px wide, keyboard usable, light and dark, existing behaviour unchanged>
+- Never: ${STOCK_NEVER.join('; ')}
+
+OUTPUT
+Make ${groups.size} versions, one per direction below, each as its own page, plus an index page that
+shows them side by side. Same content and behaviour in every version; only the design differs.
+Read the reference images before starting each one.
+
+${dirs}
+`;
+}
+
+/* ---------- detail ---------- */
+function openItem(id) {
+  const it = CAT.items.find(i => i.id === id);
+  if (!it) return;
+  const dlg = $('#dlg');
+  const pal = (it.palette || []).map(c => `<button data-copy="${esc(c)}" title="Copy ${esc(c)}"><i style="background:${esc(c)}"></i>${esc(c)}</button>`).join('');
+  dlg.innerHTML = `<button class="close" aria-label="Close" data-close>×</button><div class="dlg">
+    <div class="big"><img src="${esc(it.image)}" alt="${esc(it.title)}"></div>
+    <div class="info">
+      <div><div class="fam">${esc(famName(it.family))} · ${esc(it.kind)}</div><h2>${esc(it.title)}</h2></div>
+      <p>${esc(it.description)}</p>
+      <div><h4>Vocabulary</h4><div class="chips">${(it.vocabulary || []).map(v => `<span>${esc(v)}</span>`).join('')}</div></div>
+      <div><h4>Type</h4><p>${esc(it.type)}</p></div>
+      <div><h4>Layout</h4><p>${esc(it.layout)}</p></div>
+      <div><h4>Palette</h4><div class="pal">${pal}</div></div>
+      <div><h4>Breaks the style</h4><ul>${(it.never || []).map(v => `<li>${esc(v)}</li>`).join('')}</ul></div>
+      <div><h4>Keywords</h4><div class="chips">${(it.keywords || []).map(v => `<span>${esc(v)}</span>`).join('')}</div></div>
+      ${it.note ? `<div><h4>Why I saved it</h4><p>${esc(it.note)}</p></div>` : ''}
+      ${it.url ? `<div class="src"><h4>Source</h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a></div>` : ''}
+      <div class="idline">id ${esc(it.id)} · ${esc(it.source)} · added ${esc(it.added)}</div>
+      <div class="actions">
+        <button class="btn primary" data-brief="${esc(it.id)}">Copy brief</button>
+        <button class="btn" data-prompt="${esc(it.id)}">Copy image prompt</button>
+        <button class="btn" data-pick="${esc(it.id)}">${selected.has(it.id) ? 'Deselect' : 'Select'}</button>
+      </div>
+    </div></div>`;
+  dlg.showModal();
+}
+
+/* ---------- selection ---------- */
+function toggle(id) {
+  selected.has(id) ? selected.delete(id) : selected.add(id);
+  store.set('lib.selected', [...selected]);
+  document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"]`).forEach(c => {
+    c.classList.toggle('selected', selected.has(id));
+    c.querySelector('.pick').setAttribute('aria-pressed', selected.has(id));
+  });
+  syncTray();
+}
+function selItems() { return CAT.items.filter(i => selected.has(i.id)); }
+function syncTray() {
+  const items = selItems();
+  const fams = new Set(items.map(i => i.family)).size;
+  $('#tray').classList.toggle('on', items.length > 0);
+  $('#trayN').textContent = `${items.length} selected`;
+  $('#trayBrief').textContent = fams > 1 ? `Copy ${fams}-direction brief` : 'Copy brief';
+}
+
+/* ---------- clipboard ---------- */
+async function copy(text, label) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const t = $('#toast'); t.textContent = label; t.classList.add('on');
+  clearTimeout(copy.timer); copy.timer = setTimeout(() => t.classList.remove('on'), 1600);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const pick = e.target.closest('[data-pick]');
+  if (pick) {
+    e.stopPropagation(); toggle(pick.dataset.pick);
+    if (pick.classList.contains('btn')) pick.textContent = selected.has(pick.dataset.pick) ? 'Deselect' : 'Select';
+    return;
+  }
+  const b = e.target.closest('[data-brief]');
+  if (b) return copy(briefFor([CAT.items.find(i => i.id === b.dataset.brief)]), 'Brief copied');
+  const p = e.target.closest('[data-prompt]');
+  if (p) return copy(CAT.items.find(i => i.id === p.dataset.prompt).image_prompt || '', 'Image prompt copied');
+  const c = e.target.closest('[data-copy]');
+  if (c) return copy(c.dataset.copy, `${c.dataset.copy} copied`);
+  if (e.target.closest('[data-close]') || e.target === $('#dlg')) return $('#dlg').close();
+  const cardEl = e.target.closest('.card');
+  if (cardEl) openItem(cardEl.dataset.id);
+});
+document.addEventListener('keydown', e => {
+  const cardEl = e.target.closest?.('.card');
+  if (cardEl && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openItem(cardEl.dataset.id); }
+});
+$('#trayBrief').onclick = () => {
+  const items = selItems();
+  copy(briefFor(items), new Set(items.map(i => i.family)).size > 1 ? 'Multi-direction brief copied' : 'Brief copied');
+};
+$('#trayClear').onclick = () => { selected.clear(); store.set('lib.selected', []); render(); };
+$('#q').addEventListener('input', render);
+$('#kind').addEventListener('change', render);
+
+const kinds = [...new Set(CAT.items.map(i => i.kind).filter(Boolean))].sort();
+$('#kind').insertAdjacentHTML('beforeend', kinds.map(k => `<option>${esc(k)}</option>`).join(''));
+render();
+</script>
+</body>
+</html>

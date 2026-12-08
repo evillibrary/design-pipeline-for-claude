@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>4 · Round 2</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .name { top: 1175px; font-size: 60px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="three" style="top: 290px">Three takes on your pick.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = GP.bar(stage);
+  // Step 6: Stephen's round 1 pick, in his own words (README, "The picks").
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Paraffin Moths poster" }).script([
+    { kind: "reply", text: "Round 1 is ready in `index.html`. Tick the ones to take further and paste your picks here.", history: true },
+    { kind: "user", text: "Specimen plate", typeAt: 0.2, cps: 28 },
+    { kind: "working", at: 0.9, until: 2.1 },
+    { kind: "status", text: "Read your pick", at: 1.05 },
+    { kind: "status", text: "Built three takes: poster, feed post, story", at: 1.5 },
+    { kind: "reply", text: "Round 2 is ready: three takes on Specimen plate.", at: 2.1 },
+  ]);
+  // Each take's poster and story as the round's page shows them (renders/round2/), the last one
+  // Stephen's pick.
+  const TAKES = [["2a", "2a Plate, refined"], ["2b", "2b Pinned specimen"], ["2c", "2c Lamplight"]];
+  const [PW, PH] = GP.SIZE.poster, [SW, SH] = GP.SIZE.story;
+  const ts = TAKES.map(([id, name]) => {
+    const p = GP.pic(stage, `../../renders/round2/${id}-poster.jpg`, { width: 500, srcW: PW, srcH: PH });
+    const s = GP.pic(stage, `../../renders/round2/${id}-story.jpg`, { width: 340, srcW: SW, srcH: SH });
+    const label = document.createElement("div");
+    label.className = "say name"; label.textContent = name;
+    stage.append(label);
+    return { p, s, label };
+  });
+  const last = ts[ts.length - 1];
+  const frame = document.createElement("div"); frame.className = "pickframe";
+  stage.append(frame);
+  const TOP = 450, tick = GP.tick(stage, 72 + 500 - 70, TOP - 40);
+  Object.assign(frame.style, { left: 72 - 14 + "px", top: TOP - 14 + "px", width: 500 + 28 + "px", height: last.p.h + 28 + "px" });
+  const SWAP = 2.75, FLICK0 = 2.9, EACH = 0.85, PICK_AT = FLICK0 + EACH * 2 + 0.6;
+  Scene.define({
+    seconds: 6,
+    start: 28,
+    cues: [
+      ...chat.cues(),
+      ...TAKES.map((k, i) => ({ at: FLICK0 + i * EACH, sound: "flick", pan: 0.3 })),
+      { at: PICK_AT, sound: "chime" }, { at: PICK_AT + 0.25, sound: "chime", midi: 86, gain: 0.7 },
+    ],
+    render(t) {
+      const { range, show, ease } = Scene;
+      bar.set(2, range(t, 0.85, 1.25));
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("three"), d);
+      ts.forEach((k, i) => {
+        const tin = FLICK0 + i * EACH, tout = tin + EACH, isLast = k === last;
+        const pin = range(t, tin, tin + 0.2, ease.out), pout = isLast ? 0 : range(t, tout, tout + 0.2, ease.in);
+        const on = t >= tin - 0.01 && pout < 1, dx = Math.round((1 - pin) * 1000 - pout * 1000);
+        k.p.at(72 + dx, TOP); k.s.at(612 + dx, TOP);
+        show(k.p.el, on ? 1 : 0); show(k.s.el, on ? 1 : 0);
+        show(k.label, on ? range(t, tin + 0.1, tin + 0.3) * (isLast ? 1 : 1 - range(t, tout - 0.1, tout)) : 0);
+      });
+      const f = range(t, PICK_AT, PICK_AT + 0.25, ease.back);
+      show(frame, range(t, PICK_AT, PICK_AT + 0.12), `scale(${1.04 - 0.04 * f})`);
+      show(tick, range(t, PICK_AT, PICK_AT + 0.12), `scale(${0.6 + 0.4 * f})`);
+    },
+  });
+</script>
+</body>
+</html>

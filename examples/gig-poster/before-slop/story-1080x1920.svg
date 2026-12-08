@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Paraffin Moths – The Old Salt Store, Wrenmouth – Saturday 13 March 2027</title>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.6"/>
+      <stop offset="0.35" stop-color="#f2a33a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#15111f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flame" cx="0.5" cy="0.72" r="0.6">
+      <stop offset="0" stop-color="#fff6d6"/>
+      <stop offset="0.45" stop-color="#ffc95a"/>
+      <stop offset="1" stop-color="#e8662a"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <g id="wingR">
+      <path d="M3,-6 C18,-36 52,-40 60,-22 C66,-8 44,4 4,2 Z" fill="currentColor"/>
+      <path d="M3,3 C22,4 44,14 38,32 C32,44 12,34 2,12 Z" fill="currentColor" opacity="0.8"/>
+      <circle cx="40" cy="-19" r="5" fill="#15111f" opacity="0.55"/>
+      <path d="M8,-4 C24,-14 40,-16 54,-14" fill="none" stroke="#15111f" stroke-width="1.5" opacity="0.35"/>
+    </g>
+    <g id="moth">
+      <use xlink:href="#wingR"/>
+      <use xlink:href="#wingR" transform="scale(-1,1)"/>
+      <ellipse cx="0" cy="6" rx="4.5" ry="20" fill="currentColor"/>
+      <path d="M-1,-12 C-5,-26 -12,-34 -22,-38 M1,-12 C5,-26 12,-34 22,-38" fill="none" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="lamp">
+      <path d="M-110,-150 C-110,-265 110,-265 110,-150" fill="none" stroke="#f3e6c8" stroke-width="6"/>
+      <path d="M-90,-145 L-150,160 M90,-145 L150,160" stroke="#f3e6c8" stroke-width="5" opacity="0.8"/>
+      <path d="M-55,-130 C-60,-80 -130,-40 -125,20 C-120,80 -80,110 -60,125 L60,125 C80,110 120,80 125,20 C130,-40 60,-80 55,-130 Z" fill="#ffcf7a" fill-opacity="0.14" stroke="#f3e6c8" stroke-width="4" stroke-opacity="0.85"/>
+      <path d="M-88,-30 C-100,10 -96,50 -78,80" fill="none" stroke="#fff6d6" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <path d="M0,-72 C26,-30 32,12 0,42 C-32,12 -26,-30 0,-72 Z" fill="url(#flame)"/>
+      <path d="M0,-30 C10,-10 12,12 0,28 C-12,12 -10,-10 0,-30 Z" fill="#fffbe9"/>
+      <rect x="-70" y="-162" width="140" height="32" rx="8" fill="#2a2236" stroke="#f3e6c8" stroke-width="4"/>
+      <circle cx="-35" cy="-146" r="4" fill="#f2a33a"/><circle cx="0" cy="-146" r="4" fill="#f2a33a"/><circle cx="35" cy="-146" r="4" fill="#f2a33a"/>
+      <rect x="-78" y="125" width="156" height="32" rx="6" fill="#2a2236" stroke="#f3e6c8" stroke-width="4"/>
+      <path d="M-130,157 C-155,200 -152,258 -110,282 L110,282 C152,258 155,200 130,157 Z" fill="#b8462a" stroke="#f3e6c8" stroke-width="4"/>
+      <text x="0" y="238" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#f3e6c8">Nº 13</text>
+      <rect x="-145" y="280" width="290" height="20" rx="6" fill="#2a2236" stroke="#f3e6c8" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#15111f"/>
+  <circle cx="540" cy="990" r="700" fill="url(#glow)"/>
+
+  <!-- text kept inside ~250px top/bottom safe zones for story UI -->
+  <text x="540" y="300" text-anchor="middle" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="40" letter-spacing="14" fill="#f3e6c8" opacity="0.75">LIVE IN WRENMOUTH</text>
+  <text x="90" y="460" textLength="900" lengthAdjust="spacing" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="160" fill="#f3e6c8">PARAFFIN</text>
+  <text x="90" y="700" textLength="900" lengthAdjust="spacing" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="260" fill="#f2a33a">MOTHS</text>
+
+  <use xlink:href="#lamp" transform="translate(540,1000) scale(0.8)"/>
+  <g color="#f3e6c8">
+    <use xlink:href="#moth" transform="translate(350,860) rotate(-28) scale(0.8)"/>
+    <use xlink:href="#moth" transform="translate(735,830) rotate(22) scale(0.95)"/>
+    <use xlink:href="#moth" transform="translate(255,1040) rotate(-60) scale(0.55)" opacity="0.75"/>
+    <use xlink:href="#moth" transform="translate(830,1060) rotate(70) scale(0.6)" opacity="0.8"/>
+    <use xlink:href="#moth" transform="translate(660,1150) rotate(140) scale(0.42)" opacity="0.55"/>
+    <use xlink:href="#moth" transform="translate(170,820) rotate(-35) scale(0.36)" opacity="0.4"/>
+    <use xlink:href="#moth" transform="translate(940,930) rotate(30) scale(0.34)" opacity="0.4"/>
+    <use xlink:href="#moth" transform="translate(585,930) rotate(8) scale(0.34)" opacity="0.9"/>
+  </g>
+
+  <text x="540" y="1380" text-anchor="middle" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="70" letter-spacing="3" fill="#f2a33a">SATURDAY 13 MARCH 2027</text>
+  <text x="540" y="1462" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" fill="#f3e6c8">The Old Salt Store</text>
+  <text x="540" y="1515" text-anchor="middle" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="36" letter-spacing="16" fill="#f3e6c8" opacity="0.8">WRENMOUTH</text>
+  <line x1="90" y1="1560" x2="990" y2="1560" stroke="#f3e6c8" stroke-width="2" opacity="0.5"/>
+  <text x="90" y="1636" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="54" letter-spacing="2" fill="#f3e6c8">DOORS 19:30</text>
+  <use xlink:href="#moth" transform="translate(540,1618) scale(0.36)" color="#f2a33a"/>
+  <text x="990" y="1636" text-anchor="end" font-family="'Bebas Neue', Impact, 'Arial Narrow', sans-serif" font-size="54" letter-spacing="2" fill="#f3e6c8">TICKETS R120</text>
+
+  <rect width="1080" height="1920" filter="url(#grain)" opacity="0.07"/>
+</svg>

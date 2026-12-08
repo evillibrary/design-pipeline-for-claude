@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>3 · Round 1</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .name { top: 1225px; font-size: 60px; text-align: center; }
+  .tile-name { position: absolute; font-weight: 700; font-size: 38px; line-height: 1; white-space: nowrap; transform: translateX(-50%); }
+  #stage .tick { width: 74px; height: 74px; border-radius: 14px; }
+  #stage .tick::after { left: 26px; top: 10px; width: 16px; height: 36px; border-width: 0 9px 9px 0; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="five" style="top: 290px">Five different directions for the same gig.</div>
+  <div class="caption" id="tickit" style="top: 1360px">You tick the ones you like.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = GP.bar(stage);
+  // Steps 2 to 5 carry on from the brief: references, the design system, then five directions,
+  // each drawn as the A3 poster and the 4:5 feed post (round1.js).
+  const SAID = "Nine things get in the way. They're listed in `brief.md`, with the measures.";
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Paraffin Moths poster" }).script([
+    { kind: "reply", text: SAID, history: true },
+    { kind: "working", at: 0.2, until: 2.2 },
+    { kind: "status", text: "Found references, in `references.md`", at: 0.35 },
+    { kind: "status", text: "Wrote `design-system.md`", at: 0.8 },
+    { kind: "status", text: "Built five directions, as poster and feed post", at: 1.3 },
+    { kind: "reply", text: "Round 1 is ready in `index.html`. Tick the ones to take further and paste your picks here.", at: 2.2 },
+  ]);
+  // Each direction's A3 poster as the round's page shows it (renders/round1/). They flick past
+  // with Stephen's pick last, then sit together in the page's own order, his pick ticked.
+  const DIRS = { linocut: "Linocut", riso: "Riso swarm", plate: "Specimen plate", bill: "Wood-type bill", bigtype: "Big type" };
+  const PAGE = ["linocut", "riso", "plate", "bill", "bigtype"], FLICK = ["linocut", "riso", "bill", "bigtype", "plate"], PICK = "plate";
+  const src = (id) => `../../renders/round1/${id}-poster.jpg`;
+  const [PW, PH] = GP.SIZE.poster;
+  const big = FLICK.map((id) => {
+    const s = GP.pic(stage, src(id), { width: 520, srcW: PW, srcH: PH });
+    const label = document.createElement("div");
+    label.className = "say name"; label.textContent = DIRS[id];
+    stage.append(label);
+    return { id, s, label };
+  });
+  const TW = 250, TH = Math.round(TW * PH / PW);
+  const GRID = [[72, 380], [372, 380], [672, 380], [237, 830], [537, 830]];
+  const small = PAGE.map((id, i) => {
+    const s = GP.pic(stage, src(id), { width: TW, srcW: PW, srcH: PH }).at(...GRID[i]);
+    const n = document.createElement("div");
+    n.className = "tile-name"; n.textContent = DIRS[id];
+    n.style.left = GRID[i][0] + TW / 2 + "px"; n.style.top = GRID[i][1] + TH + 16 + "px";
+    stage.append(n);
+    let frame = null, tick = null;
+    if (id === PICK) {
+      const [fx, fy] = GRID[i];
+      frame = document.createElement("div"); frame.className = "pickframe";
+      Object.assign(frame.style, { left: fx - 14 + "px", top: fy - 14 + "px", width: TW + 28 + "px", height: TH + 28 + "px" });
+      tick = GP.tick(stage, fx + TW - 64, fy - 40);
+      stage.append(frame, tick);
+    }
+    return { s, n, frame, tick, pick: id === PICK };
+  });
+
+  const SWAP = 3.3, FLICK0 = 3.45, EACH = 0.65, GRID_AT = FLICK0 + EACH * 4 + 0.8, PICK_AT = GRID_AT + 0.55;
+  Scene.define({
+    seconds: 9,
+    start: 19,
+    cues: [
+      ...chat.cues(),
+      ...FLICK.map((d, i) => ({ at: FLICK0 + i * EACH, sound: "flick", pan: 0.3 })),
+      ...PAGE.map((d, i) => ({ at: GRID_AT + i * 0.09, sound: "count", freq: 2400 + i * 300 })),
+      { at: PICK_AT, sound: "chime" }, { at: PICK_AT + 0.25, sound: "chime", midi: 86, gain: 0.7 },
+    ],
+    render(t) {
+      const { range, show, ease } = Scene;
+      bar.set(1, range(t, 1.5, 1.9));
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("five"), t < GRID_AT ? d * (1 - range(t, GRID_AT - 0.2, GRID_AT)) : 0);
+      big.forEach((b, i) => {
+        const tin = FLICK0 + i * EACH, last = i === big.length - 1, tout = last ? GRID_AT - 0.2 : tin + EACH;
+        const pin = range(t, tin, tin + 0.2, ease.out), pout = range(t, tout, tout + 0.2, ease.in);
+        const on = t >= tin - 0.01 && pout < 1;
+        b.s.at(Math.round(252 + (1 - pin) * 1000 - (last ? 0 : pout * 1000)), 470);
+        show(b.s.el, on ? (last ? 1 - pout : 1) : 0);
+        show(b.label, on ? range(t, tin + 0.1, tin + 0.3) * (1 - range(t, tout - 0.1, tout)) : 0);
+      });
+      small.forEach((s, i) => {
+        const p = range(t, GRID_AT + i * 0.09, GRID_AT + i * 0.09 + 0.25);
+        const dim = s.pick ? 1 : 1 - 0.6 * range(t, PICK_AT, PICK_AT + 0.3);
+        show(s.s.el, p * dim, `translateY(${(1 - p) * 30}px)`);
+        show(s.n, p * dim);
+        if (s.pick) {
+          const f = range(t, PICK_AT, PICK_AT + 0.25, ease.back);
+          show(s.frame, range(t, PICK_AT, PICK_AT + 0.12), `scale(${1.06 - 0.06 * f})`);
+          show(s.tick, range(t, PICK_AT, PICK_AT + 0.12), `scale(${0.6 + 0.4 * f})`);
+        }
+      });
+      show($("tickit"), range(t, PICK_AT + 0.1, PICK_AT + 0.4));
+    },
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>4 · Round 2</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .name { top: 1210px; font-size: 60px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="three" style="top: 480px">Round 2 tries three ways to put the two together.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = DK.bar(stage);
+  // Step 6: Stephen's round 1 picks, pasted in the format the round's page copies (index.html,
+  // Copy picks): the two he took further (any notes left out).
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: water cycle deck" }).script([
+    { kind: "reply", text: "Round 1 is ready in `index.html`. Tick the ones to take further and paste your picks here.", history: true },
+    { kind: "user", text: "Water cycle deck, round 1 picks:\n- atlas Atlas plate (take further)\n- signage Colour-coded stages (take further)", pasteAt: 0.25, at: 0.85 },
+    { kind: "working", at: 1.0, until: 2.4 },
+    { kind: "status", text: "Read your picks", at: 1.15 },
+    { kind: "status", text: "Built three takes, nine slides each", at: 1.6 },
+    { kind: "reply", text: "Round 2 is ready: three takes on your two picks.", at: 2.4 },
+  ]);
+  const TAKES = [
+    { id: "key", name: "Colour key" },
+    { id: "board", name: "Station board" },
+    { id: "panel", name: "Side panel" },
+  ];
+  const ts = TAKES.map((k) => {
+    const s = DK.slide(stage, `../../rounds/round2/${k.id}/slide-03.png`);
+    const label = document.createElement("div");
+    label.className = "say name"; label.textContent = k.name;
+    stage.append(label);
+    return { ...k, s, label };
+  });
+  const SWAP = 2.9, FLICK0 = 3.05, EACH = 1.3;
+  Scene.define({
+    seconds: 7,
+    start: 29,
+    cues: [...chat.cues(), ...TAKES.map((k, i) => ({ at: FLICK0 + i * EACH, sound: "flick", pan: 0.3 }))],
+    render(t) {
+      const { range, show, ease } = Scene;
+      bar.set(2, range(t, 0.85, 1.25));
+      const [c, d] = DK.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("three"), d);
+      ts.forEach((k, i) => {
+        const tin = FLICK0 + i * EACH, tout = tin + EACH, last = i === ts.length - 1;
+        const pin = range(t, tin, tin + 0.2), pout = last ? 0 : range(t, tout, tout + 0.2, ease.in);
+        const on = t >= tin - 0.01 && pout < 1;
+        k.s.at(Math.round(72 + (1 - pin) * 1000 - pout * 1000), 670);
+        show(k.s.el, on ? 1 : 0);
+        show(k.label, on ? range(t, tin + 0.1, tin + 0.3) * (last ? 1 : 1 - range(t, tout - 0.1, tout)) : 0);
+      });
+    },
+  });
+</script>
+</body>
+</html>

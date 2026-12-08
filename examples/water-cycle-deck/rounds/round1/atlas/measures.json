@@ -1,0 +1,128 @@
+{
+ "room": {
+  "screen_mm": 2000,
+  "back_row_mm": 8000,
+  "hand_mm": 400,
+  "slide_mm": 338.65819999999997
+ },
+ "slides": 6,
+ "smallestText": {
+  "pt": 28,
+  "atBack": 8.3,
+  "text": "1",
+  "slide": 3
+ },
+ "mainText": {
+  "pt": 36,
+  "atBack": 10.6
+ },
+ "wordsTooSmall": {
+  "words": 0,
+  "share": 0.0,
+  "rule": "reads smaller than 8-point print from the back row"
+ },
+ "weakestContrast": {
+  "ratio": 5.0,
+  "text": "1",
+  "slide": 4,
+  "colour": "#ffffff",
+  "behind": "#b5532e"
+ },
+ "washedOut": {
+  "ratio": 2.7,
+  "text": "2",
+  "slide": 4,
+  "flare": 0.25
+ },
+ "words": {
+  "max": 21,
+  "maxSlide": 4,
+  "average": 16.8,
+  "total": 101
+ },
+ "fonts": {
+  "Lato": 74,
+  "IBM Plex Serif": 27
+ },
+ "perSlide": [
+  {
+   "slide": 1,
+   "words": 11
+  },
+  {
+   "slide": 2,
+   "words": 20
+  },
+  {
+   "slide": 3,
+   "words": 17
+  },
+  {
+   "slide": 4,
+   "words": 21
+  },
+  {
+   "slide": 5,
+   "words": 15
+  },
+  {
+   "slide": 6,
+   "words": 17
+  }
+ ],
+ "colours": {
+  "count": 14,
+  "gradients": 0,
+  "pictures": 0,
+  "list": [
+   "0f6b6b",
+   "22313a",
+   "3e4c55",
+   "55534d",
+   "7fafb6",
+   "8fbfc4",
+   "b5532e",
+   "b9ac85",
+   "d6d2c6",
+   "d9cfae",
+   "e9b44c",
+   "eaf1ef",
+   "fbf8f1",
+   "ffffff"
+  ]
+ },
+ "overflow": [],
+ "layouts": [
+  "Title",
+  "Title and text",
+  "Question",
+  "Diagram and text",
+  "Diagram",
+  "Blank"
+ ],
+ "slideLayouts": [
+  "Title",
+  "Question",
+  "Diagram",
+  "Diagram and text",
+  "Diagram",
+  "Title and text"
+ ],
+ "fontFiles": [
+  {
+   "name": "IBM Plex Serif",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Lato",
+   "embedded": false,
+   "embeddable": true
+  },
+  {
+   "name": "Aptos",
+   "embedded": false,
+   "embeddable": true
+  }
+ ]
+}

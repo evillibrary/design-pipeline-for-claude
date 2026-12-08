@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>6 · Final check: before and after</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="../../shared/font.js"></script>
+<script src="../../shared/synth.js"></script>
+<script src="../../shared/plugin.js"></script>
+<script src="../../shared/themes.js"></script>
+<script src="../../shared/skin.js"></script>
+<script src="../music.js"></script>
+<script src="common.js"></script>
+<style>
+  .row { position: absolute; left: var(--safe-left); width: 880px; }
+  .row .what { font-size: 40px; color: var(--ink); line-height: 1; }
+  .row .vals { line-height: 1.05; margin-top: 12px; display: flex; align-items: baseline; gap: 24px; white-space: nowrap; }
+  .row .from { font-size: 44px; color: #c9c4ba; }
+  .row .arrow { font-size: 46px; color: var(--pick); }
+  .row .to { font-size: 60px; font-weight: 700; color: var(--ink); }
+  #done { position: absolute; left: var(--safe-left); top: 1290px; display: flex; align-items: center; gap: 22px;
+    background: var(--good); color: #0d1f14; font-weight: 700; font-size: 50px; line-height: 1.12; padding: 22px 40px 26px 30px; width: 880px; border-radius: 20px; transform-origin: 0 50%; }
+  #done .tick { flex: none; width: 24px; height: 44px; border: solid #0d1f14; border-width: 0 10px 10px 0; transform: rotate(45deg) translate(-4px, -6px); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="tag b" id="tagB" style="top: 290px">Before: Claude on its own</div>
+  <div class="tag a" id="tagA" style="top: 885px">After: with the method</div>
+  <div id="done"><span class="tick"></span><span style="text-wrap: balance">All six problems from the brief are fixed.</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = BL.bar(stage);
+  // Steps 10 and 11 and the hand-off: the slop check (nothing needed fixing), the final check
+  // against "Now", and the skin pack in export/final/.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Bassline" }).script([
+    { kind: "reply", text: "The tweaks panel is ready. Every colour and style choice is a control.", history: true },
+    { kind: "user", text: "Looks good, finish it off.", typeAt: 0.2, cps: 38 },
+    { kind: "working", at: 1.3, until: 3.0 },
+    { kind: "status", text: "Checked it for slop: nothing to fix", at: 1.45 },
+    { kind: "status", text: "Final check against `now.html`", at: 1.9 },
+    { kind: "status", text: "Wrote the skin pack to `export/final/`", at: 2.35 },
+    { kind: "reply", text: "All six problems in the brief are fixed.", at: 3.0 },
+  ]);
+  // Before and after in the same state: Cutoff being turned, G2 held. The before is its own page
+  // in that state (before-slop-demo.png); the after is the final skin, live.
+  const before = BL.picture(stage, "../../before-slop/before-slop-demo.png").at(72, 365);
+  const after = BL.plugin(stage, { theme: "final", width: 880 }).at(72, 958);
+  after.el.classList.add("frame");
+
+  // The measures. Before: measured from the before page itself (25 colours on screen at rest,
+  // knob 2 x 9 + 1 art pixels wide = 38 px, labels #f2f0e5 on #2b2d5a = 11.3:1). After: from
+  // renders/measures.js (final). The last three are the problems circled earlier.
+  const ROWS = [
+    { what: "Colours", from: 25, to: 8, fmt: (v) => Math.round(v) },
+    { what: "Knob size", from: 38, to: 50, fmt: (v) => Math.round(v) + " px" },
+    { what: "Label contrast", from: 11.3, to: 16.6, fmt: (v) => v.toFixed(1) + ":1" },
+    { what: "Knobs", fromText: "all alike", toText: "a colour per group" },
+    { what: "Values", fromText: "while you point", toText: "always shown" },
+    { what: "Meter", fromText: "none", toText: "yes" },
+  ];
+  const SWAP = 3.4, B_AT = 7.0, R0 = 7.25, EACH = 0.42, ROW_Y = 300, ROW_H = 158;
+  const rows = ROWS.map((r, i) => {
+    const el = document.createElement("div");
+    el.className = "row"; el.style.top = ROW_Y + i * ROW_H + "px";
+    const from = r.fmt ? r.fmt(r.from) : r.fromText;
+    el.innerHTML = `<div class="what">${r.what}</div><div class="vals"><span class="from">${from}</span><span class="arrow">→</span><span class="to"></span></div>`;
+    stage.append(el);
+    return { ...r, el, toEl: el.querySelector(".to"), at: R0 + i * EACH };
+  });
+  const DONE = R0 + ROWS.length * EACH + 0.15;
+  const COUNT = 0.5;   // seconds a number takes to tick over
+
+  // One small tick per step a number takes (contrast: every half point).
+  function countCues() {
+    const out = [];
+    rows.forEach((r) => {
+      if (!r.fmt) { out.push({ at: r.at + 0.25, sound: "tick" }); return; }
+      const steps = r.what === "Label contrast" ? Math.round(Math.abs(r.to - r.from) * 2) : Math.round(Math.abs(r.to - r.from));
+      for (let k = 1; k <= steps; k++) out.push({ at: r.at + 0.2 + (COUNT * k) / steps, sound: "count", freq: 2600 + 40 * k, gain: 0.7 });
+    });
+    return out;
+  }
+
+  Scene.define({
+    seconds: 11,
+    start: 43,
+    cues: () => [...chat.cues(), { at: SWAP + 0.1, sound: "whoosh", len: 0.35 }, { at: B_AT, sound: "whoosh", len: 0.3 }, ...countCues(), { at: DONE, sound: "chime", midi: 88 }],
+    render(t) {
+      const { range, show, ease, lerp } = Scene;
+      bar.set(5, range(t, 1.2, 1.6));
+      const [c, d] = BL.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      // Before over after, then both make way for the measures.
+      const out = range(t, B_AT, B_AT + 0.3, ease.in);
+      const a = range(t, SWAP + 0.5, SWAP + 0.8);
+      show($("tagB"), d * (1 - out), `translateY(${-out * 40}px)`);
+      show(before.el, d * (1 - out), `translateY(${(1 - d) * 40 - out * 40}px)`);
+      show($("tagA"), a * (1 - out), `translateY(${-out * 40}px)`);
+      show(after.el, a * (1 - out), `translateY(${(1 - a) * 40 - out * 40}px)`);
+      if (a > 0 && out < 1) after.draw(BL.demo());
+      // The measures, one by one, numbers ticking over.
+      rows.forEach((r) => {
+        const p = range(t, r.at, r.at + 0.25);
+        show(r.el, p, `translateX(${(1 - p) * -30}px)`);
+        if (r.fmt) r.toEl.textContent = r.fmt(lerp(r.from, r.to, range(t, r.at + 0.2, r.at + 0.2 + COUNT, ease.linear)));
+        else { r.toEl.textContent = r.toText; show(r.toEl, range(t, r.at + 0.25, r.at + 0.4)); }
+      });
+      const dn = range(t, DONE, DONE + 0.3, ease.back);
+      show($("done"), range(t, DONE, DONE + 0.1), `scale(${0.85 + 0.15 * dn})`);
+    },
+  });
+</script>
+</body>
+</html>

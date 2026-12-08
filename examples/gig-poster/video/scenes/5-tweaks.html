@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>5 · Tweaks</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="../../../../kit/tweaks.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  /* The real round 2 page drawing 2c's A3 poster, as tweaks.html shows it. */
+  #poster { position: absolute; left: 272px; top: 385px; width: 480px; height: 675px; border: 0; background: #555;
+    box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); }
+  /* The real tweaks panel, enlarged to the full width so its words read on a phone. Only the rows
+     that move, two at a time and whole, and Copy values. No heading or small notes. */
+  #panelView { position: absolute; left: 72px; top: 1090px; width: 880px; overflow: hidden; border-radius: 24px;
+    box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); }
+  #panelBox { position: absolute; left: 0; top: 0; width: calc(880px / var(--k)); transform: scale(var(--k)); transform-origin: 0 0; --k: 2.4; }
+  #stage .tw { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; transform: none !important;
+    visibility: visible !important; border-radius: 0; box-shadow: none; }
+  #stage .tw, #stage .tw * { font-family: "Noto Sans", sans-serif !important; }
+  #stage .tw-head, #stage .tw legend, #stage .tw-note, #stage .tw-dock, #stage .tw-close { display: none !important; }
+  #stage .tw fieldset { padding: 0; border: 0; margin: 0; }
+  #stage .tw-body { flex: none; overflow: hidden; padding: 6px 16px; scrollbar-width: none; }
+  #stage .tw-row { margin: 0 -16px; padding: 8px 16px; }
+  #stage .tw-foot { border-top: 1px solid #333; }
+  .tw-toggle { display: none !important; }
+  .tw-row.lit { background: rgb(244 184 41 / .16); }
+  #press { position: absolute; border: 7px solid var(--pick); border-radius: 18px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="eye" style="top: 290px">Then fine&#8209;tune it by eye.</div>
+  <div class="caption" id="copy" style="top: 290px">Then paste the values in.</div>
+  <iframe id="poster" class="stage" src="../../round2.html?v=2c&amp;f=poster" title="A3 poster"></iframe>
+  <div id="panelView"><div id="panelBox"></div></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = GP.bar(stage);
+  // Step 8: the tweaks page for Stephen's round 2 pick, in his own words (README, "The picks").
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: Paraffin Moths poster" }).script([
+    { kind: "reply", text: "Round 2 is ready: three takes on Specimen plate.", history: true },
+    { kind: "user", text: "2c Lamplight", typeAt: 0.2, cps: 26 },
+    { kind: "working", at: 0.85, until: 1.9 },
+    { kind: "status", text: "Made `tweaks.html` for 2c Lamplight", at: 1.0 },
+    { kind: "reply", text: "The tweaks page is ready. Every change redraws the poster, the feed post and the story.", at: 1.9 },
+  ]);
+  const press = document.createElement("div");
+  press.id = "press";
+  stage.append(press);
+
+  // Stephen's eight changes (tweaks/values.css), from 2c's round 2 values (round2.js, LAMPLIGHT),
+  // in the panel's order. His computer was in dark mode, so the panel edited the dark colour set:
+  // the lamplight went to #cf852a there.
+  const CHANGES = [
+    ["glow", "#cf9550", "#cf852a"], ["glowWidth", 1, 0.98],
+    ["glowSoft", 0.5, 0.9], ["warmth", 0.55, 0.8],
+    ["lines", 1, 1.1], ["mothSize", 1, 1.06],
+    ["venueSize", 1, 1.08], ["grain", 0.45, 0.6],
+  ];
+  const PER = 2;   // rows shown at a time
+
+  document.documentElement.dataset.theme = "dark";
+  Scene.wait((async () => {
+    const load = (src) => new Promise((r, j) => { const s = document.createElement("script"); s.src = src; s.onload = r; s.onerror = j; document.head.append(s); });
+    await load("../../shared/facts.js");
+    await load("../../round2.js");
+    await load("../../shared/tweaks.config.js");
+    // Its own store, so nothing saved from using the real page comes in.
+    window.tweaksConfig.store = "tweaks:video-gig";
+    try { localStorage.removeItem("tweaks:video-gig"); localStorage.removeItem("tweaks:video-gig:dock"); } catch { /* fine */ }
+    // The poster draws once it has loaded and been sent 2c's values.
+    const drawn = new Promise((r) => addEventListener("message", (e) => { if (e.data && e.data.stageReady) r(); }));
+    await load("../../../../kit/tweaks.js");
+    $("panelBox").append(document.querySelector(".tw"));
+    document.querySelector(".tw-toggle").click();
+    document.activeElement?.blur();
+    await drawn;
+    await settle(0);
+  })());
+
+  // The poster's draw count; a frame waits until it passes `before`, then for a paint.
+  const count = () => { try { return +$("poster").contentDocument.body.dataset.drawn || 0; } catch { return 0; } };
+  function settle(before) {
+    return new Promise((res) => {
+      const t0 = performance.now();
+      const look = () => {
+        if (count() > before || performance.now() - t0 > 4000) requestAnimationFrame(() => requestAnimationFrame(res));
+        else setTimeout(look, 5);
+      };
+      look();
+    });
+  }
+
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, p) => "#" + hex(a).map((x, i) => Math.round(x + (hex(b)[i] - x) * p).toString(16).padStart(2, "0")).join("");
+  // Moves a control as a hand would, firing the page's own input event. True if it changed.
+  function set(id, value) {
+    const el = document.getElementById("tw-" + id);
+    if (!el) return false;
+    let v = value;
+    if (el.type === "range") { const step = +el.step || 0.01; v = String(+(Math.round(value / step) * step).toFixed(4)); if (Math.abs(+el.value - +v) < 1e-6) return false; }
+    else if (el.value === v) return false;
+    el.value = v; el.dispatchEvent(new Event("input", { bubbles: true }));
+    return true;
+  }
+  const rowOf = (id) => document.getElementById("tw-" + id)?.closest(".tw-row");
+  let page = -1;
+  function showPage(p) {
+    if (p === page) return;
+    page = p;
+    const keep = CHANGES.slice(p * PER, p * PER + PER).map(([id]) => rowOf(id));
+    document.querySelectorAll(".tw-row").forEach((r) => { r.style.display = keep.includes(r) ? "" : "none"; });
+    document.querySelectorAll(".tw fieldset").forEach((f) => { f.style.display = keep.some((r) => f.contains(r)) ? "" : "none"; });
+  }
+
+  const SWAP = 2.65, TW = 2.85, CH0 = 3.2, EACH = 0.6, MOVE = 0.42, COPY = CH0 + EACH * CHANGES.length + 0.35;
+  const at = (i) => CH0 + i * EACH, pageAt = (p) => at(p * PER) - 0.12;
+  Scene.define({
+    seconds: 10,
+    start: 34,
+    setup() {
+      // The panel as tall as its tallest page, so it doesn't jump.
+      let h = 0;
+      for (let p = 0; p < CHANGES.length / PER; p++) { showPage(p); h = Math.max(h, $("panelBox").offsetHeight); }
+      showPage(0);
+      $("panelView").style.height = h * 2.4 + "px";
+    },
+    cues: [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.35 },
+      ...CHANGES.map(([id, a, b], i) => ({ at: at(i), sound: "zip", from: 500, to: 900, len: MOVE * 0.9, gain: 0.5 })),
+      { at: COPY, sound: "mark" },
+    ],
+    render(t) {
+      const { range, show, ease, lerp } = Scene;
+      bar.set(3, range(t, 0.75, 1.15));
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("eye"), d * (1 - range(t, COPY - 0.2, COPY, ease.linear)));
+      show($("copy"), range(t, COPY, COPY + 0.3));
+      show($("poster"), d, `translateY(${(1 - d) * 40}px)`);
+      const pp = range(t, TW, TW + 0.35);
+      show($("panelView"), pp, `translateY(${(1 - pp) * 60}px)`);
+      // Two rows at a time; between pages the rows dip out and the next two come in whole.
+      let p = 0;
+      for (let q = 1; q < CHANGES.length / PER; q++) if (t >= pageAt(q)) p = q;
+      showPage(p);
+      const fin = p > 0 ? range(t, pageAt(p), pageAt(p) + 0.1, ease.linear) : 1;
+      const fout = p + 1 < CHANGES.length / PER ? 1 - range(t, pageAt(p + 1) - 0.1, pageAt(p + 1), ease.linear) : 1;
+      document.querySelector(".tw-body").style.opacity = Math.min(fin, fout);
+      // Every control from its round 2 value to Stephen's; the poster redraws as it moves.
+      const before = count();
+      let moved = false;
+      CHANGES.forEach(([id, from, to], i) => {
+        const k = range(t, at(i), at(i) + MOVE, ease.inOut);
+        moved = set(id, typeof from === "string" ? mix(from, to, k) : lerp(from, to, k)) || moved;
+        rowOf(id)?.classList.toggle("lit", t >= at(i) - 0.05 && t < at(i) + EACH - 0.05);
+      });
+      // A ring round Copy values.
+      const copy = document.querySelector(".tw-copy");
+      if (copy && t >= COPY - 0.1) {
+        const r = copy.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = Scene.capture ? 1 : s.width / 1080;
+        Object.assign(press.style, { left: (r.left - s.left) / k - 12 + "px", top: (r.top - s.top) / k - 12 + "px", width: r.width / k + 24 + "px", height: r.height / k + 24 + "px" });
+      }
+      show(press, range(t, COPY, COPY + 0.15), `scale(${1.15 - 0.15 * range(t, COPY, COPY + 0.25, ease.back)})`);
+      return moved ? settle(before) : null;
+    },
+  });
+</script>
+</body>
+</html>

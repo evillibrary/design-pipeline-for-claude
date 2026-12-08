@@ -1,0 +1,251 @@
+{
+ "poster-A3": {
+  "words": 15,
+  "facts": "7/7",
+  "missing": [],
+  "smallest": {
+   "text": "WRENMOUTH",
+   "px": 40,
+   "mm": 9.9,
+   "pt": 28.1
+  },
+  "weakest": {
+   "text": "SATURDAY 13 MARCH 2027",
+   "contrast": 7.8
+  },
+  "outsideSafe": [],
+  "fonts": [
+   "Impact",
+   "Georgia"
+  ],
+  "items": [
+   {
+    "text": "PARAFFIN",
+    "size": 180,
+    "cap": 142.2,
+    "capMm": 35.2,
+    "contrast": 14.03,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "MOTHS",
+    "size": 300,
+    "cap": 237,
+    "capMm": 58.7,
+    "contrast": 7.89,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "SATURDAY 13 MARCH 2027",
+    "size": 78,
+    "cap": 61.6,
+    "capMm": 15.3,
+    "contrast": 7.8,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "The Old Salt Store",
+    "size": 66,
+    "cap": 45.5,
+    "capMm": 11.3,
+    "contrast": 13.41,
+    "inside": true,
+    "font": "Georgia"
+   },
+   {
+    "text": "WRENMOUTH",
+    "size": 40,
+    "cap": 31.6,
+    "capMm": 7.8,
+    "contrast": 9.17,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "DOORS 19:30",
+    "size": 60,
+    "cap": 47.4,
+    "capMm": 11.7,
+    "contrast": 13.98,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "TICKETS R120",
+    "size": 60,
+    "cap": 47.4,
+    "capMm": 11.7,
+    "contrast": 14.06,
+    "inside": true,
+    "font": "Impact"
+   }
+  ],
+  "coloursInFile": 11,
+  "gradients": 2,
+  "size": "1200 x 1697"
+ },
+ "post-square-1080": {
+  "words": 15,
+  "facts": "7/7",
+  "missing": [],
+  "smallest": {
+   "text": "The Old Salt Store · Wrenmouth",
+   "px": 44
+  },
+  "weakest": {
+   "text": "SATURDAY 13 MARCH 2027",
+   "contrast": 7.33
+  },
+  "outsideSafe": [],
+  "fonts": [
+   "Impact",
+   "Georgia"
+  ],
+  "items": [
+   {
+    "text": "PARAFFIN",
+    "size": 120,
+    "cap": 94.8,
+    "contrast": 14,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "MOTHS",
+    "size": 185,
+    "cap": 146.2,
+    "contrast": 7.95,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "SATURDAY 13 MARCH 2027",
+    "size": 58,
+    "cap": 45.8,
+    "contrast": 7.33,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "The Old Salt Store · Wrenmouth",
+    "size": 44,
+    "cap": 30.4,
+    "contrast": 12.99,
+    "inside": true,
+    "font": "Georgia"
+   },
+   {
+    "text": "DOORS 19:30",
+    "size": 46,
+    "cap": 36.3,
+    "contrast": 14.03,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "TICKETS R120",
+    "size": 46,
+    "cap": 36.3,
+    "contrast": 14.03,
+    "inside": true,
+    "font": "Impact"
+   }
+  ],
+  "coloursInFile": 11,
+  "gradients": 2,
+  "size": "1080 x 1080"
+ },
+ "story-1080x1920": {
+  "words": 18,
+  "facts": "7/7",
+  "missing": [],
+  "smallest": {
+   "text": "WRENMOUTH",
+   "px": 36
+  },
+  "weakest": {
+   "text": "SATURDAY 13 MARCH 2027",
+   "contrast": 7.5
+  },
+  "outsideSafe": [
+   "DOORS 19:30",
+   "TICKETS R120"
+  ],
+  "fonts": [
+   "Impact",
+   "Georgia"
+  ],
+  "items": [
+   {
+    "text": "LIVE IN WRENMOUTH",
+    "size": 40,
+    "cap": 31.6,
+    "contrast": 8.24,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "PARAFFIN",
+    "size": 160,
+    "cap": 126.4,
+    "contrast": 14,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "MOTHS",
+    "size": 260,
+    "cap": 205.4,
+    "contrast": 7.72,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "SATURDAY 13 MARCH 2027",
+    "size": 70,
+    "cap": 55.3,
+    "contrast": 7.5,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "The Old Salt Store",
+    "size": 60,
+    "cap": 41.4,
+    "contrast": 12.96,
+    "inside": true,
+    "font": "Georgia"
+   },
+   {
+    "text": "WRENMOUTH",
+    "size": 36,
+    "cap": 28.4,
+    "contrast": 8.95,
+    "inside": true,
+    "font": "Impact"
+   },
+   {
+    "text": "DOORS 19:30",
+    "size": 54,
+    "cap": 42.7,
+    "contrast": 14.04,
+    "inside": false,
+    "font": "Impact"
+   },
+   {
+    "text": "TICKETS R120",
+    "size": 54,
+    "cap": 42.7,
+    "contrast": 13.95,
+    "inside": false,
+    "font": "Impact"
+   }
+  ],
+  "coloursInFile": 11,
+  "gradients": 2,
+  "size": "1080 x 1920"
+ }
+}

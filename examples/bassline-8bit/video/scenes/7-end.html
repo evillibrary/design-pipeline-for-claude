@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>7 · End card</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../shared/font.js"></script>
+<script src="../../shared/synth.js"></script>
+<script src="../../shared/plugin.js"></script>
+<script src="../../shared/themes.js"></script>
+<script src="../../shared/skin.js"></script>
+<script src="../music.js"></script>
+<script src="common.js"></script>
+<style>
+  #logo { left: var(--safe-left); top: 300px; }
+  #what { top: 420px; }
+  #get { position: absolute; left: var(--safe-left); top: 1300px; }
+  #get .pill { background: var(--pick); color: #111113; font-size: 48px; padding: 18px 34px 22px; }
+  #get .pill.link { font-size: 44px; line-height: 1.25; border-radius: 28px; padding: 20px 34px 24px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="what">A free design method for Claude, for people who don't code.</div>
+  <div id="get"><span class="pill link">github.com/evillibrary/<br>design-pipeline-for-claude</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const logo = BL.pixelText("DESIGN PIPELINE", { scale: 9, colour: "#f4b829" });
+  logo.id = "logo"; logo.classList.add("abs");
+  stage.append(logo);
+  const p = BL.plugin(stage, { theme: "final", width: 880 }).at(72, 700);
+  p.el.classList.add("frame");
+  Scene.define({
+    seconds: 6,
+    start: 54,
+    cues: [{ at: 0.05, sound: "thud", vol: 0.4 }],
+    render(t) {
+      const { range, show } = Scene;
+      const l = range(t, 0, 0.3);
+      show(logo, l, `translateY(${(1 - l) * 20}px)`);
+      show($("what"), range(t, 0.15, 0.45));
+      const a = range(t, 0.4, 0.75);
+      show(p.el, a, `translateY(${(1 - a) * 40}px)`);
+      show($("get"), range(t, 0.8, 1.1));
+      p.draw(BL.playing(Scene.start + t, { sweep: false }));
+    },
+  });
+</script>
+</body>
+</html>

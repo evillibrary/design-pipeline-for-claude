@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>7 · End card</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../bassline-8bit/shared/font.js"></script>
+<script src="common.js"></script>
+<style>
+  #logo { left: var(--safe-left); top: 300px; }
+  #what { top: 420px; }
+  #get { position: absolute; left: var(--safe-left); top: 1300px; }
+  #get .pill { background: var(--pick); color: #111113; font-size: 48px; padding: 18px 34px 22px; }
+  #get .pill.link { font-size: 44px; line-height: 1.25; border-radius: 28px; padding: 20px 34px 24px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="what">A free design method for Claude, for people who don't code.</div>
+  <div id="get"><span class="pill link">github.com/evillibrary/<br>design-pipeline-for-claude</span></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  // The same end card as the Bassline video: the title in that example's pixel font.
+  const F = PixelFont, text = "DESIGN PIPELINE", scale = 9;
+  const logo = document.createElement("canvas");
+  logo.width = F.width(text, "regular"); logo.height = F.height("regular");
+  logo.className = "pixel abs"; logo.id = "logo";
+  logo.style.width = logo.width * scale + "px"; logo.style.height = logo.height * scale + "px";
+  F.draw(logo.getContext("2d"), text, 0, 0, "#f4b829", "regular");
+  stage.append(logo);
+  const final = DK.slide(stage, "../../export/final/slides/slide-05.png").at(72, 700);
+  Scene.define({
+    seconds: 6,
+    start: 54,
+    cues: [{ at: 0.05, sound: "thud", vol: 0.4 }],
+    render(t) {
+      const { range, show } = Scene;
+      const l = range(t, 0, 0.3);
+      show(logo, l, `translateY(${(1 - l) * 20}px)`);
+      show($("what"), range(t, 0.15, 0.45));
+      const a = range(t, 0.4, 0.75);
+      show(final.el, a, `translateY(${(1 - a) * 40}px)`);
+      show($("get"), range(t, 0.8, 1.1));
+    },
+  });
+</script>
+</body>
+</html>

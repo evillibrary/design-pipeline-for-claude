@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<title>Bassline · 8-bit skin · rounds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1f1f1f; --muted: #666; --line: #ddd; --pick: #c2410c; --ok: #15803d; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: #f3f3f1; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 24px; background: #f3f3f1; border-bottom: 1px solid var(--line); }
+  .bar strong { margin-right: 10px; }
+  .bar button { border: 1px solid #ccc; background: #fff; border-radius: 999px; padding: 5px 13px; font: inherit; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .bar .copy { margin-left: auto; background: var(--pick); color: #fff; border-color: var(--pick); }
+  main { padding: 18px 24px 60px; max-width: 2400px; }
+  .intro { max-width: 900px; margin: 0 0 18px; }
+  .intro p { margin: 0 0 8px; }
+  .help { color: var(--muted); font-size: 14px; }
+  .row { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 16px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .row.picked { outline: 3px solid var(--pick); }
+  .row.small iframe { opacity: .95; }
+  iframe { border: 0; display: block; background: #262626; border-radius: 4px; }
+  .info { flex: 1 1 320px; min-width: 300px; }
+  .info h2 { margin: 0 0 4px; font-size: 18px; }
+  .info h2 small { font-weight: 400; color: var(--muted); }
+  .info .blurb { margin: 0 0 10px; }
+  .badge { display: inline-block; background: var(--pick); color: #fff; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+  .why { margin: 0 0 10px; color: var(--pick); }
+  table { border-collapse: collapse; font-size: 13.5px; margin: 0 0 10px; }
+  td { padding: 2px 12px 2px 0; vertical-align: top; }
+  td:first-child { color: var(--muted); white-space: nowrap; }
+  .fixes { margin: 0 0 10px; padding: 0; list-style: none; font-size: 13.5px; }
+  .fixes li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  .fixes li.no::before { content: "· "; color: #aaa; }
+  .fixes li.no { color: #999; }
+  .links a { margin-right: 14px; }
+  label.tick { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; margin: 4px 0 6px; }
+  textarea { display: block; width: 100%; box-sizing: border-box; min-height: 52px; font: inherit; font-size: 14px; border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; }
+  .pack { display: grid; gap: 18px; }
+  .pack figure { margin: 0; background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+  .pack figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); }
+  .pack img { image-rendering: pixelated; display: block; max-width: 100%; }
+  .strips { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .scroll { max-height: 260px; overflow: auto; background: #f7f3e8; padding: 6px; border-radius: 4px; }
+  .big-link { display: inline-block; background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 4px 0 14px; }
+  code { background: #ebebeb; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  @media (max-width: 700px) { .bar, main { padding-left: 12px; padding-right: 12px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>Bassline · 8-bit skin</strong>
+  <button data-view="1">Round 1</button>
+  <button data-view="2">Round 2</button>
+  <button data-view="tweaks">Tweaks</button>
+  <button data-view="final">Final and skin pack</button>
+  <span class="sep"></span>
+  <button data-scale="2" title="Plugin window at 100%: 800 x 450">100%</button>
+  <button data-scale="3" title="150%: 1200 x 675">150%</button>
+  <button data-scale="4" title="200%: 1600 x 900">200%</button>
+  <button class="copy" id="copy">Copy picks</button>
+</div>
+<main id="main"></main>
+
+<script src="shared/font.js"></script>
+<script src="shared/synth.js"></script>
+<script src="shared/plugin.js"></script>
+<script src="shared/themes.js"></script>
+<script src="renders/measures.js"></script>
+<script>
+  const MEASURES = window.MEASURES || {};
+  // The example's own picks, made by Claude to show the method; in a real run these are yours.
+  const PICKS = {
+    1: { id: "sticker", why: "Picked (by Claude, for the example): the only one that fixes all six friction items. Colour per group makes Cutoff easy to find, and black outlines read at any brightness." },
+    2: { id: "2a", why: "Picked (by Claude, for the example): values under every knob show the whole sound at a glance, which matters most when matching or automating a setting." },
+  };
+  const ROUNDS = {
+    1: {
+      title: "Round 1: five 8-bit directions",
+      intro: "The same plugin, the same controls and the same sound in five 8-bit looks, next to \"Now\" (a stand-in for the plugin as it is). Each one is live: play it here.",
+      rows: [{ id: "now" }, ...Object.keys(THEMES).filter((k) => THEMES[k].round === 1).map((id) => ({ id }))],
+    },
+    2: {
+      title: "Round 2: three variants of Cartridge sticker",
+      intro: "Round 1's pick, small, at the top; under it three variants on the details that matter most for a bass plugin: reading values, reading labels, and a dark studio.",
+      rows: [{ id: "sticker", label: " (round 1)" }, ...Object.keys(THEMES).filter((k) => THEMES[k].round === 2).map((id) => ({ id }))],
+    },
+  };
+
+  const q = new URLSearchParams(location.search);
+  let view = localStorage.getItem("8bit-view") || "1";
+  let scale = +(localStorage.getItem("8bit-scale") || 2);
+  const main = document.getElementById("main");
+  const W = Bassline.W, H = Bassline.H;
+  const esc = (s) => String(s).replace(/[&<"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;" })[c]);
+  const nameOf = (id) => (id === "now" ? "Now (stand-in)" : THEMES[id].name);
+  const pageOf = (id, s = scale) => (id === "now" ? `now.html?scale=${s}` : `plugin.html?theme=${id}&scale=${s}`);
+
+  function measuresTable(id) {
+    const m = MEASURES[id];
+    if (!m) return "<p class='help'>Measures: run shoot.mjs.</p>";
+    return `<table>
+      <tr><td>Smallest text at 100%</td><td>${m.smallestText} px</td></tr>
+      <tr><td>Knob size at 100%</td><td>${m.grab} px across</td></tr>
+      <tr><td>Value while turning</td><td>${esc(m.valueWhileTurning)}</td></tr>
+      <tr><td>Label contrast</td><td>${m.labelContrast}:1</td></tr>
+      <tr><td>Colours</td><td>${m.colours}</td></tr>
+      <tr><td>Sharp at</td><td>${esc(m.sharpAt)}</td></tr>
+    </table>`;
+  }
+  function fixesList(id) {
+    if (id === "now") return `<ul class="fixes">${Object.values(FRICTION).map((f) => `<li class="no">${esc(f)}</li>`).join("")}</ul>`;
+    const fx = THEMES[id].fixes || [];
+    return `<ul class="fixes">${Object.entries(FRICTION).map(([n, f]) => `<li class="${fx.includes(+n) ? "" : "no"}">${esc(f)}</li>`).join("")}</ul>`;
+  }
+
+  function row(r, round, state) {
+    const id = r.id, picked = PICKS[round] && PICKS[round].id === id && !r.label;
+    const s = state[id] || {}, el = document.createElement("section");
+    el.className = "row" + (picked ? " picked" : "") + (r.label ? " small" : "");
+    const sc = r.label ? Math.max(1, scale - 1) : scale;
+    el.innerHTML = `<iframe src="${pageOf(id, sc)}" width="${W * sc}" height="${H * sc}" title="${esc(nameOf(id))}" loading="lazy"></iframe>
+      <div class="info">
+        <h2>${esc(nameOf(id))}<small>${r.label || ""}</small>${picked ? '<span class="badge">picked</span>' : ""}</h2>
+        ${picked ? `<p class="why">${esc(PICKS[round].why)}</p>` : ""}
+        <p class="blurb">${id === "now" ? "The plugin as it is: plain grey, small labels, values only in a tooltip. Built as a stand-in so every version has the same controls and sound." : esc(THEMES[id].blurb)}</p>
+        ${measuresTable(id)}
+        ${fixesList(id)}
+        <p class="links"><a href="${pageOf(id)}" target="_blank">open ↗</a>${id !== "now" ? `<a href="renders/${id}.png" target="_blank">render ↗</a>` : ""}</p>
+        ${id === "now" || r.label || !round ? "" : `<label class="tick"><input type="checkbox" ${s.pick ? "checked" : ""}> Take further</label><textarea placeholder="Note">${esc(s.note || "")}</textarea>`}
+      </div>`;
+    const cb = el.querySelector("input"), ta = el.querySelector("textarea");
+    if (cb) cb.onchange = () => { (state[id] ||= {}).pick = cb.checked; save(state); };
+    if (ta) ta.oninput = () => { (state[id] ||= {}).note = ta.value; save(state); };
+    return el;
+  }
+
+  const stateOf = (v) => JSON.parse(localStorage.getItem("8bit-round" + v) || "{}");
+  const save = (state) => localStorage.setItem("8bit-round" + view, JSON.stringify(state));
+
+  function show() {
+    localStorage.setItem("8bit-view", view); localStorage.setItem("8bit-scale", scale);
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    document.querySelectorAll("[data-scale]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.scale === scale));
+    main.replaceChildren();
+    const help = `<p class="help">Play any of them: drag a knob up or down (Shift for fine, double-click to reset), click the keys or use A to K on your keyboard (W, E, T, Y, U for the black keys), click the waves and octaves, and the arrows for presets. Click inside one first so it hears your keyboard. Then tick the ones to take further, add notes, press <b>Copy picks</b> and paste into chat.</p>`;
+    if (ROUNDS[view]) {
+      const R = ROUNDS[view], state = stateOf(view);
+      main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>${R.title}</h1><p>${R.intro}</p>${help}</div>`);
+      for (const r of R.rows) main.append(row(r, +view, state));
+    } else if (view === "tweaks") {
+      main.innerHTML = `<div class="intro"><h1>Tweaks: tune 2a by eye</h1>
+        <p>The tweaks page is round 2's pick with a panel of controls: every palette colour, the style of knob, button, panel, header and keys, bold or regular labels, values under the knobs, scanlines and an LCD grid. Changes show straight away, and the plugin keeps playing.</p>
+        <a class="big-link" href="plugin.html?theme=2a&tweak&scale=2" target="_blank">Open the tweaks page ↗</a>
+        <p>Press <b>Tweaks</b> at the bottom right. When it looks right, press <b>Copy values</b> and paste the result into chat: Claude writes those values into the skin (that's the "bake-in") and makes a new skin pack. Your values stay in this browser until you press Reset; each control's ↺ puts just that one back.</p>
+        <p class="help">In this example nobody tuned it, so the Final is 2a as it was. In your own run, this is where your eye takes over.</p></div>`;
+    } else {
+      const P = "export/final/2x/";
+      main.innerHTML = `<div class="intro"><h1>Final, next to Now</h1>
+        <p>The finished skin beside the plugin as it was. The friction list and the measures are worked out from the pages themselves.</p></div>`;
+      main.append(row({ id: "now" }, 0, {}), row({ id: "final" }, 0, {}));
+      main.insertAdjacentHTML("beforeend", `<div class="intro"><h1>The skin pack</h1>
+        <p>Everything the plugin needs to draw this skin, made by <code>export.mjs</code> into <code>export/final/</code>: each piece at 1x, 2x (100%), 3x (150%) and 4x (200%), with a <code>skin.json</code> of where each piece goes, the palette and the font. Shown here at 2x. Its README says how a plugin loads them.</p></div>
+        <div class="pack">
+          <figure><img src="${P}background.png" alt=""><figcaption>background.png: everything that doesn't move</figcaption></figure>
+          <figure><div class="strips">
+            <div><div class="scroll"><img src="${P}knob-osc.png" alt=""></div><figcaption>knob-osc.png: 64 positions</figcaption></div>
+            <div><div class="scroll"><img src="${P}knob-filter.png" alt=""></div><figcaption>knob-filter.png</figcaption></div>
+            <div><div class="scroll"><img src="${P}knob-amp.png" alt=""></div><figcaption>knob-amp.png</figcaption></div>
+            <div>${[0, 1, 2, 3].map((i) => `<img src="${P}wave-${i}.png" alt="" style="display:inline-block;margin-right:6px">`).join("")}<figcaption>wave buttons: off, on</figcaption>
+              <div style="margin-top:12px">${["minus1", "0", "plus1"].map((n) => `<img src="${P}oct-${n}.png" alt="" style="display:inline-block;margin-right:6px">`).join("")}</div><figcaption>octave buttons</figcaption></div>
+            <div><img src="${P}key-white.png" alt="" style="display:inline-block;margin-right:6px"><img src="${P}key-black.png" alt="" style="display:inline-block"><figcaption>keys: up, down</figcaption></div>
+            <div><div class="scroll"><img src="${P}meter.png" alt=""></div><figcaption>meter.png: 0 to 8 lit</figcaption></div>
+          </div></figure>
+          <figure><img src="${P}font.png" alt="" style="background:#1d1a17;padding:8px"><figcaption>font.png: the 5 × 7 pixel font, white so the plugin can colour it</figcaption></figure>
+          <p class="links"><a href="export/final/README.md" target="_blank">Skin pack README ↗</a><a href="export/final/skin.json" target="_blank">skin.json ↗</a><a href="export/final/palette.gpl" target="_blank">palette.gpl ↗</a></p>
+        </div>`);
+    }
+  }
+
+  document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { view = b.dataset.view; show(); }));
+  document.querySelectorAll("[data-scale]").forEach((b) => (b.onclick = () => { scale = +b.dataset.scale; show(); }));
+  document.getElementById("copy").onclick = async () => {
+    const v = ROUNDS[view] ? view : "1", state = stateOf(v);
+    const lines = [`Bassline 8-bit skin, round ${v} picks:`];
+    for (const [id, s] of Object.entries(state)) if (s.pick || s.note) lines.push(`- ${id} ${nameOf(id)}${s.pick ? " (take further)" : ""}${s.note ? ": " + s.note.trim() : ""}`);
+    if (lines.length === 1) lines.push("(nothing ticked yet)");
+    try { await navigator.clipboard.writeText(lines.join("\n")); } catch { prompt("Copy this:", lines.join("\n")); }
+    const b = document.getElementById("copy"); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy picks"), 1500);
+  };
+  show();
+</script>
+</body>
+</html>

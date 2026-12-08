@@ -1,0 +1,24 @@
+node_modules/
+__pycache__/
+library/.work/
+library/inbox/*
+!library/inbox/.gitkeep
+projects/*/shots/
+projects/*/private/
+examples/*/shots/
+examples/*/private/
+
+# Video working files: frames, segments, sound, stills
+*/video/build/
+examples/*/video/build/
+projects/*/video/build/
+
+# Claude Code's own files on this computer
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Files the computer makes by itself
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

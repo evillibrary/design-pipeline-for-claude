@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>3 · Round 1</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  .name { top: 1210px; font-size: 60px; }
+  .tile-name { position: absolute; font-weight: 700; font-size: 38px; line-height: 1; }
+  .tile-frame { position: absolute; border: 7px solid var(--pick); border-radius: 8px; }
+  .tick { position: absolute; width: 74px; height: 74px; border-radius: 14px; background: var(--pick); }
+  .tick::after { content: ""; position: absolute; left: 26px; top: 10px; width: 16px; height: 36px; border: solid #111113; border-width: 0 9px 9px 0; transform: rotate(45deg); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="five" style="top: 480px">Five different directions for the same lesson.</div>
+  <div class="caption" id="tickit" style="top: 1440px">You tick the ones you like.</div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = DK.bar(stage);
+  // Steps 2 to 5 carry on from the brief without a new message (in this run the brief went to
+  // Stephen with round 1): fifteen references, the design system, then five directions, each a
+  // real .pptx, rendered through PowerPoint and LibreOffice.
+  const SAID = "Nine things get in the way of teaching with it. They're listed in `brief.md`, with ten measures.";
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: water cycle deck" }).script([
+    { kind: "reply", text: SAID, history: true },
+    { kind: "working", at: 0.3, until: 3.0 },
+    { kind: "status", text: "Found fifteen references, in `references.md`", at: 0.5 },
+    { kind: "status", text: "Wrote `design-system.md`", at: 1.0 },
+    { kind: "status", text: "Built five directions, each a real .pptx", at: 1.5 },
+    { kind: "status", text: "Checked every slide in PowerPoint and LibreOffice", at: 2.1 },
+    { kind: "reply", text: "Round 1 is ready in `index.html`. Tick the ones to take further and paste your picks here.", at: 3.0 },
+  ]);
+  // Each direction's "whole cycle" slide (slide 3 of six), as PowerPoint renders it.
+  const DIRS = [
+    { id: "poster", name: "Classroom poster" },
+    { id: "notebook", name: "Field notebook" },
+    { id: "print", name: "Two-ink print" },
+    { id: "atlas", name: "Atlas plate", pick: true },
+    { id: "signage", name: "Colour-coded stages", pick: true },
+  ];
+  const src = (id) => `../../rounds/round1/${id}/slide-03.png`;
+  const big = DIRS.map((d) => {
+    const s = DK.slide(stage, src(d.id));
+    const label = document.createElement("div");
+    label.className = "say name"; label.textContent = d.name;
+    stage.append(label);
+    return { ...d, s, label };
+  });
+  // Then all five at once, the two picks ticked, as on the round's page.
+  const TW = 430, TH = 242;
+  const GRID = [[72, 470], [522, 470], [72, 790], [522, 790], [297, 1130]];
+  const small = DIRS.map((d, i) => {
+    const s = DK.slide(stage, src(d.id), { width: TW }).at(...GRID[i]);
+    const n = document.createElement("div");
+    n.className = "tile-name"; n.textContent = d.name;
+    n.style.left = GRID[i][0] + "px"; n.style.top = GRID[i][1] + TH + 14 + "px";
+    stage.append(n);
+    let frame = null, tick = null;
+    if (d.pick) {
+      const [fx, fy] = GRID[i];
+      frame = document.createElement("div"); frame.className = "tile-frame";
+      Object.assign(frame.style, { left: fx - 14 + "px", top: fy - 14 + "px", width: TW + 28 + "px", height: TH + 28 + "px" });
+      tick = document.createElement("div"); tick.className = "tick";
+      Object.assign(tick.style, { left: fx + TW - 50 + "px", top: fy - 40 + "px" });
+      stage.append(frame, tick);
+    }
+    return { s, n, frame, tick, pick: d.pick };
+  });
+
+  const SWAP = 3.6, FLICK0 = 3.75, EACH = 0.95, GRID_AT = FLICK0 + EACH * 5, PICK_AT = GRID_AT + 0.8;
+  Scene.define({
+    seconds: 11,
+    start: 18,
+    cues: [
+      ...chat.cues(),
+      ...DIRS.map((d, i) => ({ at: FLICK0 + i * EACH, sound: "flick", pan: 0.3 })),
+      ...DIRS.map((d, i) => ({ at: GRID_AT + i * 0.09, sound: "count", freq: 2400 + i * 300 })),
+      { at: PICK_AT, sound: "chime" }, { at: PICK_AT + 0.25, sound: "chime", midi: 86, gain: 0.7 },
+    ],
+    render(t) {
+      const { range, show, ease } = Scene;
+      bar.set(1, range(t, 1.5, 1.9));
+      const [c, d] = DK.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("five"), t < GRID_AT ? d * (1 - range(t, GRID_AT - 0.2, GRID_AT)) : 0);
+      big.forEach((b, i) => {
+        const tin = FLICK0 + i * EACH, tout = tin + EACH, last = i === big.length - 1;
+        const pin = range(t, tin, tin + 0.2, ease.out), pout = last ? range(t, GRID_AT - 0.2, GRID_AT, ease.in) : range(t, tout, tout + 0.2, ease.in);
+        const on = t >= tin - 0.01 && pout < 1;
+        b.s.at(Math.round(72 + (1 - pin) * 1000 - pout * 1000), 670);
+        show(b.s.el, on ? 1 : 0);
+        show(b.label, on ? range(t, tin + 0.1, tin + 0.3) * (1 - (last ? range(t, GRID_AT - 0.2, GRID_AT) : range(t, tout - 0.1, tout))) : 0);
+      });
+      small.forEach((s, i) => {
+        const p = range(t, GRID_AT + i * 0.09, GRID_AT + i * 0.09 + 0.25);
+        const dim = s.pick ? 1 : 1 - 0.6 * range(t, PICK_AT, PICK_AT + 0.3);
+        show(s.s.el, p * dim, `translateY(${(1 - p) * 30}px)`);
+        show(s.n, p * dim);
+        if (s.pick) {
+          const at = PICK_AT + (i === 4 ? 0.25 : 0), f = range(t, at, at + 0.25, ease.back);
+          show(s.frame, range(t, at, at + 0.12), `scale(${1.06 - 0.06 * f})`);
+          show(s.tick, range(t, at, at + 0.12), `scale(${0.6 + 0.4 * f})`);
+        }
+      });
+      show($("tickit"), range(t, PICK_AT + 0.1, PICK_AT + 0.4));
+    },
+  });
+</script>
+</body>
+</html>

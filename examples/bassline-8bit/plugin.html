@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<title>Bassline · 8-bit skin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; background: #262626; }
+  body { min-height: 100vh; display: grid; place-items: center; }
+  .plugin { position: relative; line-height: 0; }
+  canvas { image-rendering: pixelated; display: block; touch-action: none; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; }
+  /* With the tweaks panel: the plugin top left, clear of the panel on the right. */
+  body.tweak { place-items: start; padding: 24px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="plugin">
+  <canvas id="c" width="400" height="225"></canvas>
+  <div class="overlay" id="overlay"></div>
+</div>
+<script src="shared/font.js"></script>
+<script src="shared/synth.js"></script>
+<script src="shared/plugin.js"></script>
+<script src="shared/themes.js"></script>
+<script src="shared/skin.js"></script>
+<script>
+  // plugin.html?theme=lcd&scale=2   (scale 2 = 100%, 3 = 150%, 4 = 200%)
+  // &demo   a fixed state for screenshots    &tweak   the tweaks panel    &export   for export.mjs
+  const q = new URLSearchParams(location.search);
+  const id = q.get("theme") || "lcd";
+  const base = JSON.parse(JSON.stringify(THEMES[id]));
+  window.theme = JSON.parse(JSON.stringify(base));
+  const scale = Math.max(1, Math.round(+q.get("scale") || 2));
+  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d"), overlay = document.getElementById("overlay");
+  canvas.style.width = Bassline.W * scale + "px";
+  canvas.style.height = Bassline.H * scale + "px";
+  document.title = "Bassline · " + base.name;
+
+  // Effects on top of the art, at screen pixels, so the skin's own pixels stay in its palette:
+  // scanlines (a dark line under each art row) and an LCD grid (a faint line round each art pixel).
+  function effects() {
+    const st = theme.style, layers = [];
+    if (st.scanlines > 0) layers.push(`repeating-linear-gradient(to bottom, transparent 0 ${scale - 1}px, rgb(0 0 0 / ${st.scanlines}) ${scale - 1}px ${scale}px)`);
+    if (st.grid > 0) {
+      layers.push(`repeating-linear-gradient(to bottom, transparent 0 ${scale - 1}px, rgb(255 255 255 / ${st.grid}) ${scale - 1}px ${scale}px)`);
+      layers.push(`repeating-linear-gradient(to right, transparent 0 ${scale - 1}px, rgb(255 255 255 / ${st.grid}) ${scale - 1}px ${scale}px)`);
+    }
+    overlay.style.background = layers.join(", ") || "none";
+  }
+  effects();
+
+  // The tweaks panel (and anything else) changes the theme through this.
+  window.applyTheme = (t) => { window.theme = t; effects(); };
+  window.baseTheme = base;
+
+  const controller = new Bassline.Controller(canvas, (s) => Skin.render(ctx, window.theme, s), { demo: q.has("demo") });
+  window.controller = controller;
+
+  // For the render check: the run's measures, worked out from the page itself.
+  window.measure = () => {
+    const data = ctx.getImageData(0, 0, Bassline.W, Bassline.H).data, seen = new Set();
+    for (let i = 0; i < data.length; i += 4) seen.add((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+    const c = Skin.colours(window.theme);
+    const lum = (hex) => {
+      const n = parseInt(hex.slice(1), 16), ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+        v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+    };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+    const k = Bassline.LAYOUT.knobs[0];
+    return {
+      colours: seen.size,
+      smallestText: 7 * 2,                 // the 5 x 7 font at 100% (2 screen px per art px)
+      grab: (2 * k.r + 1) * 2,             // knob width at 100%
+      valueWhileTurning: "yes, in the display" + (theme.style.showValues || theme.style.hex ? " and under every knob" : ""),
+      labelContrast: Math.round(ratio(c.ink, c.panel) * 10) / 10,
+      sharpAt: "100%, 150%, 200%",
+    };
+  };
+
+  if (q.has("tweak")) {
+    document.body.classList.add("tweak");
+    for (const [tag, attrs] of [["link", { rel: "stylesheet", href: "../../kit/tweaks.css" }], ["script", { src: "shared/tweaks.config.js" }], ["script", { src: "../../kit/tweaks.js" }]]) {
+      const el = document.createElement(tag);
+      Object.assign(el, attrs);
+      el.async = false;
+      document.head.append(el);
+    }
+  }
+  if (q.has("export")) {
+    const el = document.createElement("script");
+    el.src = "shared/export-skin.js";
+    document.head.append(el);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Changed from 2c Lamplight (round 2): glow, glowWidth, glowSoft, warmth, lines, mothSize, venueSize, grain
+   Values: {"night":{"light":"#1f1813","dark":"#1f1813"},"light":{"light":"#f0e4c8","dark":"#f0e4c8"},"glow":{"light":"#cf9550","dark":"#cf852a"},"flame":{"light":"#e98a3a","dark":"#e98a3a"},"wing":{"light":"#e2bf86","dark":"#e2bf86"},"glowWidth":0.98,"glowHeight":1,"glowSoft":0.9,"warmth":0.8,"lines":1.1,"mothSize":1.06,"mothY":0,"lampSize":1,"lampY":0,"titleSize":1,"titleTracking":0,"titleGap":0.2,"plateLabel":true,"dateSize":1,"dateStyle":"roman","venueSize":1.08,"ticketsSize":1,"grain":0.6} */
+:root {
+  --night: #1f1813;
+  --light: #f0e4c8;
+  --glow: #cf852a;
+  --flame: #e98a3a;
+  --wing: #e2bf86;
+  --glow-width: 0.98;
+  --glow-height: 1;
+  --glow-soft: 0.9;
+  --warmth: 0.8;
+  --lines: 1.1;
+  --moth-size: 1.06;
+  --moth-y: 0;
+  --lamp-size: 1;
+  --lamp-y: 0;
+  --title-size: 1;
+  --title-tracking: 0;
+  --title-gap: 0.2;
+  --plate-label: true;
+  --date-size: 1;
+  --date-style: "roman";
+  --venue-size: 1.08;
+  --tickets-size: 1;
+  --grain: 0.6;
+}

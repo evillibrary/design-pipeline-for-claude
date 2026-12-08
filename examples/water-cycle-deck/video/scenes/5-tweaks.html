@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>5 · Tweaks</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="../../../../kit/tweaks.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  /* The final's stage slide (export/final/slides/slide-07.png, as PowerPoint draws it), with its
+     panel's words drawn live on top, from the same rules the deck's builder uses, so the three
+     type controls move them. */
+  @font-face { font-family: "Lato"; src: url("../../fonts/lato/Lato-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "IBM Plex Serif"; src: url("../../fonts/ibm-plex-serif/IBMPlexSerif-Bold.ttf"); font-weight: 700; }
+  #deck { position: absolute; left: 72px; top: 460px; width: 880px; height: 495px; overflow: hidden;
+    box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); }
+  #deck .slide { position: relative; zoom: 0.6875; width: 13.333in; height: 7.5in; overflow: hidden; }
+  #deck .slide > * { position: absolute; margin: 0; }
+  #deck img { left: 0; top: 0; width: 13.333in; height: 7.5in; }
+  #deck .cover { left: 0; top: 0; width: 5.7in; height: 6.05in; background: #0D5C5C; }
+  #deck .ph { padding: 0.05in 0.1in; color: #fff; }
+  #deck .t { font-family: "IBM Plex Serif"; font-weight: 700; }
+  #deck .b { font-family: "Lato"; }
+  /* The real tweaks panel, enlarged to the full width so its words read on a phone: the three
+     controls that move, whole, and Copy values. No heading or small notes. */
+  #panelView { position: absolute; left: 72px; top: 990px; width: 880px; overflow: hidden; border-radius: 24px;
+    box-shadow: 0 24px 60px -18px rgb(0 0 0 / .8); }
+  #panelBox { position: absolute; left: 0; top: 0; width: calc(880px / var(--k)); transform: scale(var(--k)); transform-origin: 0 0; --k: 2.4; }
+  #stage .tw { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; transform: none !important;
+    visibility: visible !important; border-radius: 0; box-shadow: none; }
+  #stage .tw, #stage .tw * { font-family: "Noto Sans", sans-serif !important; }
+  #stage .tw-head, #stage .tw legend, #stage .tw-note, #stage .tw-dock, #stage .tw-close { display: none !important; }
+  #stage .tw fieldset { padding: 0; border: 0; }
+  #stage .tw-body { flex: none; overflow: hidden; padding: 6px 16px; scrollbar-width: none; }
+  #stage .tw-row { margin: 0 -16px; padding: 8px 16px; }
+  #stage .tw-foot { border-top: 1px solid #333; }
+  .tw-toggle { display: none !important; }
+  .tw-row.lit { background: rgb(244 184 41 / .16); }
+  #press { position: absolute; border: 7px solid var(--pick); border-radius: 18px; }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="eye" style="top: 290px">Then fine&#8209;tune it by eye.</div>
+  <div class="caption" id="copy" style="top: 290px">When it looks right, paste the values in.</div>
+  <div id="deck"><div class="slide">
+    <img src="../../export/final/slides/slide-07.png" alt="">
+    <div class="cover"></div>
+    <h2 class="ph t" id="sTitle">Condensation</h2>
+    <div class="ph b" id="sBody">High up, the air is cold. The vapour cools into tiny drops of water, and they make clouds.</div>
+  </div></div>
+  <div id="panelView"><div id="panelBox"></div></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const bar = DK.bar(stage);
+  // Step 8: the tweaks page, opened on Stephen's round 2 pick.
+  const chat = Chat.make(stage, { top: 290, bottom: 1520, title: "Design run: water cycle deck" }).script([
+    { kind: "reply", text: "Round 2 is ready: three takes on your two picks.", history: true },
+    { kind: "user", text: "Water cycle deck, round 2 picks:\n- panel Side panel (take further)", pasteAt: 0.2, at: 0.75 },
+    { kind: "working", at: 0.9, until: 2.0 },
+    { kind: "status", text: "Made `tweaks.html` for Side panel", at: 1.05 },
+    { kind: "reply", text: "The tweaks page is ready. Drag anything and the slides redraw.", at: 2.0 },
+  ]);
+  const press = document.createElement("div");
+  press.id = "press";
+  stage.append(press);
+
+  // The final's values (tweaks/values.css), the three type controls as the tweaks page names them.
+  // Each is thrown out a bit by eye, then put back where it was: Claude's take, which is what's
+  // pasted in the next scene.
+  const FINAL = { body_top: 1.95, title_pt: 42, body_line: 110 };
+  const OUT = [["body_top", 2.4], ["title_pt", 50], ["body_line", 120]];
+  const R = (key, label, min, max, step, unit) => ({ key, label, type: "range", min, max, step, unit, value: FINAL[key] });
+  window.tweaksConfig = {
+    base: "the final",
+    store: "tweaks:video-deck",
+    controls: [
+      { section: "Layout" }, R("body_top", "Words start at (stage slide)", 1.8, 3.2, 0.05, "in"),
+      { section: "Type" }, R("title_pt", "Titles", 36, 54, 1, "pt"), R("body_line", "Line spacing", 95, 135, 5, "%"),
+    ],
+    css: (v) => `/* side panel values: ${JSON.stringify(v)} */`,
+    afterApply: (v) => draw(v),
+  };
+  // The panel's words as the builder places them (deck/build.py, "Diagram and text"): the title
+  // at 0.7 in, the words from body_top, both 0.55 in in and 4.8 in wide, Lato line 1.2 × spacing.
+  function draw(v) {
+    Object.assign($("sTitle").style, { left: "0.55in", top: "0.7in", width: "4.8in", fontSize: v.title_pt + "pt", lineHeight: 1.2 * 0.95 });
+    Object.assign($("sBody").style, { left: "0.55in", top: v.body_top + "in", width: "4.8in", fontSize: "36pt", lineHeight: 1.2 * v.body_line / 100 });
+  }
+  draw(FINAL);
+
+  Scene.wait((async () => {
+    try { localStorage.removeItem("tweaks:video-deck"); localStorage.removeItem("tweaks:video-deck:dock"); } catch { /* fine */ }
+    await new Promise((r, j) => { const k = document.createElement("script"); k.src = "../../../../kit/tweaks.js"; k.onload = r; k.onerror = j; document.head.append(k); });
+    $("panelBox").append(document.querySelector(".tw"));
+    document.querySelector(".tw-toggle").click();
+    document.activeElement?.blur();
+    await document.fonts.load('700 40px "IBM Plex Serif"');
+    await document.fonts.load('400 40px "Lato"');
+  })());
+
+  function set(id, value) {
+    const el = document.getElementById("tw-" + id);
+    if (!el) return;
+    const step = +el.step || 0.01, v = Math.round(value / step) * step;
+    if (Math.abs(+el.value - v) > 1e-6) { el.value = String(+v.toFixed(4)); el.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
+
+  const SWAP = 2.5, TW = 2.6, OUT0 = 3.0, BACK0 = 4.6, EACH = 0.45, MOVE = 0.38, COPY = 6.3;
+  const outAt = (i) => OUT0 + i * EACH, backAt = (i) => BACK0 + i * EACH;
+  Scene.define({
+    seconds: 8,
+    start: 36,
+    setup() {
+      $("panelView").style.height = $("panelBox").offsetHeight * 2.4 + "px";
+    },
+    cues: [
+      ...chat.cues(),
+      { at: SWAP + 0.1, sound: "whoosh", len: 0.35 },
+      ...OUT.map(([id, v], i) => ({ at: outAt(i), sound: "zip", from: 500, to: 1000, len: MOVE * 0.9, gain: 0.6 })),
+      ...OUT.map(([id, v], i) => ({ at: backAt(i), sound: "zip", from: 1000, to: 500, len: MOVE * 0.9, gain: 0.6 })),
+      { at: COPY, sound: "mark" },
+    ],
+    render(t) {
+      const { range, show, ease, lerp } = Scene;
+      bar.set(3, range(t, 0.75, 1.15));
+      const [c, d] = DK.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("eye"), d * (1 - range(t, COPY - 0.2, COPY, ease.linear)));
+      show($("copy"), range(t, COPY, COPY + 0.3));
+      show($("deck"), d, `translateY(${(1 - d) * 40}px)`);
+      const pp = range(t, TW, TW + 0.35);
+      show($("panelView"), pp, `translateY(${(1 - pp) * 60}px)`);
+      // Out by eye, then back: each control in turn.
+      OUT.forEach(([id, to], i) => {
+        const from = FINAL[id];
+        const o = range(t, outAt(i), outAt(i) + MOVE, ease.inOut), b = range(t, backAt(i), backAt(i) + MOVE, ease.inOut);
+        set(id, lerp(lerp(from, to, o), from, b));
+        const row = document.getElementById("tw-" + id)?.closest(".tw-row");
+        const lit = (t >= outAt(i) - 0.1 && t < outAt(i) + EACH - 0.05) || (t >= backAt(i) - 0.1 && t < backAt(i) + EACH - 0.05);
+        if (row) row.classList.toggle("lit", lit);
+      });
+      // A ring round Copy values.
+      const copy = document.querySelector(".tw-copy");
+      if (copy && t >= COPY - 0.1) {
+        const r = copy.getBoundingClientRect(), s = stage.getBoundingClientRect(), k = Scene.capture ? 1 : s.width / 1080;
+        Object.assign(press.style, { left: (r.left - s.left) / k - 12 + "px", top: (r.top - s.top) / k - 12 + "px", width: r.width / k + 24 + "px", height: r.height / k + 24 + "px" });
+      }
+      show(press, range(t, COPY, COPY + 0.15), `scale(${1.15 - 0.15 * range(t, COPY, COPY + 0.25, ease.back)})`);
+    },
+  });
+</script>
+</body>
+</html>

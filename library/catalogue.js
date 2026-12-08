@@ -1,0 +1,4 @@
+window.CATALOGUE = {
+  "families": {},
+  "items": []
+};

@@ -1,0 +1,64 @@
+/* A chat window in the style of a desktop AI chat app (dark mode), and a progress bar of stages.
+   No product logos or wordmarks: a generic look, Noto Sans for the interface, Noto Serif for the
+   assistant's replies. Load after scene.css. */
+#stage .chat { position: absolute; left: var(--safe-left); width: 880px; display: flex; flex-direction: column;
+  background: #262624; border: 2px solid #3a3935; border-radius: 34px; overflow: hidden; color: #f0eee6;
+  box-shadow: 0 30px 80px -30px rgb(0 0 0 / .9); }
+#stage .chat-top { flex: none; height: 92px; display: flex; align-items: center; gap: 16px; padding: 0 34px;
+  border-bottom: 2px solid #33322e; font-size: 32px; color: #b7b4aa; }
+#stage .chat-top .dots { display: flex; gap: 10px; }
+#stage .chat-top .dots i { width: 16px; height: 16px; border-radius: 50%; background: #4a4943; }
+#stage .chat-top .title { margin-left: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#stage .chat-view { flex: 1; position: relative; overflow: hidden; }
+#stage .chat-view::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 2;
+  background: linear-gradient(#262624, rgb(38 38 36 / 0)); }
+#stage .chat-log { position: absolute; left: 0; right: 0; top: 0; padding: 36px 38px 10px; }
+#stage .chat-item { overflow: hidden; }
+#stage .chat-item > div { padding-bottom: 26px; }
+
+/* What the person sent: a bubble on the right. */
+#stage .chat-user > div { display: flex; justify-content: flex-end; }
+#stage .chat-user .bubble { max-width: 700px; background: #141413; color: #f0eee6; border-radius: 30px; padding: 22px 32px 24px;
+  font-size: 46px; line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; }
+#stage .chat-user .bubble.paste { font-size: 36px; line-height: 1.35; }
+
+/* The assistant: plain text, no bubble. */
+#stage .chat-reply .text { font-family: "Noto Serif", Georgia, serif; font-size: 46px; line-height: 1.38; color: #f0eee6; }
+#stage .chat-reply .text p { margin: 0 0 18px; }
+#stage .chat-reply .text p:last-child { margin: 0; }
+#stage .chat code, #stage .chat .code { font-family: "Noto Sans", sans-serif; font-size: .82em; background: #3a3935; color: #ece9df;
+  border-radius: 10px; padding: 1px 10px 3px; }
+
+/* What it's doing: one line per step, and a "working" line while it runs. */
+#stage .chat-status > div { display: flex; align-items: center; gap: 18px; font-size: 38px; color: #b7b4aa; padding-bottom: 18px; }
+#stage .chat-status .mark { flex: none; width: 44px; height: 44px; border-radius: 10px; border: 3px solid #5a5850; position: relative; }
+#stage .chat-status .mark::after { content: ""; position: absolute; left: 14px; top: 6px; width: 10px; height: 20px;
+  border: solid #a9d6a0; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+#stage .chat-status .mark.no::after { left: 17px; top: 7px; width: 0; height: 24px; border-width: 0 0 0 4px; border-color: #e0a07c; transform: none; }
+#stage .chat-working > div { display: flex; align-items: center; gap: 18px; font-size: 38px; color: #d97757; padding-bottom: 20px; }
+#stage .chat-working .pulse { display: flex; gap: 10px; }
+#stage .chat-working .pulse i { width: 14px; height: 14px; border-radius: 50%; background: #d97757; }
+
+/* The message box. */
+#stage .chat-box { flex: none; padding: 18px 26px 28px; }
+#stage .chat-input { position: relative; display: flex; align-items: flex-end; gap: 18px; background: #30302e; border: 2px solid #4a4943;
+  border-radius: 30px; padding: 22px 22px 22px 32px; min-height: 120px; }
+#stage .chat-input .field { flex: 1; font-size: 46px; line-height: 1.3; min-height: 56px; white-space: pre-wrap; overflow-wrap: anywhere; color: #f0eee6; }
+#stage .chat-input .field.paste { font-size: 36px; line-height: 1.35; }
+#stage .chat-input .ph { color: #8a877e; }
+#stage .chat-input .caret { display: inline-block; width: 4px; height: 48px; margin-left: 2px; vertical-align: -9px; background: #f0eee6; }
+#stage .chat-send { flex: none; width: 72px; height: 72px; border-radius: 20px; background: #4a4943; display: grid; place-items: center; }
+#stage .chat-send.on { background: #d97757; }
+#stage .chat-send svg { width: 38px; height: 38px; }
+
+/* The progress bar: one segment per stage; the current one is wide and named. */
+#stage .stages { position: absolute; left: var(--safe-left); width: 880px; height: 64px; }
+#stage .stages .seg { position: absolute; top: 0; height: 64px; border-radius: 16px; background: #2a2a2e; color: #8f8a80;
+  display: flex; align-items: center; gap: 14px; padding: 0 20px; overflow: hidden; white-space: nowrap; font-weight: 700; }
+#stage .stages .seg .n { flex: none; width: 56px; text-align: center; font-size: 32px; line-height: 1; }
+#stage .stages .seg .name { font-size: 36px; line-height: 1; }
+#stage .stages .seg.done { background: #2f7a4b; color: #e9f6ee; }
+#stage .stages .seg.done .n { position: relative; height: 30px; color: transparent; }
+#stage .stages .seg.done .n::after { content: ""; position: absolute; left: 20px; top: -2px; width: 12px; height: 26px;
+  border: solid #e9f6ee; border-width: 0 6px 6px 0; transform: rotate(45deg); }
+#stage .stages .seg.now { background: var(--pick); color: #111113; }

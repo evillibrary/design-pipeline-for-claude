@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bassline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; background: #262626; }
+  body { min-height: 100vh; display: grid; place-items: center; }
+  .plugin { position: relative; line-height: 0; }
+  canvas { display: block; touch-action: none; }
+</style>
+</head>
+<body>
+<div class="plugin"><canvas id="c"></canvas></div>
+<script>
+// Bassline's sound: a small mono bass synth (Web Audio).
+// oscillator -> drive -> low-pass filter -> envelope -> volume -> speakers.
+(function () {
+  class Synth {
+    constructor() {
+      this.ac = null;
+      this.held = [];
+      this.p = {};
+    }
+
+    ensure() {
+      if (this.ac) {
+        if (this.ac.state === "suspended") this.ac.resume();
+        return;
+      }
+      const ac = (this.ac = new AudioContext());
+      this.osc = ac.createOscillator();
+      this.shaper = ac.createWaveShaper();
+      this.filter = ac.createBiquadFilter();
+      this.filter.type = "lowpass";
+      this.env = ac.createGain();
+      this.env.gain.value = 0;
+      this.vol = ac.createGain();
+      this.osc.connect(this.shaper).connect(this.filter).connect(this.env).connect(this.vol).connect(ac.destination);
+      this.osc.start();
+      this.apply(this.p);
+    }
+
+    pulse(duty) {
+      const n = 64, real = new Float32Array(n), imag = new Float32Array(n);
+      for (let k = 1; k < n; k++) real[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * duty);
+      return this.ac.createPeriodicWave(real, imag);
+    }
+
+    // p: { wave 0-3, glide, cutoff, reso, drive, attack, decay, volume } (all 0..1 but wave)
+    apply(p) {
+      this.p = { ...p };
+      if (!this.ac) return;
+      const t = this.ac.currentTime;
+      if (this.wave !== p.wave) {
+        this.wave = p.wave;
+        if (p.wave === 0) this.osc.type = "square";
+        else if (p.wave === 1) this.osc.setPeriodicWave(this.pulse(0.25));
+        else if (p.wave === 2) this.osc.setPeriodicWave(this.pulse(0.125));
+        else this.osc.type = "triangle";
+      }
+      this.filter.frequency.setTargetAtTime(Synth.cutoffHz(p.cutoff), t, 0.01);
+      this.filter.Q.setTargetAtTime(0.7 + p.reso * 14, t, 0.01);
+      const k = 1 + p.drive * 30, curve = new Float32Array(1024);
+      for (let i = 0; i < curve.length; i++) {
+        const x = (i / (curve.length - 1)) * 2 - 1;
+        curve[i] = Math.tanh(k * x) / Math.tanh(k);
+      }
+      this.shaper.curve = curve;
+      this.vol.gain.setTargetAtTime(p.volume * p.volume * 0.4, t, 0.01);
+    }
+
+    noteOn(midi) {
+      this.ensure();
+      const ac = this.ac, t = ac.currentTime, p = this.p;
+      const f = 440 * Math.pow(2, (midi - 69) / 12);
+      const legato = this.held.length > 0;
+      this.held = this.held.filter((m) => m !== midi).concat(midi);
+      if (legato && p.glide > 0) this.osc.frequency.setTargetAtTime(f, t, (p.glide * 0.5) / 3 + 0.001);
+      else this.osc.frequency.setValueAtTime(f, t);
+      if (!legato) {
+        const g = this.env.gain;
+        g.cancelScheduledValues(t);
+        g.setValueAtTime(g.value, t);
+        g.linearRampToValueAtTime(1, t + Synth.attackS(p.attack));
+        g.setTargetAtTime(0.45, t + Synth.attackS(p.attack), Synth.decayS(p.decay) / 3);
+      }
+    }
+
+    noteOff(midi) {
+      if (!this.ac) return;
+      this.held = this.held.filter((m) => m !== midi);
+      const t = this.ac.currentTime;
+      if (this.held.length) {   // back to the note still held
+        const f = 440 * Math.pow(2, (this.held[this.held.length - 1] - 69) / 12);
+        this.osc.frequency.setTargetAtTime(f, t, (this.p.glide * 0.5) / 3 + 0.001);
+        return;
+      }
+      const g = this.env.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.setTargetAtTime(0, t, 0.03);
+    }
+
+    allOff() { for (const m of [...this.held]) this.noteOff(m); }
+
+
+    static cutoffHz(v) { return 40 * Math.pow(2, v * 8.2); }
+    static attackS(v) { return 0.001 + v * v * 0.999; }
+    static decayS(v) { return 0.03 + v * v * 1.97; }
+  }
+  window.Synth = Synth;
+})();
+</script>
+<script>
+// Bassline: its controls, where they sit, its presets, and what happens when you drag, click or
+// play. Positions are in units on a 400 x 225 layout, scaled up on screen (2 = 800 x 450 at 100%).
+(function () {
+  const W = 400, H = 225;
+
+  const KNOBS = [
+    { id: "glide",  label: "GLIDE",  cx: 30,  def: 0.1 },
+    { id: "cutoff", label: "CUTOFF", cx: 96,  def: 0.45 },
+    { id: "reso",   label: "RESO",   cx: 146, def: 0.3 },
+    { id: "drive",  label: "DRIVE",  cx: 196, def: 0.2 },
+    { id: "attack", label: "ATTACK", cx: 266, def: 0.02 },
+    { id: "decay",  label: "DECAY",  cx: 316, def: 0.4 },
+    { id: "volume", label: "VOLUME", cx: 366, def: 0.75 },
+  ];
+
+  const LAYOUT = {
+    W, H,
+    title: { x: 8, y: 4, text: "BASSLINE" },
+    preset: { x: 224, y: 4, w: 168, h: 14 },
+    topBox: { x: 4, y: 24, w: 392, h: 38 },
+    knobBox: { x: 4, y: 64, w: 392, h: 64 },
+    waveLabel: { x: 10, y: 28, text: "WAVE" },
+    wave: [0, 1, 2, 3].map((i) => ({ i, x: 10 + i * 30, y: 38, w: 27, h: 20 })),
+    octLabel: { x: 134, y: 28, text: "OCTAVE" },
+    oct: [-1, 0, 1].map((o, i) => ({ o, x: 134 + i * 26, y: 38, w: 23, h: 20, text: o > 0 ? "+1" : String(o) })),
+    knobs: KNOBS.map((k) => ({ ...k, cy: 92, r: 12 })),
+    keys: { x: 5, y: 132, w: 390, h: 88, white: 15, whiteW: 26, blackW: 16, blackH: 52, lowest: 36 },
+  };
+
+  // The keyboard's keys, white first: { midi, black, x, y, w, h }
+  const KEYS = (() => {
+    const k = LAYOUT.keys, out = [];
+    const whiteSteps = [0, 2, 4, 5, 7, 9, 11];
+    for (let i = 0; i < k.white; i++) {
+      const midi = k.lowest + Math.floor(i / 7) * 12 + whiteSteps[i % 7];
+      out.push({ midi, black: false, x: k.x + i * k.whiteW, y: k.y, w: k.whiteW, h: k.h });
+    }
+    for (let i = 0; i < k.white - 1; i++) {
+      const step = whiteSteps[i % 7];
+      if (step === 4 || step === 11) continue;   // no black key after E or B
+      const midi = k.lowest + Math.floor(i / 7) * 12 + step + 1;
+      out.push({ midi, black: true, x: k.x + (i + 1) * k.whiteW - k.blackW / 2, y: k.y, w: k.blackW, h: k.blackH });
+    }
+    return out;
+  })();
+
+  const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const noteName = (m) => NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1);
+
+  function fmt(id, v) {
+    switch (id) {
+      case "glide": return Math.round(v * 500) + "MS";
+      case "cutoff": {
+        const hz = Synth.cutoffHz(v);
+        return hz < 1000 ? Math.round(hz) + "HZ" : (hz / 1000).toFixed(1) + "KHZ";
+      }
+      case "attack": { const s = Synth.attackS(v); return s < 1 ? Math.round(s * 1000) + "MS" : s.toFixed(1) + "S"; }
+      case "decay": { const s = Synth.decayS(v); return s < 1 ? Math.round(s * 1000) + "MS" : s.toFixed(1) + "S"; }
+      case "volume": return v <= 0.001 ? "-INF" : (40 * Math.log10(v)).toFixed(1) + "DB";
+      default: return Math.round(v * 100) + "%";
+    }
+  }
+
+  const PRESETS = [
+    { name: "ROOT BASS", wave: 0, oct: 0, glide: 0.1, cutoff: 0.45, reso: 0.3, drive: 0.2, attack: 0.02, decay: 0.4, volume: 0.75 },
+    { name: "ACID LINE", wave: 0, oct: 0, glide: 0.35, cutoff: 0.38, reso: 0.82, drive: 0.55, attack: 0.02, decay: 0.25, volume: 0.7 },
+    { name: "SUB PULSE", wave: 1, oct: -1, glide: 0.05, cutoff: 0.3, reso: 0.1, drive: 0.1, attack: 0.05, decay: 0.7, volume: 0.85 },
+    { name: "THIN PLUCK", wave: 2, oct: 0, glide: 0, cutoff: 0.6, reso: 0.4, drive: 0.3, attack: 0.01, decay: 0.15, volume: 0.7 },
+    { name: "SOFT TRI", wave: 3, oct: 0, glide: 0.2, cutoff: 0.75, reso: 0.05, drive: 0, attack: 0.15, decay: 0.8, volume: 0.8 },
+  ];
+
+  // Computer keys that play notes, from the lowest C: A W S E D F T G Y H U J K O L P ;
+  const COMPUTER_KEYS = "awsedftgyhujkolp;";
+
+  const inside = (b, x, y) => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h;
+
+  function hitTest(x, y) {
+    for (const k of LAYOUT.knobs) if (x >= k.cx - 22 && x < k.cx + 22 && y >= k.cy - 18 && y < k.cy + 20) return { kind: "knob", id: k.id };
+    for (const b of LAYOUT.wave) if (inside(b, x, y)) return { kind: "wave", i: b.i };
+    for (const b of LAYOUT.oct) if (inside(b, x, y)) return { kind: "oct", o: b.o };
+    const p = LAYOUT.preset;
+    if (inside({ x: p.x, y: p.y, w: 20, h: p.h }, x, y)) return { kind: "preset", step: -1 };
+    if (inside({ x: p.x + p.w - 20, y: p.y, w: 20, h: p.h }, x, y)) return { kind: "preset", step: 1 };
+    for (const k of KEYS.filter((k) => k.black)) if (inside(k, x, y)) return { kind: "key", midi: k.midi };
+    for (const k of KEYS.filter((k) => !k.black)) if (inside(k, x, y)) return { kind: "key", midi: k.midi };
+    return null;
+  }
+
+  // Wires an element (the canvas) to the synth. render(state) is called every frame.
+  class Controller {
+    constructor(el, render) {
+      this.el = el;
+      this.render = render;
+      this.synth = new Synth();
+      this.state = { preset: 0, params: {}, wave: 0, oct: 0, active: null, hover: null, keys: new Set() };
+      this.load(0);
+      this.listen();
+      const frame = (t) => {
+        const s = this.state;
+        s.t = t;
+        this.render(s);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    load(i) {
+      const p = PRESETS[(i + PRESETS.length) % PRESETS.length], s = this.state;
+      s.preset = PRESETS.indexOf(p);
+      for (const k of KNOBS) s.params[k.id] = p[k.id];
+      s.wave = p.wave; s.oct = p.oct;
+      this.push();
+    }
+
+    push() {
+      this.synth.apply({ ...this.state.params, wave: this.state.wave });
+    }
+
+    toArt(e) {
+      const r = this.el.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+    }
+
+    setKnob(id, v) {
+      this.state.params[id] = Math.min(1, Math.max(0, v));
+      this.push();
+    }
+
+    listen() {
+      const s = this.state, el = this.el;
+      let drag = null;
+      el.addEventListener("pointerdown", (e) => {
+        const { x, y } = this.toArt(e), hit = hitTest(x, y);
+        if (!hit) return;
+        el.setPointerCapture(e.pointerId);
+        this.synth.ensure();
+        if (hit.kind === "knob") {
+          drag = { id: hit.id, y: e.clientY, v: s.params[hit.id] };
+          s.active = hit.id;
+        } else if (hit.kind === "wave") { s.wave = hit.i; this.push(); }
+        else if (hit.kind === "oct") { s.oct = hit.o; }
+        else if (hit.kind === "preset") { this.load(s.preset + hit.step); }
+        else if (hit.kind === "key") { drag = { key: hit.midi }; this.press(hit.midi); }
+      });
+      el.addEventListener("pointermove", (e) => {
+        const { x, y } = this.toArt(e), hit = hitTest(x, y);
+        s.hover = hit && hit.kind === "knob" ? hit.id : null;
+        el.style.cursor = hit ? (hit.kind === "knob" ? "ns-resize" : "pointer") : "default";
+        if (!drag) return;
+        if (drag.id) {
+          const scale = this.el.getBoundingClientRect().height / H;   // screen px per layout unit
+          const fine = e.shiftKey ? 0.2 : 1;
+          this.setKnob(drag.id, drag.v + ((drag.y - e.clientY) / (75 * scale)) * fine);
+        } else if (drag.key && hit && hit.kind === "key" && hit.midi !== drag.key) {
+          this.release(drag.key); drag.key = hit.midi; this.press(hit.midi);
+        }
+      });
+      const end = () => {
+        if (drag && drag.key) this.release(drag.key);
+        drag = null; s.active = null;
+      };
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+      el.addEventListener("pointerleave", () => { s.hover = null; });
+      el.addEventListener("dblclick", (e) => {
+        const { x, y } = this.toArt(e), hit = hitTest(x, y);
+        if (hit && hit.kind === "knob") this.setKnob(hit.id, PRESETS[s.preset][hit.id]);
+      });
+      el.addEventListener("wheel", (e) => {
+        const { x, y } = this.toArt(e), hit = hitTest(x, y);
+        if (!hit || hit.kind !== "knob") return;
+        e.preventDefault();
+        this.setKnob(hit.id, s.params[hit.id] - Math.sign(e.deltaY) * 0.02);
+      }, { passive: false });
+      const keyMidi = (e) => {
+        if (e.target && e.target.closest && e.target.closest("input, select, textarea")) return null;
+        const i = COMPUTER_KEYS.indexOf(e.key.toLowerCase());
+        return i < 0 || e.ctrlKey || e.metaKey || e.altKey ? null : LAYOUT.keys.lowest + i;
+      };
+      window.addEventListener("keydown", (e) => {
+        const m = keyMidi(e);
+        if (m === null || e.repeat) return;
+        this.press(m);
+      });
+      window.addEventListener("keyup", (e) => { const m = keyMidi(e); if (m !== null) this.release(m); });
+      window.addEventListener("blur", () => { for (const m of [...s.keys]) this.release(m); });
+    }
+
+    press(midi) { this.state.keys.add(midi); this.synth.noteOn(midi + this.state.oct * 12); }
+    release(midi) { this.state.keys.delete(midi); this.synth.noteOff(midi + this.state.oct * 12); }
+  }
+
+
+  window.Bassline = { W, H, LAYOUT, KNOBS, KEYS, PRESETS, fmt, noteName, hitTest, Controller };
+})();
+</script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const scale = Math.max(1, Math.round(+q.get("scale") || 2));
+  const { W, H, LAYOUT: L, KEYS, KNOBS, fmt, noteName } = Bassline;
+  const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const THEME = (q.get("theme") || "default").toLowerCase();
+  if (THEME !== "8bit") {
+    canvas.width = W * scale * dpr; canvas.height = H * scale * dpr;
+    canvas.style.width = W * scale + "px"; canvas.style.height = H * scale + "px";
+  }
+  const FONT = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+  const C = { bg: "#3b3e43", panel: "#45484e", line: "#2d2f33", text: "#b9bcc2", knob: "#5b5f66", knobEdge: "#26282b", pointer: "#e6e8eb", accent: "#6aa0d8", white: "#e9e9e9", black: "#1f2023", down: "#9fb7cf" };
+
+  function text(t, x, y, px, col, align = "center", weight = 400) {
+    ctx.font = `${weight} ${px}px ${FONT}`; ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = "top";
+    ctx.fillText(t, x, y);
+  }
+  function rrect(x, y, w, h, r, fill, stroke) {
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.5; ctx.stroke(); }
+  }
+
+  function render(s) {
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);   // draw in art units, smoothly
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    rrect(L.topBox.x, L.topBox.y, L.topBox.w, L.topBox.h, 3, C.panel, C.line);
+    rrect(L.knobBox.x, L.knobBox.y, L.knobBox.w, L.knobBox.h, 3, C.panel, C.line);
+    text("Bassline", L.title.x, 6, 9, C.text, "left", 600);
+    const p = L.preset;
+    rrect(p.x, p.y, p.w, p.h, 2, C.line);
+    text("◂   " + Bassline.PRESETS[s.preset].name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) + "   ▸", p.x + p.w / 2, p.y + 4, 6.5, C.text);
+    text("Wave", L.waveLabel.x, L.waveLabel.y, 4.5, C.text, "left");
+    text("Octave", L.octLabel.x, L.octLabel.y, 4.5, C.text, "left");
+    ["SQR", "P25", "P12", "TRI"].forEach((t, i) => {
+      const b = L.wave[i], on = s.wave === i;
+      rrect(b.x, b.y + 4, b.w, b.h - 8, 2, on ? C.accent : C.knob);
+      text(t, b.x + b.w / 2, b.y + 8, 4.5, on ? "#fff" : C.text);
+    });
+    L.oct.forEach((b) => {
+      const on = s.oct === b.o;
+      rrect(b.x, b.y + 4, b.w, b.h - 8, 2, on ? C.accent : C.knob);
+      text(b.text, b.x + b.w / 2, b.y + 8, 4.5, on ? "#fff" : C.text);
+    });
+    for (const k of L.knobs) {
+      const v = s.params[k.id], r = 7, a = ((-135 + 270 * v) * Math.PI) / 180;
+      ctx.beginPath(); ctx.arc(k.cx, k.cy, r, 0, Math.PI * 2); ctx.fillStyle = C.knob; ctx.fill();
+      ctx.lineWidth = 0.6; ctx.strokeStyle = C.knobEdge; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(k.cx + Math.sin(a) * 2, k.cy - Math.cos(a) * 2); ctx.lineTo(k.cx + Math.sin(a) * (r - 1), k.cy - Math.cos(a) * (r - 1));
+      ctx.strokeStyle = C.pointer; ctx.lineWidth = 0.8; ctx.stroke();
+      text(k.label.charAt(0) + k.label.slice(1).toLowerCase(), k.cx, k.cy + 11, 4.5, C.text);
+    }
+    // keyboard
+    ctx.fillStyle = C.black; ctx.fillRect(L.keys.x - 0.5, L.keys.y - 0.5, L.keys.w + 1, L.keys.h + 1);
+    for (const k of KEYS.filter((k) => !k.black)) {
+      rrect(k.x + 0.25, k.y, k.w - 0.5, k.h, 1.5, s.keys.has(k.midi) ? C.down : C.white);
+      if (k.midi % 12 === 0) text(noteName(k.midi + s.oct * 12), k.x + k.w / 2, k.y + k.h - 8, 4, "#888");
+    }
+    for (const k of KEYS.filter((k) => k.black)) rrect(k.x, k.y, k.w, k.h, 1.5, s.keys.has(k.midi) ? C.down : C.black);
+    // the value, as a tooltip while the pointer is over a knob
+    const tip = s.hover;
+    if (tip) {
+      const k = L.knobs.find((k) => k.id === tip), t = fmt(tip, s.params[tip]).toLowerCase().replace("khz", " kHz").replace("hz", " Hz").replace("ms", " ms").replace("db", " dB");
+      ctx.font = `400 4.5px ${FONT}`;
+      const w = ctx.measureText(t).width + 5;
+      rrect(k.cx - w / 2, k.cy - 18, w, 7, 1.5, "#111");
+      text(t, k.cx, k.cy - 16.6, 4.5, "#ddd");
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // 8-bit theme (?theme=8bit): one layout unit = one real pixel, scaled up with nearest-neighbour.
+  // Everything is drawn with integer fillRects, so nothing is ever anti-aliased.
+  // ---------------------------------------------------------------------------------------------
+  const P = {
+    bg: "#12101f", bgDot: "#1d1a35",
+    panel: "#2b2d5a", panelLight: "#45488c", panelDark: "#1a1b3a", outline: "#08070f",
+    text: "#f2f0e5", dim: "#8b93b8", red: "#e43b44",
+    btn: "#4c5196", btnLight: "#7179c4", btnDark: "#262955",
+    accent: "#ffcd3f", accentLight: "#fff3a8", accentDark: "#b8741a", onAccent: "#2a1a08",
+    knob: "#c9c9d6", knobLight: "#ffffff", knobDark: "#7d7f9e",
+    lcd: "#0f2418", lcdText: "#8ef08e", lcdDim: "#2f5a3a",
+    white: "#f2f0e5", whiteShadow: "#b9b5c9", black: "#1a1828", blackLight: "#3b3858",
+  };
+
+  // 5x7 bitmap font. Each glyph: 7 rows of 5 bits.
+  const GLYPHS = {
+    A: "01110 10001 10001 11111 10001 10001 10001", B: "11110 10001 10001 11110 10001 10001 11110",
+    C: "01110 10001 10000 10000 10000 10001 01110", D: "11110 10001 10001 10001 10001 10001 11110",
+    E: "11111 10000 10000 11110 10000 10000 11111", F: "11111 10000 10000 11110 10000 10000 10000",
+    G: "01110 10001 10000 10111 10001 10001 01111", H: "10001 10001 10001 11111 10001 10001 10001",
+    I: "01110 00100 00100 00100 00100 00100 01110", J: "00111 00010 00010 00010 00010 10010 01100",
+    K: "10001 10010 10100 11000 10100 10010 10001", L: "10000 10000 10000 10000 10000 10000 11111",
+    M: "10001 11011 10101 10101 10001 10001 10001", N: "10001 10001 11001 10101 10011 10001 10001",
+    O: "01110 10001 10001 10001 10001 10001 01110", P: "11110 10001 10001 11110 10000 10000 10000",
+    Q: "01110 10001 10001 10001 10101 10010 01101", R: "11110 10001 10001 11110 10100 10010 10001",
+    S: "01111 10000 10000 01110 00001 00001 11110", T: "11111 00100 00100 00100 00100 00100 00100",
+    U: "10001 10001 10001 10001 10001 10001 01110", V: "10001 10001 10001 10001 10001 01010 00100",
+    W: "10001 10001 10001 10101 10101 10101 01010", X: "10001 10001 01010 00100 01010 10001 10001",
+    Y: "10001 10001 01010 00100 00100 00100 00100", Z: "11111 00001 00010 00100 01000 10000 11111",
+    0: "01110 10001 10011 10101 11001 10001 01110", 1: "00100 01100 00100 00100 00100 00100 01110",
+    2: "01110 10001 00001 00010 00100 01000 11111", 3: "11111 00010 00100 00010 00001 10001 01110",
+    4: "00010 00110 01010 10010 11111 00010 00010", 5: "11111 10000 11110 00001 00001 10001 01110",
+    6: "00110 01000 10000 11110 10001 10001 01110", 7: "11111 00001 00010 00100 01000 01000 01000",
+    8: "01110 10001 10001 01110 10001 10001 01110", 9: "01110 10001 10001 01111 00001 00010 01100",
+    ".": "00000 00000 00000 00000 00000 01100 01100", "-": "00000 00000 00000 11111 00000 00000 00000",
+    "+": "00000 00100 00100 11111 00100 00100 00000", "%": "11000 11001 00010 00100 01000 10011 00011",
+    "<": "00010 00100 01000 10000 01000 00100 00010", ">": "01000 00100 00010 00001 00010 00100 01000",
+    "#": "01010 01010 11111 01010 11111 01010 01010", " ": "00000 00000 00000 00000 00000 00000 00000",
+  };
+  for (const ch in GLYPHS) GLYPHS[ch] = GLYPHS[ch].split(" ").map((r) => parseInt(r, 2));
+
+  const rect = (g, x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const textW = (t, size = 1) => (t.length * 6 - 1) * size;
+  function ptext(g, t, x, y, col, align = "left", size = 1) {
+    t = String(t).toUpperCase();
+    let sx = align === "center" ? Math.round(x - textW(t, size) / 2) : align === "right" ? x - textW(t, size) : x;
+    g.fillStyle = col;
+    for (const ch of t) {
+      const rows = GLYPHS[ch] || GLYPHS[" "];
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) if (rows[r] & (16 >> c)) g.fillRect(sx + c * size, y + r * size, size, size);
+      sx += 6 * size;
+    }
+  }
+  function pline(g, x0, y0, x1, y1, col) {   // Bresenham
+    g.fillStyle = col;
+    const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy;
+    for (;;) {
+      g.fillRect(x0, y0, 1, 1);
+      if (x0 === x1 && y0 === y1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+  }
+  const poly = (g, pts, col) => { for (let i = 1; i < pts.length; i++) pline(g, ...pts[i - 1], ...pts[i], col); };
+  // Bevelled box with an optional 1px outline that skips the corner pixels.
+  function bevel(g, x, y, w, h, fill, light, dark, outline) {
+    if (outline) {
+      rect(g, x + 1, y, w - 2, 1, outline); rect(g, x + 1, y + h - 1, w - 2, 1, outline);
+      rect(g, x, y + 1, 1, h - 2, outline); rect(g, x + w - 1, y + 1, 1, h - 2, outline);
+      x++; y++; w -= 2; h -= 2;
+    }
+    rect(g, x, y, w, h, fill);
+    rect(g, x, y, w - 1, 1, light); rect(g, x, y, 1, h - 1, light);
+    rect(g, x + 1, y + h - 1, w - 1, 1, dark); rect(g, x + w - 1, y + 1, 1, h - 1, dark);
+  }
+
+  // The parts that never change, drawn once.
+  function staticLayer8() {
+    const layer = document.createElement("canvas");
+    layer.width = W; layer.height = H;
+    const g = layer.getContext("2d");
+    rect(g, 0, 0, W, H, P.bg);
+    for (let y = 0; y < H; y += 4) for (let x = (y / 4) % 2 ? 2 : 0; x < W; x += 4) rect(g, x, y, 1, 1, P.bgDot);
+    for (const b of [L.topBox, L.knobBox]) bevel(g, b.x, b.y, b.w, b.h, P.panel, P.panelLight, P.panelDark, P.outline);
+    ptext(g, L.title.text, L.title.x + 1, L.title.y + 1, P.red, "left", 2);   // drop shadow
+    ptext(g, L.title.text, L.title.x, L.title.y, P.text, "left", 2);
+    ptext(g, L.waveLabel.text, L.waveLabel.x, L.waveLabel.y, P.dim);
+    ptext(g, L.octLabel.text, L.octLabel.x, L.octLabel.y, P.dim);
+    ptext(g, "NOTE", L.preset.x, L.waveLabel.y, P.dim);
+    for (const x of [63, 231]) for (let y = 70; y < 122; y += 2) rect(g, x, y, 1, 1, P.panelDark);   // knob group dividers
+    rect(g, L.keys.x - 1, L.keys.y - 1, L.keys.w + 2, L.keys.h + 2, P.outline);   // keybed
+    return layer;
+  }
+
+  function waveIcon(g, i, x0, top, bot, col) {
+    if (i === 3) return poly(g, [[x0, bot], [x0 + 4, top], [x0 + 8, bot], [x0 + 12, top], [x0 + 16, bot]], col);
+    const hw = [4, 2, 1][i], pts = [];   // high width of an 8px period: 50%, 25%, 12.5%
+    for (let p = 0; p < 2; p++) { const x = x0 + p * 8; pts.push([x, bot], [x, top], [x + hw, top], [x + hw, bot]); }
+    pts.push([x0 + 16, bot], [x0 + 16, top]);
+    poly(g, pts, col);
+  }
+
+  function button8(g, b, on) {
+    const y = b.y + 2 + (on ? 1 : 0);
+    if (on) bevel(g, b.x, y, b.w, 16, P.accent, P.accentLight, P.accentDark, P.outline);
+    else {
+      rect(g, b.x + 1, b.y + 2 + 16, b.w - 2, 1, P.outline);   // drop shadow under raised buttons
+      bevel(g, b.x, y, b.w, 16, P.btn, P.btnLight, P.btnDark, P.outline);
+    }
+    return y;
+  }
+
+  function knob8(g, k, v, lit) {
+    const R = 9, cx = k.cx, cy = k.cy;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+      const d2 = dx * dx + dy * dy;
+      if (d2 > R * R + R) continue;
+      let col = P.knob;
+      if (d2 > (R - 1) * (R - 1) + (R - 1)) col = P.outline;
+      else if (dx + dy < -R * 0.6) col = P.knobLight;
+      else if (dx + dy > R * 0.6) col = P.knobDark;
+      rect(g, cx + dx, cy + dy, 1, 1, col);
+    }
+    const a = ((-135 + 270 * v) * Math.PI) / 180;
+    pline(g, cx, cy, cx + Math.round(Math.sin(a) * (R - 2)), cy - Math.round(Math.cos(a) * (R - 2)), P.red);
+    const n = 11;   // LED ring
+    for (let i = 0; i < n; i++) {
+      const b = ((-135 + (270 * i) / (n - 1)) * Math.PI) / 180;
+      const on = i / (n - 1) <= v + 1e-6;
+      rect(g, Math.round(cx + Math.sin(b) * 13) - 1, Math.round(cy - Math.cos(b) * 13) - 1, 2, 2, on ? (lit ? P.accentLight : P.accent) : P.panelDark);
+    }
+    ptext(g, k.label, cx, cy + 14, P.text, "center");
+  }
+
+  let layer8 = null;
+  function render8(s) {
+    const g = ctx;
+    if (!layer8) layer8 = staticLayer8();
+    g.drawImage(layer8, 0, 0);
+
+    // preset selector, as a little LCD
+    const p = L.preset;
+    bevel(g, p.x, p.y, p.w, p.h, P.lcd, P.lcd, P.lcd, P.outline);
+    ptext(g, "<", p.x + 8, p.y + 4, P.lcdText);
+    ptext(g, ">", p.x + p.w - 13, p.y + 4, P.lcdText);
+    ptext(g, Bassline.PRESETS[s.preset].name, p.x + p.w / 2, p.y + 4, P.lcdText, "center");
+
+    // wave + octave buttons
+    L.wave.forEach((b) => {
+      const on = s.wave === b.i, y = button8(g, b, on);
+      waveIcon(g, b.i, b.x + 5, y + 4, y + 10, on ? P.onAccent : P.text);
+    });
+    L.oct.forEach((b) => {
+      const on = s.oct === b.o, y = button8(g, b, on);
+      ptext(g, b.text, b.x + b.w / 2, y + 4, on ? P.onAccent : P.text, "center");
+    });
+
+    // note readout: the most recently pressed key that's still held
+    const nb = { x: p.x, y: 40, w: p.w, h: 16 };
+    bevel(g, nb.x, nb.y, nb.w, nb.h, P.lcd, P.lcd, P.lcd, P.outline);
+    let last = null;
+    for (const m of s.keys) last = m;
+    if (last === null) ptext(g, "---", nb.x + nb.w / 2, nb.y + 5, P.lcdDim, "center");
+    else ptext(g, noteName(last + s.oct * 12), nb.x + nb.w / 2, nb.y + 5, P.lcdText, "center");
+    rect(g, nb.x + 6, nb.y + 6, 4, 4, last === null ? P.lcdDim : P.red);   // activity LED
+
+    for (const k of L.knobs) knob8(g, k, s.params[k.id], s.active === k.id);
+
+    // keyboard
+    for (const k of KEYS.filter((k) => !k.black)) {
+      const down = s.keys.has(k.midi);
+      rect(g, k.x, k.y, k.w - 1, k.h, down ? P.accent : P.white);
+      rect(g, k.x, k.y, k.w - 1, 2, down ? P.accentDark : P.whiteShadow);
+      rect(g, k.x, k.y + k.h - (down ? 2 : 4), k.w - 1, down ? 2 : 4, down ? P.accentDark : P.whiteShadow);
+      if (k.midi % 12 === 0) ptext(g, noteName(k.midi + s.oct * 12), k.x + k.w / 2, k.y + k.h - 13, down ? P.onAccent : P.dim, "center");
+    }
+    for (const k of KEYS.filter((k) => k.black)) {
+      const down = s.keys.has(k.midi);
+      rect(g, k.x, k.y, k.w, k.h, P.outline);
+      rect(g, k.x + 1, k.y, k.w - 2, k.h - 1, down ? P.accentDark : P.black);
+      rect(g, k.x + 2, k.y, 1, k.h - 8, down ? P.accent : P.blackLight);
+      rect(g, k.x + 2, k.y + k.h - (down ? 3 : 6), k.w - 4, down ? 2 : 4, down ? P.accent : P.blackLight);
+    }
+
+    // value tooltip over the knob being hovered or dragged
+    const tip = s.active || s.hover;
+    if (tip) {
+      const k = L.knobs.find((k) => k.id === tip), t = fmt(tip, s.params[tip]);
+      const w = textW(t) + 6, x = k.cx - Math.round(w / 2), y = k.cy - 25;
+      rect(g, x, y, w, 11, P.accent);
+      rect(g, x + 1, y + 1, w - 2, 9, P.outline);
+      ptext(g, t, x + 3, y + 2, P.accent);
+    }
+  }
+
+  if (THEME === "8bit") {
+    const n = Math.max(1, Math.round(scale * dpr));   // whole device pixels per art pixel
+    canvas.width = W; canvas.height = H;
+    canvas.style.width = (W * n) / dpr + "px"; canvas.style.height = (H * n) / dpr + "px";
+    canvas.style.imageRendering = "pixelated";
+    document.documentElement.style.background = document.body.style.background = P.bg;
+  }
+
+  const controller = new Bassline.Controller(canvas, THEME === "8bit" ? render8 : render);
+</script>
+</body>
+</html>

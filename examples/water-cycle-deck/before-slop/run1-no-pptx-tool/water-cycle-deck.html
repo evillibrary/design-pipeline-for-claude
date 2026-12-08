@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Water Cycle — Lesson Deck</title>
+<style>
+  :root {
+    --deep: #0b3d5c; --ocean: #1673a8; --sky: #4fb3e8; --mist: #e8f5fc;
+    --sun: #f7b733; --leaf: #3a9d5d; --ink: #1d2b36; --soft: #5b6b77;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0a2233; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); overflow: hidden; }
+
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; flex-shrink: 0; }
+
+  .slide { position: absolute; inset: 0; background: #fff; border-radius: 14px; padding: 64px 80px; display: none; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .slide.active { display: flex; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: linear-gradient(var(--sky), var(--ocean)); }
+
+  .kicker { font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ocean); margin-bottom: 10px; }
+  h1 { font-size: 72px; line-height: 1.05; color: var(--deep); }
+  h2 { font-size: 50px; line-height: 1.1; color: var(--deep); margin-bottom: 28px; }
+  p, li { font-size: 28px; line-height: 1.45; }
+  ul { list-style: none; }
+  ul li { position: relative; padding-left: 40px; margin-bottom: 14px; }
+  ul li::before { content: "💧"; position: absolute; left: 0; font-size: 22px; top: 4px; }
+  ol { padding-left: 40px; } ol li { margin-bottom: 12px; padding-left: 8px; }
+  strong { color: var(--ocean); }
+  .muted { color: var(--soft); }
+
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; flex: 1; }
+  .card { background: var(--mist); border-radius: 14px; padding: 26px 30px; }
+  .card h3 { font-size: 28px; color: var(--deep); margin-bottom: 8px; }
+  .card p { font-size: 24px; }
+  .big-emoji { font-size: 150px; text-align: center; line-height: 1; }
+  .def { font-size: 32px; background: var(--mist); border-left: 6px solid var(--ocean); padding: 20px 26px; border-radius: 0 12px 12px 0; margin-bottom: 26px; }
+
+  /* Title slide */
+  .title-slide { background: linear-gradient(160deg, #0b3d5c 0%, #1673a8 55%, #4fb3e8 100%); color: #fff; justify-content: center; }
+  .title-slide::before { display: none; }
+  .title-slide h1 { color: #fff; font-size: 96px; }
+  .title-slide .kicker { color: #bfe6fb; }
+  .title-slide p { font-size: 30px; color: #d9f0fc; margin-top: 20px; }
+  .drops { position: absolute; right: 90px; top: 50%; transform: translateY(-50%); font-size: 220px; opacity: .9; }
+
+  /* Water distribution bars */
+  .bar { height: 64px; border-radius: 10px; display: flex; overflow: hidden; margin: 10px 0 6px; font-size: 22px; font-weight: 600; color: #fff; }
+  .bar div { display: flex; align-items: center; padding-left: 16px; white-space: nowrap; }
+  .bar-label { font-size: 22px; color: var(--soft); margin-bottom: 26px; }
+
+  /* Steps grid */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; flex: 1; align-content: center; }
+  .step { background: var(--mist); border-radius: 14px; padding: 26px 22px; text-align: center; }
+  .step .n { font-size: 64px; }
+  .step h3 { font-size: 28px; color: var(--deep); margin: 10px 0 8px; }
+  .step p { font-size: 21px; line-height: 1.35; }
+
+  /* Table */
+  table { border-collapse: collapse; width: 100%; font-size: 26px; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 2px solid #d5e8f2; }
+  th { color: var(--ocean); font-size: 22px; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Quiz */
+  .q { margin-bottom: 16px; }
+  .q p { font-size: 26px; }
+  .reveal { display: inline-block; margin-top: 6px; font-size: 20px; padding: 6px 14px; border-radius: 8px; border: 2px solid var(--ocean); background: #fff; color: var(--ocean); cursor: pointer; font-weight: 600; }
+  .answer { display: none; font-size: 24px; color: var(--leaf); font-weight: 600; margin-top: 6px; }
+  .answer.show { display: block; }
+
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+
+  /* Speaker notes */
+  .notes { display: none; }
+  #notesPanel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 32vh; overflow: auto; background: #fffbe6; border-top: 4px solid var(--sun); padding: 16px 28px; font-size: 18px; line-height: 1.5; display: none; z-index: 10; }
+  #notesPanel.show { display: block; }
+  #notesPanel b { color: #8a6200; }
+
+  /* Controls */
+  #controls { position: fixed; bottom: 14px; right: 18px; display: flex; gap: 8px; align-items: center; color: #bfe6fb; font-size: 15px; z-index: 11; }
+  #controls button { background: rgba(255,255,255,.15); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 16px; cursor: pointer; }
+  #controls button:hover { background: rgba(255,255,255,.3); }
+  #progress { position: fixed; top: 0; left: 0; height: 5px; background: var(--sun); transition: width .3s; z-index: 11; }
+
+  @media print {
+    html, body { overflow: visible; background: #fff; }
+    #controls, #progress, #notesPanel { display: none !important; }
+    #viewport { position: static; display: block; }
+    #stage { transform: none !important; width: auto; height: auto; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; box-shadow: none; animation: none; }
+    .answer { display: block; }
+    .reveal { display: none; }
+    @page { size: 1280px 720px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1. Title -->
+<section class="slide title-slide">
+  <div class="kicker">Earth Science</div>
+  <h1>The Water<br>Cycle</h1>
+  <p>How Earth recycles the same water, again and again</p>
+  <div class="drops">🌧️</div>
+  <div class="notes">Welcome students. Press <b>N</b> to show or hide these notes. Use the arrow keys or the space bar to move between slides. Suggested length: one 45–50 minute class.</div>
+</section>
+
+<!-- 2. Objectives -->
+<section class="slide">
+  <div class="kicker">Today's Goals</div>
+  <h2>By the end of this lesson, you will be able to…</h2>
+  <ul>
+    <li>Describe the main stages of the water cycle: <strong>evaporation, condensation, precipitation,</strong> and <strong>collection</strong></li>
+    <li>Explain why the <strong>Sun</strong> and <strong>gravity</strong> drive the cycle</li>
+    <li>Trace one drop of water as it moves through the cycle</li>
+    <li>Use water cycle words to explain everyday things you see</li>
+  </ul>
+  <div class="notes">Read the goals aloud, or have a student read them. Come back to these at the end so students can check themselves.</div>
+</section>
+
+<!-- 3. Hook -->
+<section class="slide">
+  <div class="kicker">Think About It</div>
+  <div class="cols">
+    <div>
+      <h2>The water in your glass might once have been drunk by a dinosaur.</h2>
+      <p class="muted">How could that be true?</p>
+    </div>
+    <div class="big-emoji">🦕💧</div>
+  </div>
+  <div class="notes">Think-pair-share (2 min). Let students guess before you explain. Key idea: Earth hardly gains or loses any water. The same water has been going around the cycle for billions of years, so every drop has been in oceans, clouds, glaciers and living things many times.</div>
+</section>
+
+<!-- 4. Earth's water -->
+<section class="slide">
+  <div class="kicker">Where Is Earth's Water?</div>
+  <h2>Almost all of it is salty</h2>
+  <div class="bar">
+    <div style="width:97.5%;background:var(--ocean)">Salt water (oceans) ≈ 97.5%</div>
+    <div style="width:2.5%;background:var(--sky)"></div>
+  </div>
+  <div class="bar-label">All the water on Earth: only about <strong>2.5%</strong> is fresh water</div>
+  <div class="bar">
+    <div style="width:69%;background:#9fd3ee;color:var(--deep)">Ice &amp; glaciers ≈ 69%</div>
+    <div style="width:30%;background:#5a8fb0">Groundwater ≈ 30%</div>
+    <div style="width:1%;background:var(--leaf)"></div>
+  </div>
+  <div class="bar-label">Fresh water only: lakes, rivers, soil and air together hold about <strong>1%</strong></div>
+  <div class="notes">Comparison: if all of Earth's water filled a 4-litre jug, the fresh water would be less than half a cup. The water in lakes and rivers that we can reach easily would be only a few drops. This is why the water cycle matters: it keeps refilling that small supply of fresh water.</div>
+</section>
+
+<!-- 5. Engine -->
+<section class="slide">
+  <div class="kicker">What Makes It Go?</div>
+  <h2>Two things power the water cycle</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h3>☀️ The Sun</h3>
+      <p>Heat from the Sun turns liquid water into water vapor and lifts it into the air. Without the Sun's energy, water would not rise into the sky.</p>
+    </div>
+    <div class="card">
+      <h3>⬇️ Gravity</h3>
+      <p>Gravity pulls rain and snow down to the ground and makes rivers flow downhill to the sea.</p>
+    </div>
+  </div>
+  <div class="notes">Ask: "What goes up?" (water vapor, because of the Sun) and "What comes down?" (precipitation and runoff, because of gravity).</div>
+</section>
+
+<!-- 6. Evaporation -->
+<section class="slide">
+  <div class="kicker">Stage 1</div>
+  <div class="cols">
+    <div>
+      <h2>Evaporation</h2>
+      <div class="def">Liquid water heats up and turns into an invisible gas called <strong>water vapor</strong>.</div>
+      <ul>
+        <li>Most evaporation happens over the <strong>oceans</strong></li>
+        <li><strong>Transpiration:</strong> plants release water vapor through their leaves</li>
+        <li><strong>Sublimation:</strong> ice and snow can turn straight into vapor</li>
+      </ul>
+    </div>
+    <div class="big-emoji">🌊<br>♨️</div>
+  </div>
+  <div class="notes">Everyday examples: puddles disappearing after a sunny day, wet clothes drying on a line. Clear up a common mistake: water vapor is invisible. The "steam" you see over a kettle is actually tiny drops of liquid that have already condensed.</div>
+</section>
+
+<!-- 7. Condensation -->
+<section class="slide">
+  <div class="kicker">Stage 2</div>
+  <div class="cols">
+    <div>
+      <h2>Condensation</h2>
+      <div class="def">Water vapor cools and turns back into tiny liquid droplets.</div>
+      <ul>
+        <li>Air gets colder the higher it rises</li>
+        <li>The droplets form around tiny bits of <strong>dust, smoke or salt</strong></li>
+        <li>Billions of droplets together make a <strong>cloud</strong> (or fog near the ground)</li>
+      </ul>
+    </div>
+    <div class="big-emoji">☁️</div>
+  </div>
+  <div class="notes">Everyday examples: drops forming on the outside of a cold drink, a foggy bathroom mirror, dew on grass in the morning. Ask: "Where did the water on the outside of the cold glass come from?" (from water vapor in the air, not from inside the glass).</div>
+</section>
+
+<!-- 8. Precipitation -->
+<section class="slide">
+  <div class="kicker">Stage 3</div>
+  <div class="cols">
+    <div>
+      <h2>Precipitation</h2>
+      <div class="def">Cloud droplets join together until they are too heavy to float, and they fall to Earth.</div>
+      <ul>
+        <li>Forms: <strong>rain, snow, sleet</strong> and <strong>hail</strong></li>
+        <li>Which form falls depends on the <strong>temperature</strong> of the air</li>
+        <li>Gravity pulls it down</li>
+      </ul>
+    </div>
+    <div class="big-emoji">🌧️<br>❄️</div>
+  </div>
+  <div class="notes">A single raindrop is made of roughly a million cloud droplets joined together. Quick poll: "Which type of precipitation is most common where we live?"</div>
+</section>
+
+<!-- 9. Collection -->
+<section class="slide">
+  <div class="kicker">Stage 4</div>
+  <h2>Collection</h2>
+  <div class="def">Water gathers in oceans, lakes, rivers, ice and underground, ready to go around again.</div>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:stretch">
+    <div class="card"><h3>🏞️ Runoff</h3><p>Water flows over the ground into streams, rivers and finally the ocean.</p></div>
+    <div class="card"><h3>🪨 Infiltration</h3><p>Water soaks into the soil and becomes <strong>groundwater</strong> stored in rock layers.</p></div>
+    <div class="card"><h3>🧊 Storage</h3><p>Some water is locked up for a long time in glaciers, ice caps and deep aquifers.</p></div>
+  </div>
+  <div class="notes">Link to real life: many towns get drinking water from wells that reach groundwater. Paved surfaces stop water soaking in, so cities have more runoff and flooding.</div>
+</section>
+
+<!-- 10. Full diagram -->
+<section class="slide" style="padding:40px 60px">
+  <div class="kicker">Putting It Together</div>
+  <svg viewBox="0 0 1000 540" style="width:100%;flex:1;border-radius:12px" role="img" aria-label="Diagram of the water cycle">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6fb"/><stop offset="1" stop-color="#eef8fd"/></linearGradient>
+      <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a9bd1"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient>
+      <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b3d5c"/></marker>
+    </defs>
+    <rect width="1000" height="540" fill="url(#skyG)"/>
+    <!-- sun -->
+    <circle cx="80" cy="75" r="42" fill="#f7b733"/>
+    <g stroke="#f7b733" stroke-width="5" stroke-linecap="round">
+      <line x1="80" y1="15" x2="80" y2="2"/><line x1="140" y1="75" x2="153" y2="75"/><line x1="122" y1="33" x2="132" y2="23"/><line x1="122" y1="117" x2="132" y2="127"/><line x1="38" y1="117" x2="28" y2="127"/><line x1="20" y1="75" x2="7" y2="75"/><line x1="38" y1="33" x2="28" y2="23"/>
+    </g>
+    <!-- land + mountain -->
+    <path d="M420,400 L560,330 L700,230 L800,150 L900,240 L1000,200 L1000,540 L420,540 Z" fill="#7cb66a"/>
+    <path d="M440,460 L1000,450 L1000,540 L440,540 Z" fill="#a07850"/>
+    <path d="M460,490 L1000,478 L1000,525 L450,530 Z" fill="#4f8fc0" opacity=".85"/>
+    <path d="M760,190 L800,150 L840,190 L820,184 L800,196 L780,184 Z" fill="#fff"/>
+    <!-- ocean -->
+    <path d="M0,390 L500,390 Q470,450 440,540 L0,540 Z" fill="url(#seaG)"/>
+    <!-- tree -->
+    <rect x="566" y="290" width="12" height="42" fill="#6b4a2b"/>
+    <circle cx="572" cy="280" r="28" fill="#3a9d5d"/>
+    <!-- clouds -->
+    <g fill="#fff"><circle cx="340" cy="100" r="30"/><circle cx="375" cy="85" r="38"/><circle cx="415" cy="100" r="30"/><rect x="340" y="100" width="75" height="30"/></g>
+    <g fill="#d5dde3"><circle cx="620" cy="80" r="30"/><circle cx="660" cy="65" r="40"/><circle cx="702" cy="82" r="30"/><rect x="620" y="80" width="82" height="32"/></g>
+    <!-- rain -->
+    <g stroke="#1673a8" stroke-width="3" stroke-linecap="round">
+      <line x1="625" y1="125" x2="617" y2="150"/><line x1="650" y1="130" x2="642" y2="155"/><line x1="675" y1="125" x2="667" y2="150"/><line x1="700" y1="130" x2="692" y2="155"/>
+      <line x1="635" y1="170" x2="627" y2="195"/><line x1="660" y1="175" x2="652" y2="200"/><line x1="685" y1="170" x2="677" y2="195"/>
+    </g>
+    <!-- arrows -->
+    <g fill="none" stroke="#0b3d5c" stroke-width="4" marker-end="url(#arr)">
+      <path d="M200,375 C180,300 260,250 330,145"/>
+      <path d="M430,92 Q520,60 600,72"/>
+      <path d="M690,265 Q610,310 505,380"/>
+      <path d="M760,300 L760,470"/>
+      <path d="M590,250 Q610,200 600,150"/>
+    </g>
+    <!-- labels -->
+    <g font-size="22" fill="#0b3d5c">
+      <text x="110" y="250">Evaporation</text>
+      <text x="290" y="45">Condensation</text>
+      <text x="720" y="125">Precipitation</text>
+      <text x="520" y="292" font-size="18" fill="#2c7a49">Transpiration</text>
+      <text x="575" y="372">Runoff</text>
+      <text x="772" y="395">Infiltration</text>
+      <text x="800" y="512" font-size="20" fill="#fff" stroke="#0b3d5c">Groundwater</text>
+      <text x="130" y="470" font-size="24" fill="#fff" stroke="#0b3d5c">Ocean</text>
+    </g>
+  </svg>
+  <div class="notes">Point to each arrow in turn and have the class call out the name. Stress that it is a cycle with no start or end. A drop can skip steps or take shortcuts, for example rain that falls straight back into the ocean.</div>
+</section>
+
+<!-- 11. Residence time -->
+<section class="slide">
+  <div class="kicker">A Drop's Journey</div>
+  <h2>How long does water stay in one place?</h2>
+  <table>
+    <tr><th>Location</th><th>Typical stay</th></tr>
+    <tr><td>☁️ Atmosphere</td><td>About <strong>9 days</strong></td></tr>
+    <tr><td>🏞️ Rivers</td><td>Weeks to months</td></tr>
+    <tr><td>🌱 Soil moisture</td><td>Weeks to months</td></tr>
+    <tr><td>🪨 Groundwater</td><td>100s to 10,000+ years</td></tr>
+    <tr><td>🌊 Ocean</td><td>About <strong>3,000 years</strong></td></tr>
+    <tr><td>🧊 Antarctic ice</td><td>Up to hundreds of thousands of years</td></tr>
+  </table>
+  <div class="notes">These are rough averages and a single drop can be very different. Ask: "Why do you think water leaves the atmosphere so fast but stays in the ocean so long?" (The atmosphere holds very little water and it quickly rains out. The ocean is huge and deep.)</div>
+</section>
+
+<!-- 12. Activity -->
+<section class="slide">
+  <div class="kicker">Hands-On Activity</div>
+  <div class="cols">
+    <div>
+      <h2>Water Cycle in a Bag</h2>
+      <ol>
+        <li>Draw the sun, a cloud and the ocean on a zip-top bag</li>
+        <li>Add about ¼ cup of water (a drop of blue food coloring is optional)</li>
+        <li>Seal it well and tape it to a <strong>sunny window</strong></li>
+        <li>Check it over 1–3 days and record what you see</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>🔍 Look for…</h3>
+      <p>Droplets forming near the top (<strong>condensation</strong>)</p>
+      <p style="margin-top:10px">Drops running down the sides (<strong>precipitation</strong>)</p>
+      <p style="margin-top:10px">Water pooling at the bottom (<strong>collection</strong>)</p>
+    </div>
+  </div>
+  <div class="notes">Materials: zip-top bags, permanent markers, water, tape, and food coloring if you want it. Double-seal the bags or tape the top edge so they don't leak. Students can keep observation journals with a quick sketch each day.</div>
+</section>
+
+<!-- 13. Quiz -->
+<section class="slide">
+  <div class="kicker">Check Your Understanding</div>
+  <h2>Quick Quiz</h2>
+  <div class="q"><p>1. Water vapor turns into cloud droplets. What is this step called?</p><button class="reveal">Show answer</button><div class="answer">Condensation</div></div>
+  <div class="q"><p>2. What gives the water cycle its energy?</p><button class="reveal">Show answer</button><div class="answer">The Sun (and gravity brings water back down)</div></div>
+  <div class="q"><p>3. Name two forms of precipitation.</p><button class="reveal">Show answer</button><div class="answer">Any two of: rain, snow, sleet, hail</div></div>
+  <div class="q"><p>4. Where is most of Earth's <em>fresh</em> water stored?</p><button class="reveal">Show answer</button><div class="answer">In ice caps and glaciers</div></div>
+  <div class="notes">Have students write their answers on mini whiteboards before you reveal each one. The answers appear automatically when the deck is printed.</div>
+</section>
+
+<!-- 14. Exit ticket -->
+<section class="slide">
+  <div class="kicker">Wrap-Up</div>
+  <h2>Exit Ticket</h2>
+  <div class="card" style="margin-bottom:28px">
+    <p>You are a single drop of water starting in the ocean. In <strong>3–5 sentences</strong>, describe your trip through the water cycle. Use at least <strong>three</strong> of these words:</p>
+  </div>
+  <p style="font-size:30px;text-align:center;color:var(--ocean);font-weight:700">evaporation · condensation · precipitation · runoff · infiltration · transpiration · groundwater</p>
+  <div class="notes">Collect the tickets as students leave. Look for the stages in the right order and the vocabulary used correctly. For an extension or homework, students can turn their story into a comic strip.</div>
+</section>
+
+</div></div>
+
+<div id="notesPanel"></div>
+<div id="controls">
+  <button id="prevBtn" aria-label="Previous slide">◀</button>
+  <span id="counter"></span>
+  <button id="nextBtn" aria-label="Next slide">▶</button>
+  <button id="notesBtn" title="Toggle speaker notes (N)">Notes</button>
+  <button id="fsBtn" title="Fullscreen (F)">⛶</button>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const stage = document.getElementById('stage');
+  const notesPanel = document.getElementById('notesPanel');
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+
+  function fit() {
+    const s = Math.min(innerWidth / 1320, innerHeight / 760);
+    stage.style.transform = `scale(${s})`;
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('active', k === i));
+    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById('progress').style.width = `${((i + 1) / slides.length) * 100}%`;
+    const note = slides[i].querySelector('.notes');
+    notesPanel.innerHTML = '<b>Speaker notes:</b> ' + (note ? note.innerHTML : '—');
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notesPanel.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'f') toggleFs();
+  });
+  function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+
+  document.getElementById('prevBtn').onclick = () => show(i - 1);
+  document.getElementById('nextBtn').onclick = () => show(i + 1);
+  document.getElementById('notesBtn').onclick = () => notesPanel.classList.toggle('show');
+  document.getElementById('fsBtn').onclick = toggleFs;
+  document.querySelectorAll('.reveal').forEach(b => b.onclick = () => {
+    const a = b.nextElementSibling; a.classList.toggle('show');
+    b.textContent = a.classList.contains('show') ? 'Hide answer' : 'Show answer';
+  });
+
+  addEventListener('resize', fit);
+  fit(); show(i);
+</script>
+</body>
+</html>

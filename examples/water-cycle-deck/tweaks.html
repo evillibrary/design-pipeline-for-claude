@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweaks: water cycle deck, the final</title>
+<link rel="stylesheet" href="../../kit/tweaks.css">
+<style>
+  @font-face { font-family: "Lato"; src: url("fonts/lato/Lato-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Lato"; src: url("fonts/lato/Lato-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "IBM Plex Serif"; src: url("fonts/ibm-plex-serif/IBMPlexSerif-Bold.ttf"); font-weight: 700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #222; background: #e8e6e1; }
+  header { padding: 16px 24px 4px; max-width: 980px; }
+  header h1 { font-size: 20px; margin: 0 0 6px; }
+  header p { margin: 0 0 8px; }
+  .deck { padding: 8px 24px 40px; display: grid; gap: 18px; }
+  .frame { zoom: var(--z, 0.62); width: 13.333in; height: 7.5in; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
+  .slide { position: relative; width: 13.333in; height: 7.5in; overflow: hidden; font-family: "Lato"; }
+  .slide > * { position: absolute; margin: 0; }
+  .ph { padding: 0.05in 0.1in; }
+  .t { font-family: "IBM Plex Serif"; font-weight: 700; }
+  .b p { margin: 0; }
+  .b p + p { margin-top: 14pt; }
+  .tb { padding: 0; }
+  ol.b { list-style: none; padding: 0.05in 0.1in; }
+  ol.b li { position: relative; padding-left: 0.7in; }
+  ol.b li + li { margin-top: var(--gap, 14pt); }
+  ol.b li::before { content: attr(data-n) "."; position: absolute; left: 0; color: var(--num, inherit); font-size: 1.15em; line-height: calc(var(--lh) / 1.15); }
+  svg { position: absolute; overflow: visible; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tweaks: the side panel</h1>
+  <p>Three slides of the final, redrawn from the same measurements as the PowerPoint file: a stage on
+  the landscape drawing, where Earth's water is, and the quiz. It opens at the final's values
+  (Claude's tuning after Stephen's review). Change anything in the panel and they redraw. <b>Copy
+  values</b> puts the values on the clipboard to paste into chat, and they're baked into the real
+  deck. Each ↺ puts one value back; <b>Reset</b> puts them all back to the final's.</p>
+  <p><a href="index.html">← back to the rounds</a></p>
+</header>
+<main class="deck" id="deck"></main>
+<script>
+const GEO = {"scene": [{"name": "Sky", "paths": [["M0 0L1000 0L1000 980L0 980Z", true, true]], "fill": "EAF1EF", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Sun", "paths": [["M180 132C180 139.3 178.8 145.2 176 151.9C173.2 158.6 169.9 163.6 164.8 168.8C159.6 173.9 154.6 177.2 147.9 180C141.2 182.8 135.3 184 128 184C120.7 184 114.8 182.8 108.1 180C101.4 177.2 96.4 173.9 91.2 168.8C86.1 163.6 82.8 158.6 80 151.9C77.2 145.2 76 139.3 76 132C76 124.7 77.2 118.8 80 112.1C82.8 105.4 86.1 100.4 91.2 95.2C96.4 90.1 101.4 86.8 108.1 84C114.8 81.2 120.7 80 128 80C135.3 80 141.2 81.2 147.9 84C154.6 86.8 159.6 90.1 164.8 95.2C169.9 100.4 173.2 105.4 176 112.1C178.8 118.8 180 124.7 180 132Z", true, true]], "fill": "E9B44C", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Sun's warmth", "paths": [["M206 132C206 142.9 204.3 151.7 200.1 161.8C195.9 172 190.9 179.4 183.2 187.2C175.4 194.9 168 199.9 157.8 204.1C147.7 208.3 138.9 210 128 210C117.1 210 108.3 208.3 98.2 204.1C88 199.9 80.6 194.9 72.8 187.2C65.1 179.4 60.1 172 55.9 161.8C51.7 151.7 50 142.9 50 132C50 121.1 51.7 112.3 55.9 102.2C60.1 92 65.1 84.6 72.8 76.8C80.6 69.1 88 64.1 98.2 59.9C108.3 55.7 117.1 54 128 54C138.9 54 147.7 55.7 157.8 59.9C168 64.1 175.4 69.1 183.2 76.8C190.9 84.6 195.9 92 200.1 102.2C204.3 112.3 206 121.1 206 132Z", true, true]], "fill": null, "line": "E9B44C", "width": ["line", 1.6], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Rock", "paths": [["M0 640L1000 640L1000 980L0 980Z", true, true]], "fill": "B9AC85", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Deep rock", "paths": [["M0 892C43.3 893.7 173.3 900.7 260 902C346.7 903.3 433.3 902.3 520 900C606.7 897.7 700 893.3 780 888C860 882.7 963.3 871.3 1000 868L1000 980L0 980Z", true, true]], "fill": "@ink", "line": null, "width": null, "alpha": 0.16, "la": null, "cap": "round", "tail": false}, {"name": "Soil", "paths": [["M1000 640L512 640C507.7 646 499.7 663.7 486 676C472.3 688.3 439.3 707.7 430 714L420 708C425 710.3 436.7 716.3 450 722C463.3 727.7 481.7 737.3 500 742C518.3 746.7 533.3 749.3 560 750C586.7 750.7 623.3 748 660 746C696.7 744 740 741.7 780 738C820 734.3 863.3 728.3 900 724C936.7 719.7 983.3 714 1000 712L1000 640Z", true, true]], "fill": "@land", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Groundwater", "paths": [["M1000 712C983.3 714 936.7 719.7 900 724C863.3 728.3 820 734.3 780 738C740 741.7 696.7 744 660 746C623.3 748 586.7 750.7 560 750C533.3 749.3 518.3 746.7 500 742C481.7 737.3 463.3 727.7 450 722C436.7 716.3 425 710.3 420 708L220 740L220 754C233.3 761.3 270 785 300 798C330 811 363.3 823.7 400 832C436.7 840.3 473.3 845.7 520 848C566.7 850.3 628.3 847.7 680 846C731.7 844.3 776.7 841.3 830 838C883.3 834.7 971.7 828 1000 826L1000 712Z", true, true]], "fill": "@sea", "line": null, "width": null, "alpha": 0.78, "la": null, "cap": "round", "tail": false}, {"name": "Sea", "paths": [["M0 500L425 500L440 524L470 600L530 640L512 640C507.7 646 499.7 663.7 486 676C472.3 688.3 456 702.3 430 714C404 725.7 368.3 737.7 330 746C291.7 754.3 255 759.7 200 764C145 768.3 33.3 770.7 0 772L0 500Z", true, true]], "fill": "@sea", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Sea, cut face", "paths": [["M0 640L512 640C507.7 646 499.7 663.7 486 676C472.3 688.3 456 702.3 430 714C404 725.7 368.3 737.7 330 746C291.7 754.3 255 759.7 200 764C145 768.3 33.3 770.7 0 772L0 640Z", true, true]], "fill": "@panel", "line": null, "width": null, "alpha": 0.14, "la": null, "cap": "round", "tail": false}, {"name": "Light on the sea", "paths": [["M64 548L108 548", false, true], ["M150 600L214 600", false, true], ["M286 540L320 540", false, true], ["M322 590L374 590", false, true], ["M54 626L84 626", false, true], ["M420 528L440 528", false, true]], "fill": null, "line": "FFFFFF", "width": ["line", 1.4], "alpha": null, "la": 0.8, "cap": "round", "tail": false}, {"name": "Water vapour", "paths": [["M168 540C169.1 537.5 174.1 530 174.7 525C175.3 520 173.5 515 171.6 510C169.7 505 164.8 500 163.2 495C161.6 490 160.8 485 161.8 480C162.9 475 168.2 467.5 169.5 465", false, true], ["M312 536C313 533.9 317.2 527.5 317.7 523.2C318.2 519 316.7 514.8 315.1 510.5C313.4 506.2 309.3 502 307.9 497.8C306.5 493.5 305.8 489.2 306.7 485C307.6 480.8 312.2 474.4 313.3 472.2", false, true], ["M96 548C96.8 546.1 100.6 540.5 101.1 536.8C101.5 533 100.2 529.2 98.7 525.5C97.3 521.8 93.6 518 92.4 514.2C91.2 510.5 90.6 506.8 91.4 503C92.2 499.2 96.2 493.6 97.1 491.8", false, true]], "fill": null, "line": "@sea", "width": ["line", 1.8], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Land", "paths": [["M395 500C401.6 499.5 438.4 497.4 452 496C465.6 494.6 499.9 491 512 488C524.1 485 546.2 471.9 556 470C565.8 468.1 586.2 473.6 596 472C605.8 470.4 629.7 462.1 640 456C650.3 449.9 674.2 430.3 684 420C693.8 409.7 715.4 379.9 724 368C732.6 356.1 751.2 326.9 758 318C764.8 309.1 777.1 296.4 782 292C786.9 287.6 795.6 279.5 800 280C804.4 280.5 815.1 290.6 820 296C824.9 301.4 836.9 321.3 842 326C847.1 330.7 857.5 337.4 864 336C870.5 334.6 891.5 317.7 898 314C904.5 310.3 914.6 303.1 920 304C925.4 304.9 937.9 315.9 944 322C950.1 328.1 965.5 349.9 972 356C978.5 362.1 996.7 371.9 1000 374L1000 640L512 640C505.7 635 485.3 620.7 474 610C462.7 599.3 448.7 586.7 444 576C439.3 565.3 451.7 554.7 446 546C440.3 537.3 418.5 531.7 410 524C401.5 516.3 397.5 504 395 500Z", true, true]], "fill": "@land", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Mountain shadow", "paths": [["M800 280C802.3 281.9 815.1 290.6 820 296C824.9 301.4 836.9 321.3 842 326C847.1 330.7 861.4 334.8 864 336C867.3 346 880.3 376 884 396C887.7 416 888 435.3 886 456C884 476.7 874.3 509.3 872 520C866 511.7 846 490 836 470C826 450 817.7 423.3 812 400C806.3 376.7 804 350 802 330C800 310 800.3 288.3 800 280Z", true, true]], "fill": "B9AC85", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Mountain shadow 2", "paths": [["M920 304C922.8 306.1 937.9 315.9 944 322C950.1 328.1 965.5 349.9 972 356C978.5 362.1 996.7 371.9 1000 374L1000 540C994.3 530 976 503.3 966 480C956 456.7 947.7 429.3 940 400C932.3 370.7 923.3 320 920 304Z", true, true]], "fill": "B9AC85", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Snow", "paths": [["M770 304L782 292L800 280L820 296L834 314L822 318L812 310L804 328L794 314L784 324L776 314Z", true, true]], "fill": "FFFFFF", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Snow 2", "paths": [["M902 314L920 304L936 316L946 326L936 330L926 322L918 334L910 324Z", true, true]], "fill": "FFFFFF", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Stream", "paths": [["M805.2 348.9C805 349.3 804.5 350.5 804 351.5C803.6 352.6 803.1 353.8 802.6 355.1C802 356.4 801.5 357.8 800.9 359.2C800.3 360.7 799.7 362.3 799 363.8C798.4 365.4 797.7 367.1 797 368.6C796.3 370.2 795.5 371.9 794.8 373.4C794.1 375 793.3 376.5 792.6 377.9C791.8 379.4 791.1 380.7 790.3 381.9C789.6 383.2 788.8 384.3 788 385.5C787.1 386.7 786.2 387.9 785.3 389.1C784.4 390.2 783.4 391.4 782.4 392.6C781.4 393.7 780.4 394.9 779.4 396.1C778.4 397.3 777.3 398.5 776.3 399.7C775.3 400.9 774.2 402.1 773.2 403.4C772.2 404.6 771.2 405.9 770.2 407.2C769.2 408.5 768.3 409.8 767.4 411.2C766.5 412.5 765.7 414 764.9 415.4C764.1 416.8 763.3 418.2 762.6 419.6C761.9 420.9 761.3 422.3 760.6 423.7C760 425.1 759.4 426.4 758.7 427.8C758.1 429.1 757.5 430.4 756.9 431.7C756.2 432.9 755.6 434.2 754.9 435.4C754.3 436.6 753.6 437.8 752.9 438.9C752.1 440.1 751.4 441.1 750.6 442.2C749.8 443.3 748.9 444.4 747.9 445.5C747 446.6 746 447.8 744.9 448.9C743.9 450 742.8 451.1 741.7 452.2C740.5 453.4 739.4 454.5 738.2 455.6C737.1 456.7 735.9 457.8 734.7 458.9C733.5 460 732.4 461.1 731.2 462.2C730 463.3 728.8 464.3 727.7 465.4C726.6 466.5 725.5 467.5 724.4 468.6C723.3 469.6 722.3 470.6 721.2 471.6C720.2 472.7 719 473.7 718 474.7C716.9 475.8 715.7 476.8 714.7 477.8C713.6 478.8 712.5 479.8 711.5 480.8C710.4 481.7 709.4 482.7 708.5 483.5C707.5 484.4 706.6 485.2 705.8 486C704.9 486.7 704.1 487.4 703.5 488C702.8 488.7 702 489.4 701.7 489.6C701.4 489.9 701.7 489.6 701.7 489.6L714.3 502.4C714.3 502.4 714.1 502.7 714.3 502.4C714.6 502.1 715.3 501.3 715.9 500.6C716.5 500 717.2 499.2 718 498.4C718.7 497.6 719.6 496.7 720.5 495.7C721.4 494.8 722.3 493.8 723.3 492.7C724.3 491.7 725.3 490.6 726.3 489.5C727.3 488.4 728.4 487.3 729.5 486.1C730.5 485 731.6 483.9 732.6 482.7C733.6 481.6 734.6 480.5 735.6 479.4C736.6 478.3 737.5 477.3 738.5 476.2C739.6 475.1 740.6 474 741.7 472.9C742.8 471.7 743.9 470.5 745.1 469.3C746.2 468.1 747.4 466.9 748.5 465.7C749.7 464.4 750.8 463.2 752 461.9C753.1 460.6 754.2 459.3 755.3 458C756.4 456.6 757.5 455.3 758.5 453.9C759.5 452.6 760.5 451.2 761.4 449.8C762.3 448.4 763.2 446.9 764 445.4C764.8 444 765.5 442.5 766.2 441.1C766.9 439.6 767.5 438.2 768.1 436.7C768.7 435.3 769.2 433.9 769.8 432.5C770.3 431.1 770.8 429.7 771.4 428.4C771.9 427 772.4 425.7 773 424.4C773.5 423 774.1 421.8 774.7 420.5C775.3 419.2 775.9 418 776.6 416.8C777.3 415.6 778 414.4 778.8 413.2C779.6 412 780.4 410.8 781.3 409.6C782.2 408.3 783.1 407.1 784 405.9C784.9 404.6 785.9 403.4 786.9 402.1C787.8 400.9 788.8 399.6 789.7 398.3C790.7 397 791.6 395.7 792.5 394.4C793.5 393.1 794.4 391.7 795.2 390.3C796.1 388.9 796.9 387.5 797.7 386.1C798.4 384.6 799.2 383.1 799.9 381.5C800.6 379.9 801.3 378.2 802 376.5C802.6 374.9 803.3 373.1 803.9 371.4C804.6 369.8 805.2 368 805.7 366.4C806.3 364.8 806.9 363.1 807.4 361.6C807.9 360.1 808.3 358.6 808.8 357.3C809.2 356 809.6 354.8 809.9 353.8C810.3 352.7 810.6 351.5 810.8 351.1Z", true, true]], "fill": "@sea", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Lake", "paths": [["M646 520C652.3 513.7 667.3 503.3 680 500C692.7 496.7 711.7 497.3 722 500C732.3 502.7 742 509.7 742 516C742 522.3 733 533 722 538C711 543 689.3 546 676 546C662.7 546 647 542.3 642 538C637 533.7 639.7 526.3 646 520Z", true, true]], "fill": "@sea", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "River", "paths": [["M651.2 522.4C650.3 523 647.8 524.6 645.7 526.1C643.6 527.5 641.2 529.3 638.7 531C636.2 532.8 633.4 534.7 630.7 536.4C628 538.1 625.1 539.8 622.6 541.1C620.1 542.4 617.6 543.5 615.6 544.2C613.5 544.8 612.3 544.9 610.4 545C608.6 545 606.6 544.7 604.4 544.3C602.2 543.9 599.8 543.2 597.2 542.6C594.6 541.9 591.8 541 588.9 540.5C585.9 539.9 582.7 539.2 579.4 539C576.2 538.9 572.5 539.2 569.4 539.6C566.3 540.1 563.5 540.8 560.6 541.6C557.8 542.4 555 543.4 552.3 544.4C549.5 545.4 546.9 546.6 544.3 547.7C541.7 548.9 539.2 550.1 536.7 551.4C534.2 552.7 531.9 553.7 529.4 555.3C526.8 556.8 523.9 558.7 521.5 560.5C519 562.3 516.8 564.3 514.7 566.1C512.6 567.9 510.7 569.7 508.9 571.2C507 572.8 505.3 574.2 503.6 575.4C502 576.5 500.7 577.3 499 578.1C497.3 579 495.3 579.7 493.3 580.4C491.2 581.1 488.8 581.9 486.5 582.6C484.2 583.2 481.9 583.8 479.6 584.2C477.4 584.6 475.1 584.9 472.9 585.1C470.8 585.3 468.7 585.3 466.8 585.2C465 585.1 463.8 585 462 584.5C460.2 584.1 458.3 583.4 456.1 582.5C453.9 581.6 451.1 580.3 448.6 579C446 577.8 443.3 576.3 440.8 574.9C438.3 573.5 435.9 572.1 433.7 570.8C431.5 569.6 428.7 568.1 427.6 567.5C426.6 567 427.6 567.5 427.6 567.5L412.4 604.5C412.4 604.5 411.6 604.2 412.4 604.5C413.1 604.7 414.8 605.2 416.8 605.9C418.9 606.7 421.6 607.9 424.5 609C427.4 610.2 430.7 611.6 434.1 612.9C437.5 614.1 441.2 615.4 444.9 616.4C448.7 617.4 452.8 618.4 456.6 618.9C460.4 619.3 464.2 619.2 467.8 619C471.4 618.8 474.7 618.2 478 617.5C481.3 616.9 484.5 616 487.6 615.1C490.8 614.1 493.8 613 496.7 611.8C499.7 610.6 502.4 609.4 505.2 608C508 606.6 510.8 605.2 513.5 603.5C516.3 601.7 519.1 599.5 521.5 597.4C523.9 595.4 525.9 593.2 527.9 591.2C529.8 589.2 531.6 587.2 533.3 585.4C535 583.6 536.5 581.9 538.1 580.5C539.6 579.1 540.9 578 542.6 576.7C544.4 575.5 546.7 574.1 548.7 572.8C550.8 571.5 552.9 570.2 555 569.1C557.1 567.9 559.2 566.8 561.3 565.8C563.4 564.8 565.5 563.9 567.5 563.1C569.6 562.4 571.7 561.7 573.6 561.2C575.5 560.8 576.9 560.5 578.7 560.4C580.6 560.4 582.6 560.6 584.9 561C587.2 561.3 589.8 561.9 592.6 562.4C595.3 562.9 598.2 563.7 601.4 564C604.5 564.3 607.8 564.7 611.2 564.5C614.6 564.2 618.3 563.4 621.7 562.3C625.1 561.2 628.3 559.4 631.5 557.7C634.7 555.9 637.9 553.8 640.9 551.9C643.8 549.9 646.8 547.8 649.3 545.9C651.9 544 654.4 542.1 656.3 540.8C658.2 539.4 660.1 538.1 660.8 537.6Z", true, true]], "fill": "@sea", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Trees", "paths": [["M540 449.2C543.6 463.9 549.6 476.8 552 483.1L528 483.1C530.4 476.8 536.4 463.9 540 449.2Z", true, true], ["M566 434C570.5 452.4 578 468.5 581 476.3L551 476.3C554 468.5 561.5 452.4 566 434Z", true, true], ["M606 442.9C609.8 458.5 616.2 472.2 618.8 478.9L593.2 478.9C595.8 472.2 602.2 458.5 606 442.9Z", true, true], ["M770 428.6C774 445.2 780.8 459.6 783.5 466.7L756.5 466.7C759.2 459.6 766 445.2 770 428.6Z", true, true], ["M792 437.4C797 457.6 805.2 475.4 808.5 484L775.5 484C778.8 475.4 787 457.6 792 437.4Z", true, true], ["M590 560.8C595.4 582.9 604.4 602.2 608 611.6L572 611.6C575.6 602.2 584.6 582.9 590 560.8Z", true, true], ["M628 562C632.5 580.4 640 596.5 643 604.3L613 604.3C616 596.5 623.5 580.4 628 562Z", true, true], ["M796 546.5C801.6 569.5 811 589.6 814.8 599.4L777.2 599.4C781 589.6 790.4 569.5 796 546.5Z", true, true], ["M834 543.7C838.7 563 846.6 579.9 849.8 588.1L818.2 588.1C821.4 579.9 829.3 563 834 543.7Z", true, true]], "fill": "@panel", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Skyline", "paths": [["M395 500C401.6 499.5 438.4 497.4 452 496C465.6 494.6 499.9 491 512 488C524.1 485 546.2 471.9 556 470C565.8 468.1 586.2 473.6 596 472C605.8 470.4 629.7 462.1 640 456C650.3 449.9 674.2 430.3 684 420C693.8 409.7 715.4 379.9 724 368C732.6 356.1 751.2 326.9 758 318C764.8 309.1 777.1 296.4 782 292C786.9 287.6 795.6 279.5 800 280C804.4 280.5 815.1 290.6 820 296C824.9 301.4 836.9 321.3 842 326C847.1 330.7 857.5 337.4 864 336C870.5 334.6 891.5 317.7 898 314C904.5 310.3 914.6 303.1 920 304C925.4 304.9 937.9 315.9 944 322C950.1 328.1 965.5 349.9 972 356C978.5 362.1 996.7 371.9 1000 374", true, true]], "fill": null, "line": "@ink", "width": ["line", 1], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Front edge", "paths": [["M512 640L1000 640", true, true]], "fill": null, "line": "@ink", "width": ["line", 1], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 1", "paths": [["M238 284C223.1 279.1 219.7 259.7 232 250C216.7 225.4 247.2 198.1 270 216C255.9 177.8 309.8 152.6 330 188C346.2 155 396 169.5 392 206C416.7 196.1 439.7 223.3 426 246C439.9 256.5 436.5 278.3 420 284C359.7 293.7 298.3 293.7 238 284Z", true, true]], "fill": "FFFFFF", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 1 shade", "paths": [["M238 284C264.7 268.6 295.2 261 326 262C358.8 260.4 391.3 268 420 284C359.7 293.7 298.3 293.7 238 284Z", true, true]], "fill": "EAF1EF", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 1 outline", "paths": [["M238 284C223.1 279.1 219.7 259.7 232 250C216.7 225.4 247.2 198.1 270 216C255.9 177.8 309.8 152.6 330 188C346.2 155 396 169.5 392 206C416.7 196.1 439.7 223.3 426 246C439.9 256.5 436.5 278.3 420 284C359.7 293.7 298.3 293.7 238 284Z", true, true]], "fill": null, "line": "@ink", "width": ["line", 1], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 2", "paths": [["M620 210C603.5 204.3 600.1 182.5 614 172C596.4 147 627 116.4 652 134C636 89.4 698.8 60.7 722 102C732.6 56.8 798.8 63.6 800 110C827.6 89.3 864.9 118 852 150C880.7 154 893.3 188.4 874 210C789.9 223.5 704.1 223.5 620 210Z", true, true]], "fill": "D6D2C6", "line": null, "width": null, "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 2 shade", "paths": [["M620 210C659.2 190.7 702.4 181.1 746 182C790.3 181 834.2 190.6 874 210C789.9 223.5 704.1 223.5 620 210Z", true, true]], "fill": "@ink", "line": null, "width": null, "alpha": 0.12, "la": null, "cap": "round", "tail": false}, {"name": "Cloud 2 outline", "paths": [["M620 210C603.5 204.3 600.1 182.5 614 172C596.4 147 627 116.4 652 134C636 89.4 698.8 60.7 722 102C732.6 56.8 798.8 63.6 800 110C827.6 89.3 864.9 118 852 150C880.7 154 893.3 188.4 874 210C789.9 223.5 704.1 223.5 620 210Z", true, true]], "fill": null, "line": "@ink", "width": ["line", 1], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Rain", "paths": [["M646 230L640 250", false, true], ["M680 230L674 250", false, true], ["M714 230L708 250", false, true], ["M748 230L742 250", false, true], ["M782 230L776 250", false, true], ["M816 230L810 250", false, true], ["M850 230L844 250", false, true], ["M663 266L657 286", false, true], ["M697 266L691 286", false, true], ["M731 266L725 286", false, true], ["M765 266L759 286", false, true], ["M833 266L827 286", false, true], ["M646 302L640 322", false, true], ["M680 302L674 322", false, true], ["M714 302L708 322", false, true], ["M748 302L742 322", false, true], ["M663 338L657 358", false, true], ["M697 338L691 358", false, true], ["M646 374L640 394", false, true], ["M680 374L674 394", false, true]], "fill": null, "line": "D6D2C6", "width": ["line", 1.6], "alpha": null, "la": null, "cap": "round", "tail": false}, {"name": "Arrow 1", "paths": [["M228 544C229 530 228.3 486.7 234 460C239.7 433.3 250.7 405.7 262 384C273.3 362.3 295.3 339 302 330", true, true]], "fill": null, "line": "D6D2C6", "width": ["arrow", 1.0], "alpha": null, "la": null, "cap": "round", "tail": true}, {"name": "Arrow 2", "paths": [["M420 206C429.3 195 454.7 155.7 476 140C497.3 124.3 526 114.3 548 112C570 109.7 598 123.7 608 126", true, true]], "fill": null, "line": "@highlight", "width": ["arrow", 1.3], "alpha": null, "la": null, "cap": "round", "tail": true}, {"name": "Arrow 3", "paths": [["M668 228C668.7 241.7 669.3 280.7 672 310C674.7 339.3 682 388.3 684 404", true, true]], "fill": null, "line": "D6D2C6", "width": ["arrow", 1.0], "alpha": null, "la": null, "cap": "round", "tail": true}, {"name": "Arrow 4", "paths": [["M742 416C735 424.3 719.3 452 700 466C680.7 480 652 490 626 500C600 510 569.3 516.7 544 526C518.7 535.3 485.7 551 474 556", true, true]], "fill": null, "line": "D6D2C6", "width": ["arrow", 1.0], "alpha": null, "la": null, "cap": "round", "tail": true}, {"name": "Arrow 4 (underground)", "paths": [["M904 664C901.7 677 907.3 722 890 742C872.7 762 841.7 774.3 800 784C758.3 793.7 693.3 798.7 640 800C586.7 801.3 526.7 797 480 792C433.3 787 390.3 776.7 360 770C329.7 763.3 308.3 755 298 752", true, true]], "fill": null, "line": "D6D2C6", "width": ["arrow", 1.0], "alpha": null, "la": null, "cap": "round", "tail": true}], "badges": [[130.0, 384.0, 1, true, false], [500.0, 72.0, 2, false, true], [574.0, 300.0, 3, true, false], [640.0, 694.0, 4, true, false]], "motif": [{"name": "Landscape", "paths": [["M0 500L395 500C401.6 499.5 438.4 497.4 452 496C465.6 494.6 499.9 491 512 488C524.1 485 546.2 471.9 556 470C565.8 468.1 586.2 473.6 596 472C605.8 470.4 629.7 462.1 640 456C650.3 449.9 674.2 430.3 684 420C693.8 409.7 715.4 379.9 724 368C732.6 356.1 751.2 326.9 758 318C764.8 309.1 777.1 296.4 782 292C786.9 287.6 795.6 279.5 800 280C804.4 280.5 815.1 290.6 820 296C824.9 301.4 836.9 321.3 842 326C847.1 330.7 857.5 337.4 864 336C870.5 334.6 891.5 317.7 898 314C904.5 310.3 914.6 303.1 920 304C925.4 304.9 937.9 315.9 944 322C950.1 328.1 965.5 349.9 972 356C978.5 362.1 996.7 371.9 1000 374L1000 1400L0 1400Z", true, true]], "fill": "FFFFFF", "line": null, "width": null, "alpha": 0.07, "la": null, "cap": "round", "tail": false}, {"name": "Landscape line", "paths": [["M0 500L395 500C401.6 499.5 438.4 497.4 452 496C465.6 494.6 499.9 491 512 488C524.1 485 546.2 471.9 556 470C565.8 468.1 586.2 473.6 596 472C605.8 470.4 629.7 462.1 640 456C650.3 449.9 674.2 430.3 684 420C693.8 409.7 715.4 379.9 724 368C732.6 356.1 751.2 326.9 758 318C764.8 309.1 777.1 296.4 782 292C786.9 287.6 795.6 279.5 800 280C804.4 280.5 815.1 290.6 820 296C824.9 301.4 836.9 321.3 842 326C847.1 330.7 857.5 337.4 864 336C870.5 334.6 891.5 317.7 898 314C904.5 310.3 914.6 303.1 920 304C925.4 304.9 937.9 315.9 944 322C950.1 328.1 965.5 349.9 972 356C978.5 362.1 996.7 371.9 1000 374", true, true]], "fill": null, "line": "FFFFFF", "width": ["line", 1.5], "alpha": null, "la": 0.4, "cap": "round", "tail": false}], "gw": 1000, "gh": 980, "horizon": 500}, TEXT = {"stage": {"kind": "stage", "stage": 2, "title": "Condensation", "body": "High up, the air is cold. The vapour cools into tiny drops of water, and they make clouds.", "notes": "A cold can from the fridge gets wet on the outside: that's condensation. Breathe on a cold window to see it."}, "water": {"kind": "water", "title": "Where is Earth's water?", "lead": "If Earth's water filled 100 buckets:", "parts": [[97, "sea", "salty sea"], [2, "ice", "frozen ice"], [1, "fresh", "fresh water: in the ground, lakes and rivers"]], "notes": "The numbers are rounded: about 97 parts in 100 are salty sea, about 2 are ice at the poles and in glaciers, and about 1 is fresh water we can reach, most of it under the ground. Ask: why do we need to look after fresh water?"}, "quiz": {"kind": "check", "title": "Quick quiz", "items": ["What makes water evaporate?", "What is a cloud made of?", "Name two kinds of precipitation.", "Where does runoff go?", "Why does a cold can get wet?"], "notes": "Answers: 1 heat from the sun. 2 tiny drops of water (or ice). 3 any two of rain, snow, sleet, hail. 4 into streams, rivers, lakes and the sea. 5 water vapour in the air cools on the cold can and condenses into drops."}}, DEF = {"panel": "0D5C5C", "paper": "FBF8F1", "highlight": "B5532E", "ink": "22313A", "sea": "8FBFC4", "land": "D9CFAE", "panel_w": 5.7, "panel_inset": 0.55, "body_top": 1.95, "drawing_margin": 0, "title_pt": 42, "body_pt": 36, "label_pt": 29, "body_line": 110, "arrow_pt": 5, "line_pt": 1.25}, FIX = {"sky": "#EAF1EF", "ground": "#B9AC85", "sun": "#E9B44C", "cloud2": "#D6D2C6", "muted": "#D6D2C6", "muted_ink": "#3E4C55", "on_accent": "#FFFFFF", "on_panel": "#FFFFFF", "on_panel_soft": "#EAF1EF", "water_sea": "#8FBFC4", "water_ice": "#FFFFFF", "tw": 4.3};
+const W = 13.333, H = 7.5;
+const esc = (s) => String(s).replace(/[&<"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", '"': "&quot;" })[c]);
+const LH_LATO = 1.2, LH_PLEX = 1.2;   // a font's single line, as a share of its size
+
+function geom(v) {
+  const PW = v.panel_w, PX = v.panel_inset;
+  return { PW, PX, PTW: PW - PX - 0.35 };
+}
+// A colour from the recorded drawing: "@sea" is a control's value, anything else is fixed.
+const col = (v, c) => (c == null ? "none" : c[0] === "@" ? v[c.slice(1)] : "#" + c);
+
+function disc(cx, cy, d, bg, fg, label, size, outline) {
+  const b = outline ? `border:1.5pt solid ${outline};` : "";
+  return `<div style="left:${cx - d / 2}in;top:${cy - d / 2}in;width:${d}in;height:${d}in;border-radius:50%;background:${bg};${b}color:${fg};display:grid;place-items:center;font:700 ${size}pt/1 Lato">${label}</div>`;
+}
+
+// The landscape, as deck/scene.py draws it (recorded from it): one stage picked out.
+function landscape(v, x, y, w) {
+  const gw = GEO.gw, gh = GEO.gh, u = (pt) => (pt / 72) * (gw / w);
+  let defs = "", body = "", k = 0;
+  for (const s of GEO.scene) {
+    const fill = col(v, s.fill), line = col(v, s.line);
+    const lw = !s.width ? 0 : u(s.width[0] === "arrow" ? s.width[1] * v.arrow_pt : s.width[1] * v.line_pt);
+    let mk = "";
+    if (s.tail) {
+      k++;
+      defs += `<marker id="tw-head${k}" markerUnits="strokeWidth" markerWidth="3" markerHeight="3" refX="2.6" refY="1.5" orient="auto"><path d="M0,0 L3,1.5 L0,3 z" fill="${line}"/></marker>`;
+      mk = ` marker-end="url(#tw-head${k})"`;
+    }
+    for (const [d, f, st] of s.paths) {
+      const stroke = st && s.line;
+      body += `<path d="${d}" fill="${f ? fill : "none"}"${f && s.alpha != null ? ` fill-opacity="${s.alpha}"` : ""}`
+        + ` stroke="${stroke ? line : "none"}" stroke-width="${lw}"${s.la != null ? ` stroke-opacity="${s.la}"` : ""}`
+        + ` stroke-linecap="${s.cap}" stroke-linejoin="round"${stroke ? mk : ""}/>`;
+    }
+  }
+  let out = `<svg viewBox="0 0 ${gw} ${gh}" style="left:${x}in;top:${y}in;width:${w}in;height:${(w * gh) / gw}in"><defs>${defs}</defs>${body}</svg>`;
+  // Number discs: a fixed size in inches, whatever the drawing's size.
+  for (const [bx, by, n, quiet, hi] of GEO.badges) {
+    const [bf, bi] = quiet ? [FIX.muted, FIX.muted_ink] : hi ? [v.highlight, FIX.on_accent] : [v.ink, v.paper];
+    out += disc(x + (bx * w) / gw, y + (by * w) / gw, 0.62, bf, bi, n, v.label_pt);
+  }
+  return out;
+}
+
+// The drawing's skyline, quiet, at the foot of a text slide's panel.
+function motif(w) {
+  const s = w / GEO.gw, top = 6.65 - GEO.horizon * s, gh = 1400;
+  let body = "";
+  for (const m of GEO.motif) for (const [d, f, st] of m.paths) {
+    body += `<path d="${d}" fill="${f && m.fill ? col({}, m.fill) : "none"}"${m.alpha != null ? ` fill-opacity="${m.alpha}"` : ""}`
+      + ` stroke="${st && m.line ? col({}, m.line) : "none"}" stroke-width="${m.width ? (m.width[1] / 72) / s : 0}"${m.la != null ? ` stroke-opacity="${m.la}"` : ""} stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 ${GEO.gw} ${gh}" style="left:0;top:${top}in;width:${w}in;height:${gh * s}in">${body}</svg>`;
+}
+
+const panel = (v, w) => `<div style="left:0;top:0;width:${w}in;height:${H}in;background:${v.panel}"></div>`;
+function title(v, x, w, text, h) {
+  return `<h2 class="ph t" style="left:${x}in;top:0.7in;width:${w}in;height:${h}in;font-size:${v.title_pt}pt;line-height:${LH_PLEX * 0.95};color:${FIX.on_panel}">${esc(text)}</h2>`;
+}
+const bodyStyle = (v) => `font-size:${v.body_pt}pt;line-height:${LH_LATO * v.body_line / 100}`;
+
+// Where this stage sits in the cycle: four discs along the foot of the panel.
+function tracker(v, g, n) {
+  const d = 0.62, gap = 0.42, cy = 6.55, x0 = g.PX + d / 2;
+  const xs = [0, 1, 2, 3].map((i) => x0 + i * (d + gap));
+  let s = `<div style="left:${xs[0]}in;top:calc(${cy}in - 0.75pt);width:${xs[3] - xs[0]}in;height:1.5pt;background:${FIX.on_panel_soft}"></div>`;
+  xs.forEach((cx, i) => {
+    const cur = i + 1 === n;
+    s += disc(cx, cy, d, cur ? v.highlight : v.panel, cur ? FIX.on_accent : FIX.on_panel_soft, i + 1, v.label_pt,
+      cur ? null : FIX.on_panel_soft);
+  });
+  return s;
+}
+
+function stageSlide(v) {
+  const g = geom(v), T = TEXT.stage;
+  const dw = W - g.PW - 2 * v.drawing_margin, dh = (dw * GEO.gh) / GEO.gw;
+  return `<div class="slide" style="background:${v.paper}">
+    ${panel(v, g.PW)}
+    ${title(v, g.PX, g.PTW, T.title, 1.6)}
+    <div class="ph b" style="left:${g.PX}in;top:${v.body_top}in;width:${g.PTW}in;height:${6.95 - v.body_top}in;${bodyStyle(v)};color:${FIX.on_panel}"><p>${esc(T.body)}</p></div>
+    ${landscape(v, g.PW + v.drawing_margin, (H - dh) / 2, dw)}
+    ${tracker(v, g, T.stage)}</div>`;
+}
+
+// A bucket in a 100 x 100 box: a pail, wider at the rim, and its handle.
+const PAIL = "M14 34L86 34L78 84C77 90 72 92 66 92L34 92C28 92 23 90 22 84Z", HANDLE = "M20 36C22 2 78 2 80 36";
+function waterSlide(v) {
+  const g = geom(v), T = TEXT.water;
+  const colour = { sea: FIX.water_sea, ice: FIX.water_ice, fresh: v.highlight };
+  let key = "", yy = 3.8;
+  const pitch = [0.9, 0.9, 1.5];
+  T.parts.forEach(([n, kind, label], i) => {
+    const c = colour[kind], d = 0.62;
+    key += `<svg viewBox="0 0 100 100" style="left:${g.PX}in;top:${yy + 0.06}in;width:${d}in;height:${d}in"><path d="${PAIL}" fill="${c}"/><path d="${HANDLE}" fill="none" stroke="${c}" stroke-width="${(1.5 / 72) * (100 / d)}" stroke-linecap="round"/></svg>
+      <div class="tb t" style="left:${g.PX + 0.85}in;top:${yy - 0.12}in;width:1.15in;height:0.9in;font-size:44pt;line-height:${LH_PLEX};color:${FIX.on_panel}">${n}</div>
+      <div class="tb" style="left:${g.PX + 1.8}in;top:${yy + 0.06}in;width:${g.PTW - 1.8}in;font-size:${v.label_pt}pt;line-height:${LH_LATO};color:${FIX.on_panel}">${esc(label)}</div>`;
+    yy += pitch[i];
+  });
+  const size = 6.1, wx = g.PW + (W - g.PW - size) / 2, wy = (H - size) / 2, sw = (1 / 72) * (1000 / size);
+  let pails = "", k = 0;
+  for (const [n, kind] of T.parts) for (let i = 0; i < n; i++, k++) {
+    const r = Math.floor(k / 10), c = k % 10, edge = kind === "ice" ? v.ink : null;
+    pails += `<g transform="translate(${c * 100} ${r * 100})"><path d="${PAIL}" fill="${colour[kind]}" stroke="${edge || "none"}" stroke-width="${sw}"/><path d="${HANDLE}" fill="none" stroke="${edge || v.ink}" stroke-width="${sw}" stroke-linecap="round"/></g>`;
+  }
+  return `<div class="slide" style="background:${v.paper}">
+    ${panel(v, g.PW)}
+    ${title(v, g.PX, g.PTW, T.title, 1.6)}
+    <div class="ph b" style="left:${g.PX}in;top:2.3in;width:${g.PTW}in;height:1.3in;${bodyStyle(v)};color:${FIX.on_panel}"><p>${esc(T.lead)}</p></div>
+    ${key}<svg viewBox="0 0 1000 1000" style="left:${wx}in;top:${wy}in;width:${size}in;height:${size}in">${pails}</svg></div>`;
+}
+
+// A text slide: the narrow panel with the title and the skyline, the words in a wide column.
+function quizSlide(v) {
+  const g = geom(v), T = TEXT.quiz, tw = FIX.tw, gap = T.items.length <= 4 ? 30 : 22;
+  return `<div class="slide" style="background:${v.paper}">
+    ${panel(v, tw)}${motif(tw)}
+    ${title(v, g.PX, tw - g.PX - 0.35, T.title, 4.4)}
+    <ol class="b" style="left:${tw + 0.6}in;top:0.74in;width:${W - tw - 1.2}in;height:6.1in;${bodyStyle(v)};color:${v.ink};--num:${v.panel};--gap:${gap}pt;--lh:${LH_LATO * v.body_line / 100}">
+      ${T.items.map((q, i) => `<li data-n="${i + 1}">${esc(q)}</li>`).join("")}</ol></div>`;
+}
+
+const hex = (c) => (typeof c === "string" ? c : c.light);
+function values(raw) {
+  const v = {};
+  for (const k of Object.keys(DEF)) v[k] = typeof DEF[k] === "string" ? hex(raw[k]).toUpperCase() : raw[k];
+  for (const k of ["panel", "paper", "highlight", "ink", "sea", "land"]) v[k] = "#" + v[k].replace("#", "");
+  return v;
+}
+window.drawSlides = (raw) => {
+  const v = values(raw);
+  document.getElementById("deck").innerHTML = [stageSlide(v), waterSlide(v), quizSlide(v)]
+    .map((s, i) => `<div class="frame" data-slide="${["stage", "water", "quiz"][i]}">${s}</div>`).join("");
+};
+
+const C = (key, label) => ({ key, label, type: "colour", value: { light: "#" + DEF[key], dark: "#" + DEF[key] } });
+const R = (key, label, min, max, step, unit) => ({ key, label, type: "range", min, max, step, unit, value: DEF[key] });
+window.tweaksConfig = {
+  base: "the final (Claude's tuning after Stephen's review)",
+  store: "tweaks:water-cycle-deck:final",
+  controls: [
+    { section: "Colour" },
+    C("panel", "Panel, arrows and numbers"), C("paper", "Paper"), C("highlight", "Stage being taught"),
+    C("ink", "Ink and outlines"), C("sea", "Sea, river, lake and groundwater"), C("land", "Land"),
+    { section: "Layout" },
+    R("panel_w", "Panel width (stage and water slides)", 4.8, 6.8, 0.05, "in"),
+    R("panel_inset", "Text inset in the panel", 0.35, 0.95, 0.05, "in"),
+    R("body_top", "Words start at (stage slide)", 1.6, 3.2, 0.05, "in"),
+    R("drawing_margin", "Space either side of the drawing", 0, 1.2, 0.025, "in"),
+    { section: "Type" },
+    R("title_pt", "Titles", 36, 54, 1, "pt"),
+    R("body_pt", "Main text", 30, 44, 1, "pt"),
+    R("label_pt", "Labels and numbers", 28, 36, 1, "pt"),
+    R("body_line", "Line spacing", 95, 135, 5, "%"),
+    { section: "Drawing" },
+    R("arrow_pt", "Arrows", 2, 7, 0.25, "pt"),
+    R("line_pt", "Outlines", 0.5, 3, 0.25, "pt"),
+  ],
+  css: (raw) => `/* side panel values: ${JSON.stringify(values(raw))} */`,
+  afterApply: (raw) => window.drawSlides(raw),
+};
+</script>
+<script src="../../kit/tweaks.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* The run's fonts, all SIL Open Font Licence, from Google Fonts' repository (licences beside each). */
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo/Archivo-Variable.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "IM Fell English"; src: url("../fonts/im-fell-english/IMFeENrm28P.ttf"); }
+@font-face { font-family: "IM Fell English"; src: url("../fonts/im-fell-english/IMFeENit28P.ttf"); font-style: italic; }
+@font-face { font-family: "IM Fell English SC"; src: url("../fonts/im-fell-english/IMFeENsc28P.ttf"); }
+@font-face { font-family: "Abril Fatface"; src: url("../fonts/abril-fatface/AbrilFatface-Regular.ttf"); }
+@font-face { font-family: "League Gothic"; src: url("../fonts/league-gothic/LeagueGothic-Variable.ttf"); font-stretch: 75% 100%; }
+@font-face { font-family: "Big Shoulders Display"; src: url("../fonts/big-shoulders-display/BigShouldersDisplay-Variable.ttf"); font-weight: 100 900; }

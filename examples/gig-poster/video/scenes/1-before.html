@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>1 · The before</title>
+<link rel="stylesheet" href="../../../../tools/video/scene.css">
+<link rel="stylesheet" href="../../../../tools/video/chat.css">
+<link rel="stylesheet" href="common.css">
+<script src="../../../../tools/video/scene.js"></script>
+<script src="../../../../tools/video/chat.js"></script>
+<script src="common.js"></script>
+<style>
+  #bubble { left: 92px; top: 1300px; display: flex; align-items: flex-end; gap: 22px; transform-origin: 0 100%; z-index: 5; }
+  #bubble .face { flex: none; width: 92px; height: 92px; border-radius: 50%; background: #4a4d55; position: relative; overflow: hidden; }
+  #bubble .face::before { content: ""; position: absolute; left: 30px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: #8a8e98; }
+  #bubble .face::after { content: ""; position: absolute; left: 14px; top: 58px; width: 64px; height: 60px; border-radius: 50%; background: #8a8e98; }
+  #bubble .text { background: #f4f1ea; color: #17171a; font-weight: 700; font-size: 58px; line-height: 1.12; padding: 30px 40px 34px;
+    border-radius: 44px 44px 44px 10px; max-width: 760px; box-shadow: 0 18px 50px -16px rgb(0 0 0 / .7); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <div class="caption" id="intro" style="top: 180px">Here's Claude without the method.</div>
+  <div class="caption" id="made" style="top: 210px">This is what it made, first try and unedited.</div>
+  <div class="abs" id="bubble"><div class="face"></div><div class="text">looks like every other AI gig poster</div></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  // The real run (before-slop/transcript.md): the one-line request, word for word, the steps it
+  // took, and the start of its last reply (its folder path left out).
+  const PROMPT = "make a gig poster and social posts for my band Paraffin Moths, playing The Old Salt Store in Wrenmouth on Saturday 13 March 2027, doors 19:30, tickets R120";
+  const chat = Chat.make(stage, { top: 330, bottom: 1530, title: "Gig poster for my band" }).script([
+    { kind: "user", text: PROMPT, typeAt: 0.25, cps: 75 },
+    { kind: "working", at: 2.75, until: 4.75 },
+    { kind: "status", text: "Looked for Python and Edge: not allowed", at: 2.9, no: true },
+    { kind: "status", text: "Wrote the poster, square and story", at: 3.3 },
+    { kind: "status", text: "Wrote `social-captions.md` and `preview.html`", at: 3.75 },
+    { kind: "status", text: "Tried to check them in Edge: not allowed", at: 4.2, no: true },
+    { kind: "reply", text: "I've made the poster, two social graphics and the captions.\n\nI haven't seen what they look like yet.", at: 4.75 },
+  ]);
+  // What it made, as Edge draws it (before-slop/*.png): the A3 poster big, the story and the
+  // square beside it.
+  const B = "../../before-slop/";
+  const poster = GP.pic(stage, B + "poster-A3.png", { width: 560, srcW: 1200, srcH: 1697 }).at(72, 380);
+  const story = GP.pic(stage, B + "story-1080x1920.png", { width: 300, srcW: 1080, srcH: 1920 }).at(652, 380);
+  const square = GP.pic(stage, B + "post-square-1080.png", { width: 300, srcW: 1080, srcH: 1080 }).at(652, 933);
+  const SWAP = 5.8, POP = 7.9;   // the designs alone for two seconds first, so they sink in
+  Scene.define({
+    seconds: 10,
+    cues: [...chat.cues(), { at: SWAP + 0.1, sound: "whoosh", len: 0.3 }, { at: POP, sound: "pop" }],
+    render(t) {
+      const { range, ease, show } = Scene;
+      const [c, d] = GP.swap(t, SWAP);
+      chat.render(t);
+      show(chat.el, c);
+      show($("intro"), c);
+      show($("made"), d, `translateY(${(1 - d) * 20}px)`);
+      show(poster.el, d, `translateY(${(1 - d) * 40}px)`);
+      const d2 = range(t, SWAP + 0.2, SWAP + 0.55), d3 = range(t, SWAP + 0.35, SWAP + 0.7);
+      show(story.el, d2, `translateY(${(1 - d2) * 40}px)`);
+      show(square.el, d3, `translateY(${(1 - d3) * 40}px)`);
+      const b = range(t, POP, POP + 0.4, ease.back);
+      show($("bubble"), range(t, POP, POP + 0.15, ease.linear), `translateY(${(1 - b) * 40}px) scale(${0.86 + 0.14 * b})`);
+    },
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Pipeline</title>
+<meta name="description" content="A free design method for Claude, for people who don't code. Three worked examples, each with the same request made without the method and then with it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' fill='%23111113'/%3E%3Cpath d='M1 1h3v1h1v3H4v1H1z' fill='%23f4b829'/%3E%3Cpath d='M2 2h2v3H2z' fill='%23111113'/%3E%3C/svg%3E">
+<style>
+  /* The look of the videos' end cards: near-black ground, warm white, the amber of the picks. */
+  @font-face { font-family: "Noto Sans"; font-weight: 400; src: url("tools/video/fonts/NotoSans-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Noto Sans"; font-weight: 700; src: url("tools/video/fonts/NotoSans-Bold.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Noto Serif"; font-weight: 400; src: url("tools/video/fonts/NotoSerif-Regular.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --bg: #111113; --panel: #1c1b1a; --bubble: #2b2a27; --line: #34322e;
+    --ink: #f4f1ea; --muted: #a9a49c; --pick: #f4b829; --good: #43d17a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 17px/1.6 "Noto Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--ink); text-decoration-color: var(--pick); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--pick); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--pick); outline-offset: 3px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  header { padding: 72px 0 40px; }
+  h1 { margin: 0 0 28px; line-height: 0; }
+  h1 canvas { width: min(100%, 534px); height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .lede { font-size: clamp(24px, 4.2vw, 38px); line-height: 1.22; font-weight: 700; max-width: 18em; margin: 0 0 24px; text-wrap: balance; }
+  .intro { max-width: 40em; color: var(--ink); margin: 0 0 12px; }
+  .intro.muted { color: var(--muted); }
+
+  .ex { display: grid; grid-template-columns: 300px 1fr; gap: 24px 48px; padding: 56px 0; border-top: 1px solid var(--line); align-items: start; }
+  .ex video { width: 100%; aspect-ratio: 9 / 16; display: block; background: var(--bg); border-radius: 14px; border: 1px solid var(--line); }
+  .ex .cap { color: var(--muted); font-size: 14px; margin: 8px 2px 0; }
+  .ex h2 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+  .ex h2 span { color: var(--pick); }
+  .ex .what { margin: 0 0 22px; max-width: 34em; }
+  .ask { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+  .bubble {
+    font-family: "Noto Serif", Georgia, serif; font-size: 18px; line-height: 1.45;
+    background: var(--bubble); border-radius: 16px; padding: 14px 18px; margin: 0 0 22px; max-width: 30em;
+  }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .links li { display: flex; gap: 12px; align-items: baseline; }
+  .links li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--pick); transform: translateY(-2px); }
+  .links .plain::before { background: var(--muted); }
+  .note { color: var(--muted); font-size: 15px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 30px 0 0; }
+  .pair figure { margin: 0; }
+  .pair img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .pair figcaption { display: inline-block; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 2px 12px 4px; margin: 0 0 8px; background: #3a3935; color: var(--ink); }
+  .pair .after figcaption { background: var(--pick); color: #111113; }
+
+  .own { border-top: 1px solid var(--line); padding: 56px 0 24px; }
+  .own h2 { font-size: 28px; margin: 0 0 18px; }
+  .own ol { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; max-width: 40em; }
+  .own li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; align-items: baseline; }
+  .own li::before { content: counter(s); font-weight: 700; color: #111113; background: var(--pick); width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; }
+  .soon { display: inline-block; background: var(--pick); color: #111113; font-weight: 700; border-radius: 999px; padding: 1px 12px 3px; font-size: 15px; }
+  kbd { font-family: "Noto Serif", Georgia, serif; background: var(--bubble); border-radius: 8px; padding: 2px 8px; font-size: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    header { padding: 40px 0 28px; }
+    .ex { grid-template-columns: 1fr; padding: 40px 0; }
+    .ex .vid { max-width: 300px; order: 2; }
+    .links li { flex-wrap: wrap; }
+    .links .note { flex-basis: 100%; padding-left: 20px; margin-top: -8px; }
+    .pair figcaption { font-size: 13px; }
+    .ex h2, .own h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="sr">Design Pipeline</span><canvas id="mark" aria-hidden="true"></canvas></h1>
+    <p class="lede">A free design method for Claude, for people who don't code.</p>
+    <p class="intro">Ask Claude for a design and you tend to get the one everyone else gets. This method
+      slows it down to the steps a designer would take: work out how the thing gets used, find
+      references, try five directions side by side, narrow down, fine-tune by eye, and check the
+      result against where it started. You pick and give notes. Claude does the building.</p>
+    <p class="intro muted">Each example below starts with the same test: a fresh Claude, given one plain
+      request and nothing else, first answer kept as it came. Then the same request goes through the method.</p>
+  </header>
+
+  <article class="ex" id="bassline">
+    <div class="vid">
+      <video controls preload="none" playsinline poster="examples/bassline-8bit/video/still.jpg"
+        src="examples/bassline-8bit/video/bassline-60s.mp4" aria-label="Bassline video, 60 seconds, with sound"></video>
+      <p class="cap">60 seconds, with sound</p>
+    </div>
+    <div>
+      <h2><span>Apps and plugins:</span> an 8-bit skin for a bass synth</h2>
+      <p class="what">Bassline is a made-up plugin that really plays in the browser. Five 8-bit looks,
+        narrowed to one, then exported as a skin pack ready to go into the plugin's code.</p>
+      <p class="ask">The request:</p>
+      <p class="bubble">make an 8-bit theme for my plugin (bassline.html)</p>
+      <ul class="links">
+        <li><a href="examples/bassline-8bit/">Open the example</a> <span class="note">every round, the tweaks and the final, all playable</span></li>
+        <li class="plain"><a href="examples/bassline-8bit/before-slop/bassline.html?theme=8bit">The before, as Claude made it</a></li>
+      </ul>
+      <div class="pair">
+        <figure><figcaption>Before: Claude on its own</figcaption>
+          <img src="examples/bassline-8bit/before-slop/before-slop.png" width="800" height="450" loading="lazy" alt="Claude's own 8-bit theme: a navy plugin with yellow buttons and seven knobs that all look alike"></figure>
+        <figure class="after"><figcaption>After: with the method</figcaption>
+          <img src="examples/bassline-8bit/renders/final.png" width="800" height="450" loading="lazy" alt="The final skin: cream panel, knobs coloured by group with their values shown, a display and a level meter"></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="deck">
+    <div class="vid">
+      <video controls preload="none" playsinline poster="examples/water-cycle-deck/video/still.jpg"
+        src="examples/water-cycle-deck/video/deck-60s.mp4" aria-label="Water cycle deck video, 60 seconds, with sound"></video>
+      <p class="cap">60 seconds, with sound</p>
+    </div>
+    <div>
+      <h2><span>Decks:</span> a lesson on the water cycle</h2>
+      <p class="what">A 20-slide PowerPoint lesson on its own template, so a teacher's new slides match.
+        Text big enough for the back row, one diagram that does the teaching, checked in PowerPoint
+        and LibreOffice.</p>
+      <p class="ask">The request:</p>
+      <p class="bubble">make a lesson deck on the water cycle</p>
+      <ul class="links">
+        <li><a href="examples/water-cycle-deck/">Open the example</a> <span class="note">both rounds, the tweaks and the final, slide by slide</span></li>
+        <li class="plain"><a href="examples/water-cycle-deck/before-slop/contact-sheet.png">The before, as Claude made it</a></li>
+      </ul>
+      <div class="pair">
+        <figure><figcaption>Before: Claude on its own</figcaption>
+          <img src="examples/water-cycle-deck/before-slop/slides/slide-03.png" width="1920" height="1080" loading="lazy" alt="Claude's own warm-up slide: an orange title bar, the question in a rounded box and three small bullet points"></figure>
+        <figure class="after"><figcaption>After: with the method</figcaption>
+          <img src="examples/water-cycle-deck/export/final/slides/slide-03.png" width="1920" height="1080" loading="lazy" alt="The final warm-up slide: the question in large type on a deep green panel, with the landscape's outline along the bottom"></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="ex" id="poster">
+    <div class="vid">
+      <video controls preload="none" playsinline poster="examples/gig-poster/video/still.jpg"
+        src="examples/gig-poster/video/gig-poster-60s.mp4" aria-label="Gig poster video, 60 seconds, with sound"></video>
+      <p class="cap">60 seconds, with sound</p>
+    </div>
+    <div>
+      <h2><span>Graphics:</span> a gig poster and social posts</h2>
+      <p class="what">One gig by a made-up band: an A3 poster ready for the printer, a feed post, a story
+        and a square, each laid out for its own size. The moth, the lamp and the type are all drawn in
+        code, with no AI images.</p>
+      <p class="ask">The request:</p>
+      <p class="bubble">make a gig poster and social posts for my band Paraffin Moths, playing The Old Salt
+        Store in Wrenmouth on Saturday 13 March 2027, doors 19:30, tickets R120</p>
+      <ul class="links">
+        <li><a href="examples/gig-poster/">Open the example</a> <span class="note">both rounds, the tweaks and the final set</span></li>
+        <li class="plain"><a href="examples/gig-poster/before-slop/before-sheet.png">The before, as Claude made it</a></li>
+      </ul>
+      <div class="pair">
+        <figure><figcaption>Before: Claude on its own</figcaption>
+          <img src="site/gig-before.jpg" width="600" height="848" loading="lazy" alt="Claude's own poster: the band name stretched wide in a stand-in font over a lantern and cartoon butterflies"></figure>
+        <figure class="after"><figcaption>After: with the method</figcaption>
+          <img src="site/gig-after.jpg" width="600" height="844" loading="lazy" alt="The final poster: an engraved moth over a small lamp, set like a natural history plate, in one old-style typeface"></figure>
+      </div>
+    </div>
+  </article>
+
+  <section class="own" id="use-it">
+    <h2>Use it yourself</h2>
+    <ol>
+      <li><span>Download the folder from <a href="https://github.com/evillibrary/design-pipeline-for-claude">GitHub</a>: the green <b>Code</b> button, then <b>Download ZIP</b>.</span></li>
+      <li><span>Open the Claude desktop app, go to <b>Code</b> and choose the folder. (Or open a terminal
+        in the folder and type <kbd>claude</kbd>.)</span></li>
+      <li><span>Type <kbd>Set this up for me.</kbd> Claude checks what's on your computer, helps you add
+        anything missing one step at a time, asks a few preferences and shows you the 8-bit example.
+        Then say what you'd like to design.</span></li>
+    </ol>
+    <p class="note">You need Claude Code (part of the Claude app), Edge or Chrome, and a free program
+      called Node.js, which Claude will help you install. Decks also need Python.</p>
+  </section>
+
+  <footer>
+    Made by Stephen Browne with Claude. Free to use and change under the
+    <a href="LICENSE">MIT licence</a>.
+  </footer>
+</div>
+<script src="examples/bassline-8bit/shared/font.js"></script>
+<script>
+  // The wordmark in Bassline's hand-drawn pixel font, as on the videos' end cards.
+  (function () {
+    const c = document.getElementById("mark"), F = window.PixelFont;
+    if (!F) return;
+    const text = "DESIGN PIPELINE";
+    c.width = F.width(text); c.height = F.height();
+    F.draw(c.getContext("2d"), text, 0, 0, "#f4b829");
+  })();
+</script>
+</body>
+</html>
