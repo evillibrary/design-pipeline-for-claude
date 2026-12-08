@@ -9,9 +9,9 @@ then with it. Click a picture to watch.
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><a href="examples/bassline-8bit/video/bassline-60s.mp4"><img src="examples/bassline-8bit/video/still.jpg" width="260" alt="Bassline: Claude's own 8-bit skin above the skin made with the method"></a><br><b>Apps and plugins</b><br>An 8-bit skin for a bass synth</td>
-<td align="center" valign="top" width="33%"><a href="examples/water-cycle-deck/video/deck-60s.mp4"><img src="examples/water-cycle-deck/video/still.jpg" width="260" alt="Water cycle deck: Claude's own diagram slide above the one made with the method"></a><br><b>Decks</b><br>A lesson on the water cycle</td>
-<td align="center" valign="top" width="33%"><a href="examples/gig-poster/video/gig-poster-60s.mp4"><img src="examples/gig-poster/video/still.jpg" width="260" alt="Gig poster: Claude's own poster set above the set made with the method"></a><br><b>Graphics</b><br>A gig poster and social posts</td>
+<td align="center" valign="top" width="33%"><a href="https://evillibrary.github.io/design-pipeline-for-claude/examples/bassline-8bit/video/bassline-60s.mp4"><img src="examples/bassline-8bit/video/still.jpg" width="260" alt="Bassline: Claude's own 8-bit skin above the skin made with the method"></a><br><b>Apps and plugins</b><br>An 8-bit skin for a bass synth</td>
+<td align="center" valign="top" width="33%"><a href="https://evillibrary.github.io/design-pipeline-for-claude/examples/water-cycle-deck/video/deck-60s.mp4"><img src="examples/water-cycle-deck/video/still.jpg" width="260" alt="Water cycle deck: Claude's own diagram slide above the one made with the method"></a><br><b>Decks</b><br>A lesson on the water cycle</td>
+<td align="center" valign="top" width="33%"><a href="https://evillibrary.github.io/design-pipeline-for-claude/examples/gig-poster/video/gig-poster-60s.mp4"><img src="examples/gig-poster/video/still.jpg" width="260" alt="Gig poster: Claude's own poster set above the set made with the method"></a><br><b>Graphics</b><br>A gig poster and social posts</td>
 </tr>
 </table>
 
